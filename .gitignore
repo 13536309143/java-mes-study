@@ -1,0 +1,22 @@
+# Compiled output and build tools
+build/
+target/
+out/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+# IDE and local machine files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+# Local configuration, backups and runtime data
+.local/
+.env
+.env.*
+!.env.example
+**/application-local.*
+*.log
+logs/
+mini-mes/data/
