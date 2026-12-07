@@ -8,24 +8,26 @@
 | JDK 21 | `C:\Program Files\Java\jdk-21` |
 | JDK 完整路径验证 | `java 21`，`javac 21` |
 | Git | `2.53.0.windows.2` |
-| 默认命令解析 | 当前 java 仍指向 Java 8、javac 指向 Java 21；系统切换尚未完成 |
+| 默认命令解析 | `java` 与 `javac` 均优先指向 JDK 21 的 `bin` 目录 |
+| JAVA_HOME | 系统与用户值均为 `C:\Program Files\Java\jdk-21` |
 | Maven | 当前 PATH 未找到；第 4 周引入时记录 |
 | IDE / MySQL / Spring Boot | 尚未为此仓库配置 |
 
 ## 环境调整结果
 
 - 仓库脚本已使用 JDK 21 编译、运行 `HelloMes`，输出符合预期。
-- 第一次系统切换因校验脚本误判触发自动回滚，原环境已恢复。校验问题已修正并通过进程内预演。
-- 第二次请求管理员运行时，Windows 返回“操作已被用户取消”，因此未完成系统默认 Java 切换。
+- 系统默认 Java 已成功切换为 21；切换结果文件中 `Status` 为 `success`。
+- 系统 PATH 首项为 `C:\Program Files\Java\jdk-21\bin`，系统与用户 `JAVA_HOME` 已统一。
+- 用户在重新打开的终端确认 `java -version` 与 `javac -version` 均为 21；重新读取持久环境配置后再次验证通过。
 - 环境备份位于仓库 `.local/java-environment-before-*.json`，已被 Git 忽略。
 
-后续在**以管理员身份运行的 PowerShell** 中执行：
+当前无需再次切换。将来需要重新应用配置时，在**以管理员身份运行的 PowerShell** 中执行：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File E:\java-mes-study\scripts\switch-java21.ps1
 ```
 
-成功后检查 `.local/java21-switch-result.json` 中 `Status` 是否为 `success`，重新打开终端并运行下方命令。旧版本 Java 安装目录仍保留。
+执行后检查 `.local/java21-switch-result.json` 中 `Status` 是否为 `success`，重新打开终端并运行下方命令。旧版本 Java 安装目录仍保留。
 
 ## 后续检查命令
 
