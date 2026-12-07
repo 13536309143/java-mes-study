@@ -1,29 +1,29 @@
-# 本地脚本
+# 仓库工具
 
-## 运行第 1 周示例
+所有命令从仓库根目录运行。笔记工具需要 Python 3.10+，仅依赖标准库。
 
-从仓库根目录执行：
+## 验证 Java 环境示例
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-week01.ps1
 ```
 
-脚本使用同一 JDK 的编译器和运行时，要求 Java 21，输出到 `build/week-01/`。
+脚本使用同一 JDK 的编译器与运行时，要求 Java 21，结果写入被忽略的 `build/week-01/`。
+其他系统可以按[第 1 周练习说明](../exercises/week-01/README.md)中的 `javac` / `java` 命令运行。
 
-## 将 Windows 默认 Java 切到 JDK 21
-
-`switch-java21.ps1` 用于这台机器，JDK 路径固定为 `C:\Program Files\Java\jdk-21`。
-需要管理员 PowerShell。当前已成功切换到 Java 21，无需重复执行。
-
-在管理员 PowerShell 中运行：
+## 检查笔记仓库
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File E:\java-mes-study\scripts\switch-java21.ps1
+python scripts/check-repo.py
 ```
 
-它会备份原系统与用户环境变量，将 JDK 21 的 `bin` 放在系统 PATH 首位，移除旧 Oracle Java 入口与失效的 JDK 21 `jre/bin` 项，并统一系统和用户 `JAVA_HOME`。其他 PATH 项保留。
+检查 Markdown 本地链接、章节配对、唯一编号、来源与状态字段，不运行笔记里的代码或命令，不检查外部链接是否可达。
 
-备份位于 `.local/java-environment-before-*.json`，执行结果位于 `.local/java21-switch-result.json`，两者均被 Git 忽略。
-验证失败时脚本尝试恢复原值。旧 JDK/JRE 安装目录保留，尚未卸载。
+## 增加新章节或第 17 周
 
-切换后重新打开终端和 IDE，检查 `java -version`、`javac -version` 和 `$env:JAVA_HOME`。
+```powershell
+python scripts/new-chapter.py --week 17 --slug java-review --title "Java 基础复习"
+```
+
+自动分配该周下一个章节编号，创建原始笔记与整理笔记，维护本周和全周目录。
+尚不存在的周会同时建立计划与复盘文件；已有路径不会被覆盖。

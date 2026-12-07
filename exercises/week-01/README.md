@@ -1,6 +1,6 @@
 # 第 1 周练习
 
-[本周详细任务](../../docs/plan/week-01.md)
+[本周详细任务](../../notes/week-01/plan.md)
 
 `src/HelloMes.java` 用于验证 JDK。运行：
 

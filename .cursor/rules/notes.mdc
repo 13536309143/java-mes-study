@@ -1,0 +1,8 @@
+---
+description: Java 与 MES 长期学习笔记仓库协作入口
+alwaysApply: true
+---
+
+请读取根目录 AGENTS.md、docs/note-standard.md 和 docs/ai-workflow.md 并遵守其约定。
+原始笔记 raw.md 默认只读，整理到同章 note.md；不得编造用户的学习经历或自动标记已掌握。
+本文件仅为入口，完整规则统一维护在 AGENTS.md。

@@ -46,4 +46,4 @@ READY   ──符合条件的报废──> SCRAPPED（报废，仅规则设计�
 
 
 
-新规则使用[规则模板](templates/business-rule.md)。
+新规则使用[规则模板](../templates/business-rule.md)。

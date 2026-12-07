@@ -20,3 +20,8 @@ Thumbs.db
 *.log
 logs/
 mini-mes/data/
+
+# Private drafts and Python tool caches
+__pycache__/
+*.py[cod]
+.venv/
