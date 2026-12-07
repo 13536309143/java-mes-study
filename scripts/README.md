@@ -13,7 +13,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-week01.ps1
 ## 将 Windows 默认 Java 切到 JDK 21
 
 `switch-java21.ps1` 用于这台机器，JDK 路径固定为 `C:\Program Files\Java\jdk-21`。
-需要管理员 PowerShell；初始化时已调用，成功后无需重复执行。
+需要管理员 PowerShell。初始化时第二次系统授权被取消，当前尚未完成系统切换；切换成功后无需重复执行。
+
+在管理员 PowerShell 中运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File E:\java-mes-study\scripts\switch-java21.ps1
+```
 
 它会备份原系统与用户环境变量，将 JDK 21 的 `bin` 放在系统 PATH 首位，移除旧 Oracle Java 入口与失效的 JDK 21 `jre/bin` 项，并统一系统和用户 `JAVA_HOME`。其他 PATH 项保留。
 
