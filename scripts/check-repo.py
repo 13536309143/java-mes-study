@@ -64,26 +64,41 @@ def main() -> int:
                 errors.append(f'{path.relative_to(ROOT)}: public link points to ignored content')
 
     ids = set()
-    weeks = sorted((ROOT / 'notes').glob('week-*'))
+    weeks = sorted(ROOT.glob('week-*'))
+    root_index = (ROOT / 'README.md').read_text(encoding='utf-8')
+    progress = (ROOT / 'docs/progress.md').read_text(encoding='utf-8')
+    if not weeks:
+        errors.append('No weekly directories found')
     chapters = 0
     for week in weeks:
         if not week.is_dir() or not re.fullmatch(r'week-\d{2,}', week.name):
             errors.append(f'{week.relative_to(ROOT)}: invalid week directory')
             continue
-        for required in ('README.md', 'plan.md', 'review.md'):
+        for required in ('README.md', 'plan.md', 'review.md', 'code/README.md'):
             if not (week / required).is_file():
                 errors.append(f'{week.relative_to(ROOT)}: missing {required}')
         week_index = (week / 'README.md').read_text(encoding='utf-8') if (week / 'README.md').exists() else ''
-        root_index = (ROOT / 'notes/README.md').read_text(encoding='utf-8')
         if f'({week.name}/README.md)' not in root_index:
-            errors.append(f'notes/README.md: missing {week.name} entry')
-        for chapter in sorted(week.iterdir()):
+            errors.append(f'README.md: missing {week.name} entry')
+        if f'(../{week.name}/README.md)' not in progress:
+            errors.append(f'docs/progress.md: missing {week.name} entry')
+        if '(code/README.md)' not in week_index:
+            errors.append(f'{week.name}: missing code link')
+        if not (week / 'notes').is_dir():
+            errors.append(f'{week.name}: missing notes folder')
+            continue
+        if (week / 'summary.docx').exists() and not (week / 'summary.md').is_file():
+            errors.append(f'{week.name}: missing summary.md')
+        for name in ('summary.md', 'summary.docx'):
+            if (week / name).is_file() and f'({name})' not in week_index:
+                errors.append(f'{week.name}: missing {name} link')
+        for chapter in sorted((week / 'notes').iterdir()):
             if not chapter.is_dir() or not re.match(r'^\d', chapter.name):
                 continue
             chapters += 1
             if not re.fullmatch(r'\d{2,}-[a-z0-9]+(?:-[a-z0-9]+)*', chapter.name):
                 errors.append(f'{chapter.relative_to(ROOT)}: invalid chapter directory')
-            if f'({chapter.name}/raw.md)' not in week_index or f'({chapter.name}/note.md)' not in week_index:
+            if f'(notes/{chapter.name}/raw.md)' not in week_index or f'(notes/{chapter.name}/note.md)' not in week_index:
                 errors.append(f'{week.relative_to(ROOT)}/README.md: chapter navigation missing')
             for required in ('raw.md', 'note.md'):
                 if not (chapter / required).is_file():
@@ -96,6 +111,8 @@ def main() -> int:
                 chapter_id = note.get('id', '')
                 if not re.fullmatch(r'W\d{2,}-C\d{2,}', chapter_id):
                     raise ValueError('invalid chapter ID')
+                if not chapter_id.startswith(f'W{week.name[5:]}-'):
+                    raise ValueError('chapter ID belongs to another week')
                 if chapter_id in ids:
                     raise ValueError('duplicate chapter ID')
                 ids.add(chapter_id)

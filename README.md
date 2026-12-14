@@ -1,57 +1,63 @@
-# Java 与晶圆厂 MES 长期学习笔记
+# Java 21 与晶圆厂 MES 学习笔记
 
-从 Java 21 与晶圆厂 MES 基础开始，持续积累原始理解、规范笔记、练习代码和项目经验。
-前 16 周以学习规划为主线，之后继续增加周次和专题。这个大文件夹就是一个 Git 仓库。
+**当前在第 1 周**，已整理 18 章 Java 基础笔记，待本人复核。下一步是把输入校验、分支和循环用在批次录入与统计上。
 
-**当前状态：**目录与协作规范已建立；学习开始日期待填写。所有章内笔记都是待记录、待整理的框架，不能当作已学会的内容。
+[继续第 1 周](week-01/README.md) · [打开代码](week-01/code/README.md) · [在线复习](week-01/summary.md) · [下载 Word](week-01/summary.docx) · [记录学习进度](docs/progress.md)
 
-## 平时怎么用
+## 按周学习
 
-1. 进入[周与章节目录](notes/README.md)，打开当前章的 `raw.md`，自由记录自己的理解、问题、代码和资料。
-2. 把原始笔记文件路径交给 AI，并要求先读 [AGENTS.md](AGENTS.md)，再按[笔记规范](docs/note-standard.md)整理到同章 `note.md`。
-3. 检查 AI 的纠错与补充，自己运行练习、完成自测，再按实际结果更新[进度](docs/progress.md)与本周复盘。
-4. 运行 `python scripts/check-repo.py` 检查结构与链接，按[Git 记录与同步方法](docs/git-workflow.md)保存。
+点击主题查看章节和原始笔记。最后一列记录笔记整理状态，实际学习时间、完成情况和验收证据以[总进度](docs/progress.md)为准。
 
-不想公开的原文放 `.local/inbox/`；`notes/` 下的 `raw.md` 与 `note.md` 都属于准备公开的内容。
+<!-- weeks:start -->
+| 周 | 主题与笔记 | 练习方向 | 本周入口 | 笔记 |
+|---|---|---|---|---|
+| 01 | [环境、语法和第一个批次程序](week-01/README.md) | 批次录入与统计 | [计划](week-01/plan.md) · [代码](week-01/code/README.md) · [复盘](week-01/review.md) | [待复核](week-01/summary.md) |
+| 02 | [方法、数组和面向对象](week-02/README.md) | Lot、Wafer 与 Equipment | [计划](week-02/plan.md) · [代码](week-02/code/README.md) · [复盘](week-02/review.md) | 待记录 |
+| 03 | [接口、集合、泛型和对象比较](week-03/README.md) | 按批次号查找并拒绝重复 | [计划](week-03/plan.md) · [代码](week-03/code/README.md) · [复盘](week-03/review.md) | 待记录 |
+| 04 | [异常、文件、JSON、测试与第一阶段验收](week-04/README.md) | 命令行程序和 JSON 存档 | [计划](week-04/plan.md) · [代码](week-04/code/README.md) · [复盘](week-04/review.md) | 待记录 |
+| 05 | [SQL 基础与生产数据建模](week-05/README.md) | 表结构、约束与统计查询 | [计划](week-05/plan.md) · [代码](week-05/code/README.md) · [复盘](week-05/review.md) | 待记录 |
+| 06 | [关联查询、事务入门和 JDBC](week-06/README.md) | 跨表查询与 JDBC 读写 | [计划](week-06/plan.md) · [代码](week-06/code/README.md) · [复盘](week-06/review.md) | 待记录 |
+| 07 | [Maven、HTTP 与 Spring Boot 接口](week-07/README.md) | 批次 HTTP 接口 | [计划](week-07/plan.md) · [代码](week-07/code/README.md) · [复盘](week-07/review.md) | 待记录 |
+| 08 | [分层、参数校验、异常、日志与 Hold/Release](week-08/README.md) | 参数校验与 Hold/Release | [计划](week-08/plan.md) · [代码](week-08/code/README.md) · [复盘](week-08/review.md) | 待记录 |
+| 09 | [状态机、规则校验与批次流转](week-09/README.md) | 开工、完工与设备占用 | [计划](week-09/plan.md) · [代码](week-09/code/README.md) · [复盘](week-09/review.md) | 待记录 |
+| 10 | [事务一致性与失败回滚](week-10/README.md) | 失败回滚与一致性 | [计划](week-10/plan.md) · [代码](week-10/code/README.md) · [复盘](week-10/review.md) | 待记录 |
+| 11 | [拆批、数量守恒、关联与审计](week-11/README.md) | 拆批与晶圆身份追踪 | [计划](week-11/plan.md) · [代码](week-11/code/README.md) · [复盘](week-11/review.md) | 待记录 |
+| 12 | [集成、重构、统计和第三阶段验收](week-12/README.md) | 路线流转与统计演示 | [计划](week-12/plan.md) · [代码](week-12/code/README.md) · [复盘](week-12/review.md) | 待记录 |
+| 13 | [并发、锁、版本号与资源争用](week-13/README.md) | 并发开工与冲突处理 | [计划](week-13/plan.md) · [代码](week-13/code/README.md) · [复盘](week-13/review.md) | 待记录 |
+| 14 | [幂等、超时、重试与消息基础](week-14/README.md) | 重复请求与安全重试 | [计划](week-14/plan.md) · [代码](week-14/code/README.md) · [复盘](week-14/review.md) | 待记录 |
+| 15 | [运行、部署基础、监控与故障定位](week-15/README.md) | 启动脚本与故障复现 | [计划](week-15/plan.md) · [代码](week-15/code/README.md) · [复盘](week-15/review.md) | 待记录 |
+| 16 | [综合验收、文档与项目答辩](week-16/README.md) | 完整演示和验收记录 | [计划](week-16/plan.md) · [代码](week-16/code/README.md) · [复盘](week-16/review.md) | 待记录 |
+<!-- weeks:end -->
 
-## 目录结构
+## 怎样记录一周
+
+每周独立保存笔记和练习。用 `week-01/` 举例：
 
 ```text
-java-mes-study/
-├── AGENTS.md                 # 所有 AI 的统一协作规则
-├── CLAUDE.md / GEMINI.md      # 不同 AI 的规则入口
-├── .github/ / .cursor/       # Copilot、Cursor 的规则入口
+week-01/
+├── README.md             章节导航、本周目标和下一步
+├── plan.md               时间预算、任务与验收标准
 ├── notes/
-│   ├── README.md             # 全部周次导航
-│   └── week-01/
-│       ├── README.md         # 本周章节导航
-│       ├── plan.md           # 本周任务
-│       ├── review.md         # 本周复盘
-│       └── 01-java-environment/
-│           ├── raw.md        # 自己写的原始笔记
-│           └── note.md       # 按统一规范整理后的笔记
-├── templates/                # 新笔记与记录模板
-├── docs/                     # 规范、进度、业务规则和来源参考
-├── exercises/                # 各周独立代码练习
-├── mini-mes/                 # 贯穿项目，随学习逐步实现
-├── sql/                      # 后续数据库练习与脚本
-├── scripts/                  # 创建章节、检查笔记、运行示例
-└── .local/                   # 私有原文、本机配置和备份；不上传
+│   └── 01-first-program/
+│       ├── raw.md        自己的原始想法、问题和材料
+│       └── note.md       规范整理、补充解释和纠错
+├── code/                 个人练习、独立项目和补充示例
+├── summary.md            整周知识总结，适合在线阅读
+├── summary.docx          同一份总结的 Word 版
+└── review.md             自己的复盘与验收证据
 ```
 
-## 常用入口
+1. 先看本周计划，按自己的时间安排。进入对应章写 `raw.md`，把可运行的程序放在当周 `code/`。
+2. 整理时按[统一 AI 提示词](AGENTS.md)更新同章 `note.md`，整周有材料后再生成总结。后续周的空框架只表示计划。
+3. 用正常输入和失败场景验证练习，将证据写进复盘。确认完成情况后更新[总进度](docs/progress.md)和首页当前周。
 
-| 入口 | 用途 |
-|---|---|
-| [第 1 周](notes/week-01/README.md) | 环境、语法和第一个批次程序 |
-| [周与章节总目录](notes/README.md) | 按周、按章查找笔记 |
-| [笔记规范](docs/note-standard.md) | 命名、格式、状态、来源与修订 |
-| [与 AI 协作](docs/ai-workflow.md) | 整理原文、继续学习和换 AI 接手 |
-| [学习进度](docs/progress.md) | 实际投入与验收证据 |
-| [学习规划原文](docs/plan/README.md) | 规划来源参考 |
-| [环境](docs/environment.md) / [工具](scripts/README.md) | Java 21、检查和新增章节 |
-| [术语](docs/glossary.md) / [制造](docs/manufacturing.md) | 跨章索引与简短总结，详细内容放章节 |
-| [业务规则](docs/business-rules.md) / [验证](docs/verification.md) | Mini MES 教学约定与场景 |
+跨周功能集中维护在 [Mini MES](mini-mes/README.md) 和 [共用 SQL](sql/README.md)，每周的代码页链接到相应实现或提交。私有草稿放在本机 `.local/inbox/`。
+
+## 工具与参考
+
+[环境](docs/environment.md) · [新增章节和检查](scripts/README.md) · [笔记规范](docs/note-standard.md) · [AI 使用示例](docs/ai-workflow.md) · [Git 同步](docs/git-workflow.md) · [规划原文](docs/plan/README.md)
+
+[术语](docs/glossary.md) · [制造流程](docs/manufacturing.md) · [业务规则](docs/business-rules.md) · [验证场景](docs/verification.md)
 
 ## 运行第一个 Java 示例
 

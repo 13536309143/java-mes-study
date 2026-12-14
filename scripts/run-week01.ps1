@@ -16,7 +16,7 @@ if ($LASTEXITCODE -ne 0 -or "$compilerVersion" -notmatch '^javac 21(?:[.\s]|$)')
 }
 $destination = Join-Path $repoRoot 'build\week-01'
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
-& $compiler --release 21 -encoding UTF-8 -d $destination (Join-Path $repoRoot 'exercises\week-01\src\HelloMes.java')
+& $compiler --release 21 -encoding UTF-8 -d $destination (Join-Path $repoRoot 'week-01\code\src\HelloMes.java')
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 & $runtime -cp $destination HelloMes
 if ($LASTEXITCODE -ne 0) { throw 'Program failed.' }

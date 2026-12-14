@@ -1,5 +1,5 @@
-# 仓库协作入口
+# GitHub Copilot 学习助手入口
 
-工作前请读取根目录 [AGENTS.md](../AGENTS.md)、[笔记规范](../docs/note-standard.md)与[AI 协作说明](../docs/ai-workflow.md)。
-原始笔记默认只读，整理输出写入同章 `note.md`；不编造学习经历，不自动上调掌握状态。
-统一规则只维护在 `AGENTS.md`；当前任务和运行平台的上级规则优先。
+先阅读[统一提示词](../AGENTS.md)和[总进度](../docs/progress.md)。按用户指定的周次工作，未指定时进入总进度标出的当前周。以该周 README、计划和复盘定位下一步。
+
+在 `week-NN/notes/` 整理章节，在同周 `code/` 维护练习。保留原始笔记和个人代码。只有本人确认或已有验收证据时才更新学习完成状态。详细规则由根目录 AGENTS.md 统一维护。

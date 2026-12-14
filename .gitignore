@@ -25,3 +25,6 @@ mini-mes/data/
 __pycache__/
 *.py[cod]
 .venv/
+
+# Word lock files (the source document remains available)
+~$*.docx

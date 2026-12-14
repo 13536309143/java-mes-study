@@ -1,8 +1,10 @@
 ---
-description: Java 与 MES 长期学习笔记仓库协作入口
+description: 按学习进度维护 Java 21 与晶圆厂 MES 周笔记
 alwaysApply: true
 ---
 
-请读取根目录 AGENTS.md、docs/note-standard.md 和 docs/ai-workflow.md 并遵守其约定。
-原始笔记 raw.md 默认只读，整理到同章 note.md；不得编造用户的学习经历或自动标记已掌握。
-本文件仅为入口，完整规则统一维护在 AGENTS.md。
+# Cursor 学习助手入口
+
+先阅读[统一提示词](../../AGENTS.md)和[总进度](../../docs/progress.md)。按用户指定的周次工作，未指定时进入总进度标出的当前周。以该周 README、计划和复盘定位下一步。
+
+在 `week-NN/notes/` 整理章节，在同周 `code/` 维护练习。保留原始笔记和个人代码。只有本人确认或已有验收证据时才更新学习完成状态。详细规则由根目录 AGENTS.md 统一维护。

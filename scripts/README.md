@@ -9,7 +9,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-week01.ps1
 ```
 
 脚本使用同一 JDK 的编译器与运行时，要求 Java 21，结果写入被忽略的 `build/week-01/`。
-其他系统可以按[第 1 周练习说明](../exercises/week-01/README.md)中的 `javac` / `java` 命令运行。
+其他系统可以按[第 1 周练习说明](../week-01/code/README.md)中的 `javac` / `java` 命令运行。
 
 ## 检查笔记仓库
 
@@ -26,4 +26,4 @@ python scripts/new-chapter.py --week 17 --slug java-review --title "Java 基础�
 ```
 
 自动分配该周下一个章节编号，创建原始笔记与整理笔记，维护本周和全周目录。
-尚不存在的周会同时建立计划与复盘文件；已有路径不会被覆盖。
+新周会同时建立计划、复盘、notes/、code/src/，并更新学习进度表；已有路径不会被覆盖。

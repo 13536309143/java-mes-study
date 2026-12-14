@@ -7,7 +7,7 @@
 ```powershell
 git status
 git diff
-git add notes/week-01/01-java-environment
+git add week-01/notes/01-first-program
 git diff --cached
 git commit -m "notes: organize W01-C01 Java environment"
 ```
@@ -26,7 +26,7 @@ AI 只有在本人明确要求提交或同步时执行对应操作；一次上�
 
 ## 公开内容范围
 
-`notes/` 下原文与整理稿都会进入公开仓库。私有原文、账号配置、环境备份保存在 `.local/`。
+`week-NN/notes/` 下原文与整理稿都会进入公开仓库。私有原文、账号配置、环境备份保存在 `.local/`。
 提交前检查暂存内容，不上传密码、令牌、真实生产数据、个人聊天记录或整本受版权保护的教材。
 `.gitignore` 只能忽略未跟踪文件，已经提交的敏感内容需要单独处理。
 
