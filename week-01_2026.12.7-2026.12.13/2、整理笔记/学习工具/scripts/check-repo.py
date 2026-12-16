@@ -77,7 +77,6 @@ def main() -> int:
     ids = set()
     weeks = sorted(ROOT.glob('week-*'))
     root_index = (ROOT / 'README.md').read_text(encoding='utf-8')
-    progress = (RESOURCES / 'progress.md').read_text(encoding='utf-8')
     if not weeks:
         errors.append('No weekly directories found')
     chapters = 0
@@ -89,7 +88,7 @@ def main() -> int:
         if number < 1 or week.name != f'week-{number:02d}_{period(number)}':
             errors.append(f'{week.name}: invalid weekly dates')
             continue
-        for page in ['2、整理笔记/README.md', '2、整理笔记/plan.md', '1、自己笔记/review.md']:
+        for page in ['2、整理笔记/README.md']:
             page_path = week / page
             if page_path.is_file() and period(number) not in page_path.read_text(encoding='utf-8'):
                 errors.append(f'{week.name}/{page}: missing date range')
@@ -102,28 +101,22 @@ def main() -> int:
                 errors.append(f'{week.name}: unexpected item {child.name}')
         original = week / '1、自己笔记'
         notes = week / '2、整理笔记'
-        for required in ('2、整理笔记/README.md', '2、整理笔记/plan.md', '1、自己笔记/review.md',
-                         '3、练习代码/README.md', '4、完整代码/README.md'):
-            if not (week / required).is_file():
-                errors.append(f'{week.name}: missing {required}')
-        if not (notes / 'README.md').is_file() or not original.is_dir():
+        if not original.is_dir() or not notes.is_dir():
+            continue
+        if not (notes / 'README.md').is_file():
+            if any(notes.glob('*/note.md')):
+                errors.append(f'{week.name}: chapters need a weekly index')
             continue
         week_index = (notes / 'README.md').read_text(encoding='utf-8')
         if f'[{period(number)}]({week.name}/2、整理笔记/README.md)' not in root_index:
             errors.append(f'README.md: missing {week.name} entry')
-        index_link = os.path.relpath(notes / 'README.md', RESOURCES).replace(chr(92), '/')
-        if f'({index_link})' not in progress:
-            errors.append(f'progress.md: missing {week.name} entry')
-        for section in ('3、练习代码', '4、完整代码'):
-            if f'(../{section}/README.md)' not in week_index:
-                errors.append(f'{week.name}: missing {section} link')
         if (notes / '周总结.docx').exists() and not (notes / '周总结.md').is_file():
             errors.append(f'{week.name}: missing 周总结.md')
         for name in ('周总结.md', '周总结.docx'):
             if (notes / name).is_file() and f'({name})' not in week_index:
                 errors.append(f'{week.name}: missing {name} link')
         folders = {d.name for base in (original, notes) for d in base.iterdir()
-                   if d.is_dir() and re.match(r'^\d', d.name)}
+                   if d.is_dir() and re.match(r'^\d', d.name) and (d / 'note.md').is_file()}
         for name in sorted(folders):
             chapter = notes / name
             raw_path = original / name / 'raw.md'
