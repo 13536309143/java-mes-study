@@ -1,0 +1,5 @@
+3
+8
+5
+[pear, kiwi, apple, banana]
+[apple, banana, kiwi, pear]

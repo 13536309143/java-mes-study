@@ -1,0 +1,5 @@
+true
+abc / cba
+ABC
+true
+ABCnull
