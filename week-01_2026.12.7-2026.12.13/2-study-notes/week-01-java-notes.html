@@ -1,0 +1,3816 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 01 周　Java 基础、数组与方法</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;background:#fff;color:#1f3343;font:16px/1.87 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:#116992;text-underline-offset:4px}a:hover{color:#00765e}#frame{max-width:1270px;margin:auto;display:grid;grid-template-columns:292px minmax(0,1fr);gap:clamp(32px,5vw,75px);padding:0 35px 0 0}aside{top:0;position:sticky;height:100vh;overflow:auto;background:#f4f8f8;border-right:1px solid #dce7e6;padding:28px 17px 32px}aside b{display:block;font-size:14px;color:#087363;letter-spacing:1px;padding:0 10px 10px}aside a{text-decoration:none;color:#3e5060;font-size:13.5px;padding:6px 10px;display:block;border-radius:6px;line-height:1.65}aside a.sel,aside a:hover{color:#006451;background:#dfeee8}aside ul{list-style:none;margin:0;padding:0}aside li{margin:0}main{padding:48px 0 80px;min-width:0;max-width:835px}h1,h2,h3,h4{line-height:1.44;text-wrap:balance}h1{font-size:clamp(25px,3vw,35px);margin:0 0 15px;font-weight:750;color:#142e42}h2{font-size:25px;border-top:1px solid #cddfdf;padding-top:23px;margin:35px 0 16px}h3{font-size:20px;margin:32px 0 12px;color:#076557}strong{color:#0b695b}p{margin:.75em 0}li{margin:.35em 0}main ul{padding-left:23px}main a[id]{display:block;scroll-margin-top:20px}p:has(>a[id]:only-child){margin:0}code{font: .93em/1.65 Consolas,"Courier New",monospace;background:#edf4f3;border-radius:4px;padding:2px 4px}pre code{display:block;background:none;color:inherit;padding:0;border-radius:0;white-space:pre;font-size:14px;tab-size:4}pre{margin:0;overflow:auto;padding:14px 18px}figure{margin:14px 0 22px;border:1px solid #d6e4e4;border-radius:9px;overflow:hidden;background:#f4f8fa}figure.text{background:#eef8f2}figcaption{display:flex;justify-content:space-between;align-items:center;background:#e5eff2;color:#284456;padding:6px 16px;font:600 12px/1.8 "Segoe UI",sans-serif;letter-spacing:.04em}.text figcaption{background:#dceddf}button{font:inherit;padding:3px 9px;border:1px solid #aabecc;border-radius:5px;background:white;cursor:pointer;color:#165b69}.scroll{overflow:auto}table{font-size:14px;line-height:1.65;width:100%;border-collapse:collapse;min-width:570px}td,th{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid #d7e5e7}thead{background:#1d3c4d;color:white}tbody tr:nth-child(even){background:#f2f8f8}td:first-child{min-width:102px}th{white-space:nowrap}td{word-break:normal}blockquote{margin:18px 0;padding:6px 18px;border-left:3px solid #0d806a;background:#eff8f6}#bar{height:3px;background:#118c78;position:fixed;z-index:4;top:0;left:0;width:0}.top{font-size:13px;font-weight:600;letter-spacing:2px;color:#087363;margin-bottom:14px}.index{display:none}.return{font-size:13px;text-align:right}#filter{border:1px solid #b8cfcf;border-radius:5px;padding:9px 10px;font:inherit;font-size:14px;background:white;width:100%;margin:3px auto 15px}
+@media(max-width:900px){#frame{display:block;padding:0 6vw}aside{display:none}.index{display:block}main{padding-top:25px}h2{font-size:22px}pre code{font-size:13px}body{font-size:15px}}
+@media print{aside,#bar,.return,button{display:none}#frame{display:block;padding:0}.index{display:block}body{font-size:10pt}main{padding:0;max-width:none}pre code{white-space:pre-wrap;font-size:8pt}pre,.scroll{overflow:visible}table{min-width:auto;font-size:8pt}tr{break-inside:avoid}h2{break-before:page}h3{break-after:avoid}}
+</style></head><body>
+<div id="bar"></div><div id="frame"><aside><b>JAVA 21　 /　 第 01 周</b><input id="filter" type="search" placeholder="筛选目录" aria-label="筛选目录"><nav><ul>
+<li><a href="#ch01">01　第一个 Java 程序、注释与关键字</a></li>
+<li><a href="#ch02">02　字面量与字符、字符串的区别</a></li>
+<li><a href="#ch03">03　变量、作用域与八种基本数据类型</a></li>
+<li><a href="#ch04">04　Scanner 键盘录入与输入校验</a></li>
+<li><a href="#ch05">05　算术运算、数位拆分与时间换算</a></li>
+<li><a href="#ch06">06　自动类型提升与强制类型转换</a></li>
+<li><a href="#ch07">07　字符串拼接、赋值、比较与逻辑运算</a></li>
+<li><a href="#ch08">08　if 分支、嵌套判断与业务边界</a></li>
+<li><a href="#ch09">09　switch 语句、表达式与 yield</a></li>
+<li><a href="#ch10">10　for、while、do-while 与循环控制</a></li>
+<li><a href="#ch11">11　嵌套循环、九九乘法表与制表符</a></li>
+<li><a href="#ch12">12　数组初始化、索引、遍历与默认值</a></li>
+<li><a href="#ch13">13　数组查找、极值、随机打乱与双指针去重</a></li>
+<li><a href="#ch14">14　方法定义、调用与返回结果</a></li>
+<li><a href="#ch15">15　JVM 运行时内存区域与值传递</a></li>
+<li><a href="#ch16">16　类、对象、字段与 JavaBean 入门</a></li>
+<li><a href="#ch17">17　形参、实参、return 与数组打印方法</a></li>
+<li><a href="#ch18">18　方法重载与对象行为调用</a></li>
+<li><a href="#algorithms">综合算法练习</a></li>
+<li><a href="#recap">综合复习与自测</a></li>
+<li><a href="#checks">练习核对与勘误</a></li>
+<li><a href="#episodes">分集、原稿与代码索引</a></li>
+<li><a href="#mes">Mini MES 教学规则与验证场景</a></li>
+</ul></nav></aside>
+<main><div class="top">JAVA 21　 /　 WEEK 01</div><h1>第 01 周　Java 基础、数组与方法</h1>
+<p><strong>2026.12.7-2026.12.13</strong>　　Java 21　　18 章　　37 个独立示例</p>
+<p>先读概念，手算程序的输出，再用 JDK 21 验证。标有文件名的完整示例可单独保存并运行。课堂片段用于说明语法，原稿和练习代码可通过各章链接查看。</p>
+<a id="toc"></a>
+<div class="index"><h2>目录</h2>
+<ul>
+<li><a href="#ch01">01　第一个 Java 程序、注释与关键字</a></li>
+<li><a href="#ch02">02　字面量与字符、字符串的区别</a></li>
+<li><a href="#ch03">03　变量、作用域与八种基本数据类型</a></li>
+<li><a href="#ch04">04　Scanner 键盘录入与输入校验</a></li>
+<li><a href="#ch05">05　算术运算、数位拆分与时间换算</a></li>
+<li><a href="#ch06">06　自动类型提升与强制类型转换</a></li>
+<li><a href="#ch07">07　字符串拼接、赋值、比较与逻辑运算</a></li>
+<li><a href="#ch08">08　if 分支、嵌套判断与业务边界</a></li>
+<li><a href="#ch09">09　switch 语句、表达式与 yield</a></li>
+<li><a href="#ch10">10　for、while、do-while 与循环控制</a></li>
+<li><a href="#ch11">11　嵌套循环、九九乘法表与制表符</a></li>
+<li><a href="#ch12">12　数组初始化、索引、遍历与默认值</a></li>
+<li><a href="#ch13">13　数组查找、极值、随机打乱与双指针去重</a></li>
+<li><a href="#ch14">14　方法定义、调用与返回结果</a></li>
+<li><a href="#ch15">15　JVM 运行时内存区域与值传递</a></li>
+<li><a href="#ch16">16　类、对象、字段与 JavaBean 入门</a></li>
+<li><a href="#ch17">17　形参、实参、return 与数组打印方法</a></li>
+<li><a href="#ch18">18　方法重载与对象行为调用</a></li>
+<li><a href="#algorithms">综合算法练习</a></li>
+<li><a href="#recap">综合复习与自测</a></li>
+<li><a href="#checks">练习核对与勘误</a></li>
+<li><a href="#episodes">分集、原稿与代码索引</a></li>
+<li><a href="#mes">Mini MES 教学规则与验证场景</a></li>
+</ul></div>
+<p>这份总结覆盖第一周现有资料涉及的全部 18 个主题。概念以原笔记为基础归纳，边界、纠错与通用最小示例为 AI 补充。它是一份可独立阅读的复习稿，不表示出现过的知识已经全部掌握。</p>
+<p>代码用来解释一个明确规则。标注“片段”的内容应放入合适的方法或类中，不是把整份文档直接当成 Java 文件编译。例子中的正常值不代替输入范围、空值与异常检查。</p>
+<p>本周知识可以串成一条主线：先把输入读成合适类型的数据，再用表达式计算和分支、循环控制流程；数组组织多个值，方法组织一个功能，类与对象把相关数据和行为放在一起。内存与值传递解释这些操作为什么会互相影响或彼此独立。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>学习层次</th>
+<th>需要回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序与数据</td>
+<td>程序怎样启动？变量中保存什么类型的值？</td>
+</tr>
+<tr>
+<td>输入与运算</td>
+<td>文本怎样变成数据？表达式产生什么类型与结果？</td>
+</tr>
+<tr>
+<td>控制流程</td>
+<td>何时选择一条路径？何时重复？怎样停止？</td>
+</tr>
+<tr>
+<td>数组与算法</td>
+<td>怎样遍历、查找、统计和原地修改一组数据？</td>
+</tr>
+<tr>
+<td>方法与对象</td>
+<td>输入输出契约是什么？值、引用、字段与行为如何关联？</td>
+</tr>
+</tbody>
+</table></div>
+<p>阅读时先看概念，再预测示例结果，最后用“易错点与自测”核对。实际投入时长、独立完成情况和掌握程度由本人补充。</p>
+<a id="ch01"></a>
+<h2>01　第一个 Java 程序、注释与关键字</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/01-first-program/raw.md">查看原始记录</a>　W01-C01　12.7.docx P0001～P0048</p>
+<p>看懂最小 Java 程序的结构，分清源文件、编译结果、程序入口和控制台输出。</p>
+<p>原文覆盖：原文从 IDEA 运行 HelloWorld 开始，接着介绍注释，以及 package、class、main 和 println。</p>
+<h3>从外到内读程序</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package wjj.test;
+
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello World&quot;);
+    }
+}
+</code></pre></figure>
+<ul>
+<li><code>package wjj.test;</code> 声明包名。原文中的包由 IDEA 创建，但它仍是 Java 源码的一部分，也能手写。</li>
+<li><code>public class HelloWorld</code> 声明类。常规项目里，公共顶层类 <code>HelloWorld</code> 对应 <code>HelloWorld.java</code>。</li>
+<li><code>main</code> 是本例入口；<code>String[] args</code> 接收启动参数。本周先掌握完整写法，不需要把每个修饰符展开到继承体系。</li>
+<li><code>{}</code> 确定代码块范围；本例里的 <code>println</code> 语句按顺序执行。</li>
+<li><code>System.out.println</code> 输出后换行，<code>System.out.print</code> 不自动换行。</li>
+</ul>
+<h3>编译与运行是两步</h3>
+<p><code>HelloWorld.java → javac 编译 → HelloWorld.class → java 启动 JVM 执行</code>。
+JDK 提供编译器等开发工具和运行能力；JVM 执行字节码。IDEA 是编辑、构建和调试工具，不替代 JDK。
+编译错误先改源码；运行时异常则结合异常类型、类名和行号检查。</p>
+<h3>注释和命名</h3>
+<p><code>//</code> 到本行末尾是单行注释，<code>/* ... */</code> 是多行注释，<code>/** ... */</code> 常用于文档注释。
+多行注释不能直接嵌套。注释用于解释意图，不能替代实际运行验证。
+<code>class</code>、<code>public</code>、<code>static</code>、<code>void</code> 是关键字；<code>main</code>、<code>String</code>、<code>System</code> 并非关键字。
+类名习惯用大驼峰，变量和方法名用小驼峰；命名规范与编译是否合法要分开理解。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/HelloWorld.java">HelloWorld.java</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo.java">Demo.java</a>。
+两者已由 AI 在 JDK 21 下编译运行，输出分别为 <code>Hello World</code> 和多行打印结果。</p>
+<p>从仓库根目录执行以下命令，不写入原 IDEA 的 <code>out/</code>：</p>
+<figure class="powershell"><figcaption>POWERSHELL<button type="button">复制</button></figcaption><pre><code class="language-powershell">New-Item -ItemType Directory -Force week-01_2026.12.7-2026.12.13/3-practice-code/build/week-01-manual | Out-Null
+javac --release 21 -encoding UTF-8 -d week-01_2026.12.7-2026.12.13/3-practice-code/build/week-01-manual week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/HelloWorld.java
+java -cp week-01_2026.12.7-2026.12.13/3-practice-code/build/week-01-manual wjj.test.HelloWorld
+</code></pre></figure>
+<p><code>-d</code> 指定字节码输出目录；<code>-cp</code> 指定类路径；运行时用包含包名的类名，不加 <code>.java</code> 或 <code>.class</code>。
+独立练习：自己更改一行输出，再分别用命令行和 IDE 运行，并在 IDE 观察断点处的变量。</p>
+<h3>易错点与纠正</h3>
+<p>原文“所有代码都写在类的大括号里”只适合解释本例的类体；<code>package</code>、<code>import</code> 正在类体外。
+<code>main</code> 的存在不把一个类变成 Java 语言中的特殊“测试类”；它只是这个练习的启动入口。</p>
+<h3>复习问题</h3>
+<ul>
+<li>不依赖 IDEA，能说明 <code>.java</code> 和 <code>.class</code> 分别是什么吗？</li>
+<li>故意把公共类名与文件名改成不一致，观察编译器指出的位置。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.7">JLS 21 §3.7～3.9：注释、标识符与关键字</a></p>
+<h3>对照写法　从外到内读程序</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package study.week01;
+
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello World&quot;);
+    }
+}
+</code></pre></figure>
+<a id="ex01"></a>
+<h3>例 01　程序结构、注释与输出</h3>
+<p><strong>一行输出从哪里开始执行？</strong></p>
+<p>本书每个文件都有一个同名 public 类。main 是这里的程序入口，方法体内的语句按顺序执行。public 表示公开可访问，static 让入口不依赖事先创建的对象，void 表示不返回结果，args 是字符串数组。</p>
+<p>print 输出后不换行，println 追加换行。双斜杠到行尾是注释，斜杠星号和星号斜杠之间可以写多行注释。字符串里的双斜杠只当作文字。</p>
+<p><strong>完整代码</strong>　<code>Program.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Program {
+    public static void main(String[] args) {
+        System.out.print(&quot;Java&quot;); // 暂不换行
+        /* 第二次输出接着第一段文字 */
+        System.out.println(&quot; 21&quot;);
+        System.out.println(&quot;A\tB\n\&quot;完成\&quot;&quot;);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Program.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">Java 21
+A	B
+&quot;完成&quot;
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把第一处 print 换成 println，观察 21 移到哪一行。</p>
+<p><strong>参考答案</strong>　第二行。原有的前导空格仍会保留。main 是方法名，String 和 System 是类名，class 才是关键字。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=7">对应课程第 7,9–10 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch02"></a>
+<h2>02　字面量与字符、字符串的区别</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/02-literals/raw.md">查看原始记录</a>　W01-C06　12.7.docx P0049～P0080</p>
+<p>根据代码写法判断数据是什么，分清字面量、变量名、字符与字符串。</p>
+<p>原文覆盖：原文列出整数、小数、字符串、字符、布尔和 null，并用恐龙信息做打印练习。</p>
+<h3>直接写在源码里的值</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>示例</th>
+<th>含义</th>
+<th>本周先记住</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>18</code>、<code>-88</code></td>
+<td>常见整数写法</td>
+<td><code>18</code> 这种不带后缀的十进制整数字面量通常是 <code>int</code>；负号本身是运算符</td>
+</tr>
+<tr>
+<td><code>1.93</code></td>
+<td>浮点字面量</td>
+<td>没有 <code>F</code> 后缀时默认 <code>double</code></td>
+</tr>
+<tr>
+<td><code>&quot;霸王龙&quot;</code></td>
+<td>字符串字面量</td>
+<td>双引号，类型为 <code>String</code></td>
+</tr>
+<tr>
+<td><code>'公'</code>、<code>'A'</code></td>
+<td>字符字面量</td>
+<td>单引号，类型为 <code>char</code></td>
+</tr>
+<tr>
+<td><code>true</code>、<code>false</code></td>
+<td>布尔字面量</td>
+<td>小写，不加引号</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>空引用字面量</td>
+<td>可用于合适的引用类型，不能赋给 <code>int</code> 等基本类型</td>
+</tr>
+</tbody>
+</table></div>
+<h3>引号会改变含义</h3>
+<p><code>8</code> 是数值，<code>'8'</code> 是字符，<code>&quot;8&quot;</code> 是字符串；输出看着相似，参与运算时并不等价。
+变量名如 <code>age</code> 不加引号，<code>&quot;age&quot;</code> 则打印这三个字母。</p>
+<p><code>char</code> 表示一个 UTF-16 码元，并不保证能容纳任意完整 Unicode 字符。一些表情需要两个 <code>char</code>。
+这一步先正确使用 <code>'A'</code>、<code>'好'</code>；更完整的 Unicode 处理以后再展开。</p>
+<h3>转义与可读性</h3>
+<p><code>'\n'</code> 是换行字符，<code>'\t'</code> 是制表符，<code>'\\'</code> 是反斜杠。源码中的反斜杠是转义语法的一部分。
+<code>&quot;&quot;</code> 是空字符串；<code>' '</code> 是一个空格字符；<code>null</code> 则表示没有指向对象。三者不能混为一谈。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo1.java">Demo1.java</a>，AI 已运行，依次输出 <code>霸王龙</code>、<code>8</code>、<code>11.5</code>、<code>公</code>。</p>
+<p>AI 补充练习（下列独立片段尚未单独运行）：</p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">System.out.println(8 + 1);      // 预期 9
+System.out.println(&quot;8&quot; + 1);    // 预期 81
+System.out.println('8' + 1);    // 预期 57：字符参与数值运算
+</code></pre></figure>
+<p>可以先预测输出再运行。最后一个例子会在<a href="#ch06">类型转换</a>解释。</p>
+<h3>易错点与纠正</h3>
+<p>“字符内容只能有一个”应进一步限定为一个 <code>char</code> 可表示的码元或合法转义，不能推广成任意一个视觉字符。
+原文把 <code>null</code> 称为“空类型”是入门速记；不要写成 <code>null name;</code>，也不要把它看成第九种基本类型。</p>
+<h3>复习问题</h3>
+<ul>
+<li><code>null</code>、<code>&quot;null&quot;</code>、<code>&quot;&quot;</code> 和 <code>' '</code> 各自表示什么？</li>
+<li>给一个批次号选数据表示方式，并解释为什么不把它当整数做加法。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.10">JLS 21 §3.10：字面量</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.1">JLS 21 §4.2.1：char 的含义</a></p>
+<h3>最小示例：同样是 8，类型可以不同</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">System.out.println(8 + 1);    // 9：数值相加
+System.out.println(&quot;8&quot; + 1);  // 81：字符串拼接
+System.out.println('8' + 1);  // 57：字符提升为 int 后计算
+</code></pre></figure>
+<a id="ex02"></a>
+<h3>例 02　字面量、字符与字符串</h3>
+<p><strong>为什么 8、'8' 和 &quot;8&quot; 都能显示 8，和 1 相加却不同？</strong></p>
+<p>字面量是直接写在代码里的值。整数 8 用于数值计算，单引号包围的 '8' 是一个 char，双引号包围的 &quot;8&quot; 是字符串。char 参与普通整数加法时提升为 int，字符 '8' 对应 56。</p>
+<p>true 和 false 是布尔字面量，null 表示空引用。声明 String 变量后可以保存 null，但不能在空引用上直接调用方法。空串有长度，长度为零。</p>
+<p><strong>完整代码</strong>　<code>Literal.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Literal {
+    public static void main(String[] args) {
+        System.out.println(8 + 1);
+        System.out.println('8' + 1);
+        System.out.println(&quot;8&quot; + 1);
+        String name = null;
+        System.out.println(name == null);
+        System.out.println(&quot;&quot;.length());
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Literal.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">9
+57
+81
+true
+0
+</code></pre></figure>
+<p><strong>动手改一改</strong>　怎样把字符 '8' 还原为数字 8？</p>
+<p><strong>参考答案</strong>　验证它在 '0'～'9' 之间后，计算 '8' - '0'。两个字符的编码相差 8。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=12">对应课程第 12 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch03"></a>
+<h2>03　变量、作用域与八种基本数据类型</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/03-variables-types/raw.md">查看原始记录</a>　W01-C02　12.7.docx P0081～P0362</p>
+<p>用名字保存会变化的数据，理解声明、初始化、赋值、作用域与类型范围。</p>
+<p>原文覆盖：原文包含变量定义、余额与游戏伤害练习、变量注意事项、八种类型和 BMI 公式计算。</p>
+<h3>变量的三个动作</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int waferCount;       // 声明局部变量
+waferCount = 25;      // 第一次赋值
+waferCount = 24;      // 覆盖之前的值
+</code></pre></figure>
+<p><code>int waferCount = 25;</code> 则把声明和初始化写在一起。<code>waferCount = waferCount - 1;</code> 先计算右侧，再给左侧赋值。
+一个变量在某时刻记录一个值，不会自动保存历史变化。要做 MES 履历，需要另设记录机制。</p>
+<h3>原文整理与 AI 校正：类型表</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>数值表示位数</th>
+<th>主要范围或用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>8</td>
+<td>−128～127</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>16</td>
+<td>−32768～32767</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>32</td>
+<td>−2³¹～2³¹−1</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>64</td>
+<td>−2⁶³～2⁶³−1；较大整数字面量用 <code>L</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>32</td>
+<td>二进制浮点，约 6～7 位十进制有效数字；字面量常用 <code>F</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>64</td>
+<td>二进制浮点，约 15～16 位十进制有效数字</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>16</td>
+<td>0～65535，UTF-16 码元</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>不按固定语言级字节数填写</td>
+<td>只有 <code>true</code> / <code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是数值表示位数，不是计算整个对象、数组或局部变量实际内存占用的公式。
+浮点数还有正负零、无穷大、NaN 与非正规数；“最小值到最大值的连续实数区间”不是准确模型。</p>
+<h3>局部变量与字段不同</h3>
+<p>方法内的局部变量在读取前必须被明确赋值；数组元素和对象字段则有默认初始化规则。
+局部变量名不能在重叠的局部作用域中重复声明；不同方法里的局部变量可以同名。
+<code>{}</code> 用于帮助判断名字在哪段代码可用，不等于“所有不同花括号里都一定允许重名”。</p>
+<p><code>long count = 100;</code> 合法，右侧 <code>int</code> 可拓宽；超出 <code>int</code> 的十进制字面量通常要写 <code>L</code>。
+金额、精确测量等实际业务不要直接套用示例中的 <code>double</code> 余额模型；本章余额例子只练赋值与加减。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo2.java">Demo2</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo3.java">Demo3</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo4.java">Demo4</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo5.java">Demo5</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo6.java">Demo6</a>，均已由 AI 编译运行。</p>
+<ul>
+<li><code>Demo2</code> 当前源码初始值为 100、10、20，实际输出 <code>130.0</code>、<code>108.0</code>；Word 较早版本初始值为 0，截图输出 <code>30.0</code>。这是版本差异，不能混用预期。</li>
+<li><code>Demo3</code> 演示先算伤害再更新剩余量，实际两行输出 <code>1083.3</code>、<code>899.3</code>。</li>
+<li><code>Demo4</code> 连续赋值后四个值都是 10；实际开发优先可读的逐行初始化。</li>
+<li><code>Demo6</code> 注释中的重量与变量值不同，运行按变量 <code>88.9</code> 计算。这里仅检查公式与代码，不作健康判断。</li>
+</ul>
+<p>AI 补充练习：分别写一个未初始化局部变量、一个未手动赋值的对象字段，观察前者编译报错、后者具有默认值。</p>
+<h3>易错点与纠正</h3>
+<p>原文“boolean 1 个字节”不能作为 Java 语言的统一保证，应改为只掌握两个逻辑值。
+“double 范围最大”不等于能够精确保存任意 long；范围和精度是两回事。
+变量名 <code>a/b/c</code> 适合短小演示，项目中改用 <code>waferCount</code>、<code>priority</code> 等能表达含义的名字。</p>
+<h3>复习问题</h3>
+<ul>
+<li>能解释 <code>a = a + 10</code> 为什么不是数学等式吗？</li>
+<li>为批次号、晶圆数量和设备是否空闲分别选类型，并说明理由。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.12.5">JLS 21 §4.2 与 §4.12：基本类型、变量与初值</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.2">JLS 21 §5.1.2：拓宽转换也可能损失精度</a></p>
+<a id="ex03"></a>
+<h3>例 03　声明、赋值、标识符和作用域</h3>
+<p><strong>账户余额先增加再扣减，哪一步的值会被保留？</strong></p>
+<p>变量有类型、名称和当前值。等号右边先求值，再将结果存回左边。int balance = 10 建立初始值，balance = balance + 5 使用的是更新前的 10。</p>
+<p>局部变量在读取前必须明确赋值。代码块内声明的 fee 只在块内有效。标识符应表达用途，不能用数字开头、不能用保留关键字，类名常用大驼峰，变量名用小驼峰。</p>
+<p><strong>完整代码</strong>　<code>Variable.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Variable {
+    public static void main(String[] args) {
+        int balance = 10;
+        balance = balance + 5;
+        {
+            int fee = 2;
+            balance -= fee;
+        }
+        System.out.println(balance);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Variable.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">13
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把最后一行改为打印 fee，为什么编译失败？</p>
+<p><strong>参考答案</strong>　离开右花括号后，局部变量 fee 已不在作用域中。若后续还要用它，应在外层声明。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=13">对应课程第 13–15,19 集</a></p>
+<a id="ex04"></a>
+<h3>例 04　八种基本类型、范围与溢出</h3>
+<p><strong>怎样为数量、金额示例、字符和状态挑类型？</strong></p>
+<p>整数 byte、short、int、long 分别是 8、16、32、64 位有符号数。n 位有符号整数的范围是 −2^(n−1) 到 2^(n−1)−1。例如 byte 的范围为 −128～127。</p>
+<p>float 和 double 分别是 32、64 位浮点数，注意精度；char 表示 16 位 UTF-16 码元；boolean 只表示真或假。不要假定 boolean 的内存占用。较大的 long 字面量加 L，float 字面量加 F。编号若含前导零，应保留为 String。</p>
+<p><strong>完整代码</strong>　<code>Types.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Types {
+    public static void main(String[] args) {
+        byte level = 127;
+        short count = 300;
+        int max = Integer.MAX_VALUE;
+        long total = 3_000_000_000L;
+        float rate = 1.5F;
+        double price = 2.75;
+        char grade = 'A';
+        boolean ok = true;
+        System.out.println(level + &quot; &quot; + count + &quot; &quot; + total);
+        System.out.println(rate + &quot; &quot; + price + &quot; &quot; + grade + &quot; &quot; + ok);
+        System.out.println(max + 1);
+        System.out.println((long) max + 1);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Types.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">127 300 3000000000
+1.5 2.75 A true
+-2147483648
+2147483648
+</code></pre></figure>
+<p><strong>动手改一改</strong>　为什么 long x = max + 1 仍得到负数？</p>
+<p><strong>参考答案</strong>　右边先按 int 加法溢出，之后才转换成 long。要在加法前扩大至少一个操作数，例如 max + 1L。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=16">对应课程第 16–17 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch04"></a>
+<h2>04　Scanner 键盘录入与输入校验</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/04-scanner-input/raw.md">查看原始记录</a>　W01-C07　12.7.docx P0363～P0496</p>
+<p>把控制台文本变成程序数据，并在错误输入后继续接收下一次输入。</p>
+<p>原文覆盖：原文以“找到 Scanner 并让它干活”说明录入整数、小数、字符串，随后练习求和与公式输入。</p>
+<h3>导入、创建、读取</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.Scanner;
+// 以下语句写在方法体中
+Scanner scanner = new Scanner(System.in);
+int count = scanner.nextInt();
+</code></pre></figure>
+<p><code>import</code> 让源码可以使用简写类名，不是“安装 Scanner”。<code>System.in</code> 是标准输入；一个控制台练习通常复用一个 Scanner。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>读取含义</th>
+<th>常见问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nextInt()</code></td>
+<td>下一个整数 token</td>
+<td><code>abc</code> 或超出 int 范围会失败</td>
+</tr>
+<tr>
+<td><code>nextDouble()</code></td>
+<td>下一个可解析为 double 的 token</td>
+<td>仍需检查业务范围和有限性</td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td>下一个非空白 token</td>
+<td>不能读取带空格的完整一句话</td>
+</tr>
+<tr>
+<td><code>nextLine()</code></td>
+<td>当前行剩余文本</td>
+<td>前一次 token 读取可能留下换行</td>
+</tr>
+</tbody>
+</table></div>
+<h3>解析合法不等于业务合法</h3>
+<p>晶圆数量 <code>-3</code> 能解析为整数，但不符合“必须大于 0”的教学规则。
+<code>hasNextInt()</code> 可先判断下个 token；判断失败后必须消费非法 token，否则循环会反复读同一份错误输入。
+另外要区分“输入不合法”和“输入流已经结束”，EOF 后不应无限重试。</p>
+<p>整行读取再 <code>trim()</code>、<code>Integer.parseInt()</code>，能统一处理空行、非数字和整数溢出。
+补充示例用一小段 <code>try/catch</code> 处理解析错误；异常体系将在后续章节系统学习。</p>
+<h3>关闭谁创建的输入源</h3>
+<p>关闭包装 <code>System.in</code> 的 Scanner 也会关闭底层输入。独立程序结束时可以关闭；共享工具方法不要随手关闭传入的 Scanner。
+不要在一个程序里创建多个 Scanner 争用同一个 <code>System.in</code>。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo7.java">Demo7.java</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo8.java">Demo8.java</a>。
+AI 运行 <code>Demo7</code>，输入 10、20，最后得到 30；输入 <code>abc</code> 时出现 <code>InputMismatchException</code>。
+<code>Demo8</code> 输入正常数据可以计算，身高输入 0 时产生 <code>Infinity</code>，说明仍缺业务检查。</p>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/InputValidationDemo.java">InputValidationDemo.java</a>。
+该示例逐行读取，拒绝空行、非数字、超出 int 范围、0 与负数，接受后仍可继续输入，并支持 <code>q</code> 与 EOF 退出。
+具体运行结果见<a href="#checks">练习核对记录</a>。</p>
+<h3>易错点与纠正</h3>
+<p>不能只把 <code>nextInt()</code> 包进无限循环，却不消费非法输入。
+<code>nextInt()</code> 后立即 <code>nextLine()</code> 读到空文本，通常是剩余换行，不是 Scanner 随机失效。
+<code>double</code> 可出现 <code>NaN</code> 与无穷大；若用于必须是有限正数的教学输入，可检查 <code>Double.isFinite(value) &amp;&amp; value &gt; 0</code>。</p>
+<h3>复习问题</h3>
+<ul>
+<li>为什么输入 -3 与 abc 应归为两种不同的错误？</li>
+<li>连续输入空行、abc、0、-1、25、q，说明每一步程序为什么能继续或退出。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Scanner.html">Java 21 Scanner API：token、读取方法与 close</a></p>
+<h3>最小示例：错误输入后继续读取</h3>
+<p>下面是方法体片段，需要导入 <code>java.util.Scanner</code>。整行读取、解析、业务校验分开处理。</p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">Scanner scanner = new Scanner(System.in);
+while (scanner.hasNextLine()) {       // EOF 时结束
+    String text = scanner.nextLine().trim();
+    if (text.equalsIgnoreCase(&quot;q&quot;)) break;
+    try {
+        int count = Integer.parseInt(text);
+        if (count &lt;= 0) {
+            System.out.println(&quot;数量必须大于 0&quot;);
+            continue;
+        }
+        System.out.println(&quot;有效数量：&quot; + count);
+    } catch (NumberFormatException exception) {
+        System.out.println(&quot;请输入 int 范围内的整数&quot;);
+    }
+}
+// 只有独立程序全部结束、不再读取时才关闭共享输入。
+</code></pre></figure>
+<p><code>abc</code>、空行、超出 int 范围的数字属于解析失败；0 和负数属于业务校验失败。两类错误都不能被当作有效输入。</p>
+<a id="ex05"></a>
+<h3>例 05　键盘录入、分隔符与换行</h3>
+<p><strong>连续读取两个整数和一行文字时，为什么读到了空串？</strong></p>
+<p>Scanner.nextInt() 读取下一个整数，通常停在其后的分隔符前。nextLine() 从当前处读取本行剩余内容并越过行分隔符。两个整数后立刻换行时，本行剩余长度为 0。</p>
+<p>本题规定第一行放两个合法整数，第二行放姓名。先单独消费行尾，再读取姓名。若姓名和数字在同一行，应保留第一次 nextLine 的结果。一个程序共享一个标准输入读取器。</p>
+<p><strong>完整代码</strong>　<code>ScannerInput.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class ScannerInput {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int a = in.nextInt();
+        int b = in.nextInt();
+        String rest = in.nextLine();
+        String name = in.nextLine();
+        System.out.println(rest.length());
+        System.out.println(name + &quot; &quot; + ((long) a + b));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java ScannerInput.java</code>。</p>
+<p>示例输入</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">10 20
+小林
+</code></pre></figure>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">0
+小林 30
+</code></pre></figure>
+<p><strong>动手改一改</strong>　第二个数字后多打两个空格会怎样？</p>
+<p><strong>参考答案</strong>　rest 含两个空格，长度变为 2。若要处理非数字输入，见下一节的整行解析。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20">对应课程第 20–21 集</a></p>
+<a id="ex06"></a>
+<h3>例 06　整行解析、非法输入与结束条件</h3>
+<p><strong>输错一次后，怎样让程序继续接收下一行？</strong></p>
+<p>每轮先用 hasNextLine 判断输入是否结束，再读取整行。这样错误文本也已被消费。strip 去掉首尾空白，parseInt 尝试把文本转成 int。格式不合法或超出范围都会触发 NumberFormatException。</p>
+<p>能转换为整数只说明格式正确。数量必须大于零是另一条业务规则。遇到 q 主动结束，文件结束时循环自然退出。这里先使用循环和异常处理，后面再分解控制流程。</p>
+<p><strong>完整代码</strong>　<code>Retry.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Retry {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        while (in.hasNextLine()) {
+            String text = in.nextLine().strip();
+            if (text.equalsIgnoreCase(&quot;q&quot;)) break;
+            try {
+                int n = Integer.parseInt(text);
+                System.out.println(n &gt; 0 ? &quot;收到 &quot; + n : &quot;需要正数&quot;);
+            } catch (NumberFormatException e) {
+                System.out.println(&quot;请重输整数&quot;);
+            }
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Retry.java</code>。</p>
+<p>示例输入</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">abc
+0
+25
+q
+</code></pre></figure>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">请重输整数
+需要正数
+收到 25
+</code></pre></figure>
+<p><strong>动手改一改</strong>　先输 2147483648 再输 1，能继续吗？</p>
+<p><strong>参考答案</strong>　第一行超过 int 范围，打印重输提示。第二行仍能得到“收到 1”。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20">对应课程第 20–22 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch05"></a>
+<h2>05　算术运算、数位拆分与时间换算</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/05-arithmetic-digits/raw.md">查看原始记录</a>　W01-C08　12.7.docx P0497～P0610</p>
+<p>根据操作数类型推断计算结果，用整除和余数拆出分组与剩余部分。</p>
+<p>原文覆盖：原文按整数/小数运算、拆三位数、秒数转时分秒的顺序练习 +、-、*、/、%。</p>
+<h3>原文整理与 AI 补充：先看两侧是什么类型</h3>
+<p><code>10 / 3</code> 的结果是 3；<code>10.0 / 3</code> 的结果是近似小数。整数除法向 0 截断，所以 <code>-10 / 3</code> 是 −3。
+对本章的整数取余，<code>-10 % 3</code> 是 −1；不要直接把负数余数当成一定非负的数学模。</p>
+<p><code>double result = 10 / 3;</code> 得到 3.0，因为先做整数除法。
+想保留小数，应在运算前写 <code>(double) 10 / 3</code>；<code>(double) (10 / 3)</code> 已经来不及恢复被截去的部分。</p>
+<p>整数除以 0 会失败；浮点除以 0 可能产生无穷大或 NaN。浮点数也可能有二进制表示误差。
+业务程序应检查输入，不应把“程序没有抛异常”当成计算合理。</p>
+<h3>三位数拆分</h3>
+<p>对 100～999 的正整数 <code>number</code>：</p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int units = number % 10;
+int tens = number / 10 % 10;
+int hundreds = number / 100;
+</code></pre></figure>
+<p><code>/ 10</code> 去掉末位，<code>% 10</code> 取当前末位。先写清正三位数前提；如果放任负数或四位数输入，含义会改变。</p>
+<h3>秒数换算</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int hours = seconds / 3600;
+int minutes = seconds % 3600 / 60;
+int remainingSeconds = seconds % 60;
+</code></pre></figure>
+<p>适用于非负总秒数，小时允许超过 23。<code>3661</code> 得到 <code>1 1 1</code>，<code>7220</code> 得到 <code>2 0 20</code>。
+Word 图片的输入上限为 10⁸，<code>int</code> 足够；如果需求改成更大累计时长，再核对范围。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo9.java">Demo9</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo10.java">Demo10</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo11.java">Demo11</a>，均已由 AI 运行。
+<code>Demo10</code> 输入 123，除回显外依次打印个位 3、十位 2、百位 1；当前版本没有验证“三位数”前提。
+<code>Demo11</code> 固定 3661 秒，输出三行 1。</p>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/NumericRulesDemo.java">NumericRulesDemo</a>比较除法前后强转、负数余数和浮点除零。
+建议自测秒数 0、59、60、3599、3600，不只检查一般输入。</p>
+<h3>易错点与纠正</h3>
+<p>“其他运算与数学完全一样”过于宽泛：整数有范围限制，浮点有舍入，整除有截断，负余数也要按语言规则理解。
+<code>a * b</code> 先按操作数类型计算；最后赋给 long 不会自动修复已经发生的 int 溢出，必要时在乘法前提升。
+本章涉及的 <code>/</code> 和 <code>%</code> 同优先级、从左到右结合；含义不清时加括号。</p>
+<h3>复习问题</h3>
+<ul>
+<li><code>10 / 3</code>、<code>10.0 / 3</code>、<code>(double)(10 / 3)</code> 为什么不同？</li>
+<li>解释“总秒数 % 3600 / 60”为什么不用再减一次小时数。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17">JLS 21 §15.17：乘除与余数</a></p>
+<a id="ex07"></a>
+<h3>例 07　浮点公式与输入前提</h3>
+<p><strong>公式中有平方和除法，为什么先检查分母？</strong></p>
+<p>原稿用体重除以身高的平方练习读取浮点数。本例输入单位为千克、米，只演示计算。用括号把分母作为整体，先乘后除。若写成 w / h * h，则按从左到右的顺序先除再乘。</p>
+<p>浮点数除以零可能得到无穷大或 NaN。检查输入能否解析、是否有限且大于零，再检查结果。固定 Locale.ROOT 可让十进制小数点和输出格式一致。</p>
+<p><strong>完整代码</strong>　<code>Formula.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Formula {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in).useLocale(Locale.ROOT);
+        if (!in.hasNextDouble()) return;
+        double w = in.nextDouble();
+        if (!in.hasNextDouble()) return;
+        double h = in.nextDouble();
+        if (!Double.isFinite(w) || !Double.isFinite(h) || w &lt;= 0 || h &lt;= 0) {
+            System.out.println(&quot;无效输入&quot;);
+            return;
+        }
+        double value = w / (h * h);
+        if (Double.isFinite(value) &amp;&amp; value &gt; 0) System.out.printf(Locale.ROOT, &quot;%.2f%n&quot;, value);
+        else System.out.println(&quot;超出范围&quot;);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Formula.java</code>。</p>
+<p>示例输入</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">80 2
+</code></pre></figure>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">20.00
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把第二个数改成 0，结果是什么？</p>
+<p><strong>参考答案</strong>　在除法之前就输出“无效输入”。两个输入无法解析时本例直接结束。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=18">对应课程第 18,22 集</a></p>
+<a id="ex08"></a>
+<h3>例 08　整数除法、取余与数位拆分</h3>
+<p><strong>如何从 738 取出百位、十位、个位？</strong></p>
+<p>整数相除向零截断，取余保留除不尽的部分。738 / 10 得 73，继续对 10 取余就留下十位 3。最低位直接取余，最高位可用除法去掉后两位。</p>
+<p>例子限定在三位正整数。10 / 3 先给出 3，再赋给 double 也只有 3.0。要得到小数，除法发生前至少一边要是浮点数。整数除以零会抛异常。</p>
+<p><strong>完整代码</strong>　<code>Digits.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Digits {
+    public static void main(String[] args) {
+        int n = 738;
+        if (n &lt; 100 || n &gt; 999) return;
+        System.out.println(n / 100);
+        System.out.println(n / 10 % 10);
+        System.out.println(n % 10);
+        System.out.println(-10 / 3 + &quot; &quot; + -10 % 3);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Digits.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">7
+3
+8
+-3 -1
+</code></pre></figure>
+<p><strong>动手改一改</strong>　输入 105 时十位会丢吗？</p>
+<p><strong>参考答案</strong>　不会，105 / 10 得 10，10 % 10 得 0。负数取余的符号要注意被除数。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=23">对应课程第 23–24 集</a></p>
+<a id="ex09"></a>
+<h3>例 09　整除和余数的组合应用</h3>
+<p><strong>把总秒数转换成时、分、秒，为什么分钟还要取余？</strong></p>
+<p>总分钟数含有整小时。先用总秒数除以 3600 得小时，再把剩余秒数除以 60 得分钟。最后对 60 取余得到秒。小时允许超过 23，因为这里计算持续时间。</p>
+<p>也可写 seconds / 60 % 60。检查结果时，用小时乘 3600 加上分钟乘 60 和秒，应当回到原数。0 和 3599 能检验起点及进位前的边界。</p>
+<p><strong>易错点</strong>　Demo11 的计算和输出正确。注释中的 3661 % 3600 应直接写成 61，商 1 来自 3661 / 3600。</p>
+<p><strong>完整代码</strong>　<code>TimeParts.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class TimeParts {
+    public static void main(String[] args) {
+        int seconds = 3661;
+        int h = seconds / 3600;
+        int m = seconds % 3600 / 60;
+        int s = seconds % 60;
+        System.out.println(h + &quot; &quot; + m + &quot; &quot; + s);
+        System.out.println(h * 3600 + m * 60 + s);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java TimeParts.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">1 1 1
+3661
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把输入改为 90061，为什么不能给小时再对 24 取余？</p>
+<p><strong>参考答案</strong>　持续时间是 25 小时 1 分 1 秒。对 24 取余会丢掉完整的一天。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=25">对应课程第 25 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch06"></a>
+<h2>06　自动类型提升与强制类型转换</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/06-type-conversions/raw.md">查看原始记录</a>　W01-C09　12.7.docx P0611～P0701</p>
+<p>解释为什么看起来放得下的结果仍报类型错误，以及强转会失去什么。</p>
+<p>原文覆盖：原文介绍 byte/short 运算提升、强制转换括号、300 转 byte，以及字符大小写转换。</p>
+<h3>原文整理与 AI 补充：表达式也有类型</h3>
+<p>常见二元数值运算中，<code>byte</code>、<code>short</code>、<code>char</code> 会提升到 <code>int</code>；随后通常按 <code>double</code>、<code>float</code>、<code>long</code>、<code>int</code> 中适用的类型运算。
+这条规则不能直接套给所有运算符或所有赋值场景。</p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">short a = 100;
+short b = 200;
+int sum = a + b;             // 合法，表达式类型为 int
+short small = (short)(a+b);  // 此例 300 在 short 范围内
+byte wrapped = (byte)(a+b); // 此例结果为 44
+</code></pre></figure>
+<p><code>short sum = a + b;</code> 会编译失败。赋值时，能表示目标类型的某些整型常量表达式是特殊情况，例如 <code>byte n = 10;</code> 合法。</p>
+<h3>拓宽不是“绝不失真”</h3>
+<p><code>long → float</code> 在语法上可以自动转换，但某些整数会被舍入。
+补充示例把 16777217L 转 float 后再转回 long，得到 16777216。
+表示范围更大不代表相同的整数精确度；不要只背一条“大类型接小类型”的线。</p>
+<h3>强转整体结果</h3>
+<p><code>(byte)(a + b)</code> 与 <code>(byte)a + b</code> 不同。后者先转 <code>a</code>，再参与加法，结果仍通常为 int。
+<code>(int) 3.9</code> 得到 3，不是四舍五入；<code>(int) -3.9</code> 得到 −3。
+强转是明确要求语言执行转换，不是自动验证值是否满足业务限制。</p>
+<h3>原文整理与限制：字符加 32</h3>
+<p><code>(char)('B' + 32)</code> 得到 <code>'b'</code>，因为基本拉丁大写字母与小写字母的码值相差 32。
+这个技巧仅适用于已确认处于 <code>'A'..'Z'</code> 的输入，不能处理所有语言的大小写。
+通用字符转换应优先了解 <code>Character.toLowerCase</code>；字符串大小写还有地区相关规则，本周先标记扩展。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo12.java">Demo12.java</a>已由 AI 运行，输出 <code>b</code>。
+原文的 short 加法类型错误与 <code>String result = switch...</code> 错误会在<a href="#checks">练习核对记录</a>保留独立复现结论。</p>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/NumericRulesDemo.java">NumericRulesDemo.java</a>，其中强转 300 到 byte 输出 44。
+建议先写下 byte 的取值范围，再说明为什么 44 不是“正常保留了 300”。</p>
+<h3>易错点与纠正</h3>
+<p>类型提升链中的 char 不是“先转 short 再转 int”；char 与 short 的符号和范围不同。
+不能把强转当作防溢出办法；应先检查范围、选择适合的类型，再决定是否转换。
+原文的数值类型范围排列是速记，不是完整的转换关系，也不适用于 boolean。</p>
+<h3>复习问题</h3>
+<ul>
+<li>为什么 <code>byte a=10,b=20; byte c=a+b;</code> 不行，而某些常量赋值可以？</li>
+<li>解释“拓宽后精度损失”与“窄化后只留低位”的区别。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6">JLS 21 §5.1.2～5.1.3、§5.6：转换与数值提升</a></p>
+<a id="ex10"></a>
+<h3>例 10　自动提升、强制转换与字符运算</h3>
+<p><strong>两个 short 相加，结果还能直接给 short 吗？</strong></p>
+<p>普通算术中，byte、short 和 char 通常先提升到 int。即使计算结果 300 能放进 short，变量相加的表达式类型仍为 int。强转要包住整个表达式，并先确认范围。</p>
+<p>转成更宽的浮点类型也可能丢精度。16777217 转成 float 后再转回 int 就少 1。字符 'A' 加 1 得数值 66，转回 char 显示 B。字符加固定偏移量只适用于已知编码范围。</p>
+<p><strong>完整代码</strong>　<code>Conversion.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Conversion {
+    public static void main(String[] args) {
+        short a = 100, b = 200;
+        int sum = a + b;
+        if (sum &gt;= Short.MIN_VALUE &amp;&amp; sum &lt;= Short.MAX_VALUE) {
+            short safe = (short) sum;
+            System.out.println(safe);
+        }
+        System.out.println((byte) 130);
+        System.out.println((int) (float) 16777217);
+        System.out.println((char) ('A' + 1));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Conversion.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">300
+-126
+16777216
+B
+</code></pre></figure>
+<p><strong>动手改一改</strong>　(byte) a + b 与 (byte) (a + b) 一样吗？</p>
+<p><strong>参考答案</strong>　前者只转 a，做加法时又提升为 int。后者把和转成 byte，300 会变成 44。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=26">对应课程第 26,27 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch07"></a>
+<h2>07　字符串拼接、赋值、比较与逻辑运算</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/07-operators-expressions/raw.md">查看原始记录</a>　W01-C10　12.7.docx P0702～P0959</p>
+<p>读出一个表达式的值与副作用，正确表达范围、组合条件与二选一结果。</p>
+<p>原文覆盖：原文依次记录字符串加号、自增自减、赋值、比较、逻辑、短路、三元表达式和优先级。</p>
+<h3>字符串加号从左往右看</h3>
+<p><code>10 + 8 + &quot;岁&quot;</code> 得到 <code>&quot;18岁&quot;</code>；继续 <code>+ 1 + 2</code> 得到 <code>&quot;18岁12&quot;</code>。
+需要加数时写括号：<code>10 + 8 + &quot;岁&quot; + (1 + 2)</code>。
+这里讨论的是 <code>+</code> 的拼接含义；字符串还有许多方法，并非“字符串只能进行一种操作”。</p>
+<h3>赋值、自增</h3>
+<p><code>a++</code> 与 <code>++a</code> 都会让 a 加一；单独作为语句时结果相同，放进表达式时，前者使用旧值、后者使用新值。
+自减同理。a 为 3 时，a-- 取 3，--a 取 2（分别从 3 开始）。
+<code>a += b</code> 带有隐式转换语义，不能在所有类型上简单等同于源码替换 <code>a = a + b</code>。
+例如 <code>byte x=1; x+=1;</code> 合法，而直接 <code>x=x+1;</code> 涉及 int 到 byte 的转换问题。</p>
+<h3>原文整理与 AI 校正：关系、区间、短路</h3>
+<p>关系运算结果是 boolean；<code>=</code> 是赋值，<code>==</code> 才是相等判断。
+数字比较与字符串内容比较要区分；字符串内容通常使用 <code>equals</code>，并注意空引用。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>要表达的意思</th>
+<th>推荐写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>闭区间 [1,10]</td>
+<td><code>number &gt;= 1 &amp;&amp; number &lt;= 10</code></td>
+</tr>
+<tr>
+<td>开区间 (1,10)</td>
+<td><code>number &gt; 1 &amp;&amp; number &lt; 10</code></td>
+</tr>
+<tr>
+<td>不在闭区间 [1,10]</td>
+<td><code>number &lt; 1 || number &gt; 10</code></td>
+</tr>
+<tr>
+<td>非空且有文本</td>
+<td><code>text != null &amp;&amp; !text.isBlank()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>对 boolean，<code>&amp;</code>、<code>|</code> 会计算两边，<code>&amp;&amp;</code>、<code>||</code> 具有短路行为；对整数，<code>&amp;</code>、<code>|</code> 还可用于位运算。
+<code>&amp;&amp;</code> 左边为 false 时跳过右边，<code>||</code> 左边为 true 时跳过右边。<code>!</code> 取反；异或 <code>^</code> 本周了解即可。</p>
+<h3>三元与优先级</h3>
+<p><code>int max = a &gt; b ? a : b;</code> 从两个值中选择一个，不是任意 if-else 代码块的等价替代物。
+本周掌握简化顺序：括号 → 算术 → 比较 → 逻辑 → 三元 → 赋值。
+该顺序是入门摘要，不覆盖所有细节；遇到混合表达式先用括号写清意图。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo13.java">Demo13</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo14.java">Demo14</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo15.java">Demo15</a>。
+AI 运行 <code>Demo13</code>，结果 a 为 30，b 为 20。<code>Demo15</code> 输入 1 或 10 都输出 false，原因是源码实现了开区间，而描述“1～10”没有说明是否包含端点。
+若题意为包含 1、10，建议使用上表闭区间写法，原代码保留供对照。</p>
+<p>Word 还有四位回文数、包含 7 或 7 的倍数案例，可用本章的 <code>&amp;&amp;</code>、<code>||</code> 自己重新实现；尚未把这些文字片段当成原项目已完成的类。
+AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/NumericRulesDemo.java">NumericRulesDemo</a>核对短路计数和闭区间端点。</p>
+<h3>易错点与纠正</h3>
+<p>原文一处“不在 1～10”使用 <code>&lt;=1 || &gt;=10</code>，另一处使用 <code>&lt;1 || &gt;10</code>；它们针对不同区间，需先明确需求。
+不能把 <code>1 &lt;= n &lt;= 10</code> 当 Java 的连写区间判断。
+不要依赖一串 <code>i++</code> 的技巧题提高业务代码复杂度；先让条件可读。</p>
+<h3>复习问题</h3>
+<ul>
+<li><code>text != null &amp;&amp; ...</code> 换成单个 &amp; 为什么可能出错？</li>
+<li>测试 0、1、2、9、10、11，分别列出开区间与闭区间结果。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.23">JLS 21 §15.18、§15.23～15.26：拼接、逻辑与赋值</a></p>
+<a id="ex11"></a>
+<h3>例 11　加法与字符串拼接</h3>
+<p><strong>同样有两个数字和一段文字，为什么会输出 12 或 3？</strong></p>
+<p>加号按左结合解析。1 + 2 先完成加法，遇到后面的字符串才转换成文本。若一开始左侧就是字符串，后续两个加号都用于拼接。</p>
+<p>括号能明确表达先求和的意图。两个 char 用加号时会按数值运算，要输出连续字符可以先给出空串。</p>
+<p><strong>完整代码</strong>　<code>Concat.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Concat {
+    public static void main(String[] args) {
+        System.out.println(1 + 2 + &quot;个&quot;);
+        System.out.println(&quot;数量&quot; + 1 + 2);
+        System.out.println(&quot;数量&quot; + (1 + 2));
+        System.out.println('A' + 'B');
+        System.out.println(&quot;&quot; + 'A' + 'B');
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Concat.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">3个
+数量12
+数量3
+131
+AB
+</code></pre></figure>
+<p><strong>动手改一改</strong>　&quot;结果&quot; + 2 * 3 会给出什么？</p>
+<p><strong>参考答案</strong>　乘法优先于加法，所以先算 6，再拼成“结果6”。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=28">对应课程第 28 集</a></p>
+<a id="ex12"></a>
+<h3>例 12　自增、自减与复合赋值</h3>
+<p><strong>赋值时读到的是更新前还是更新后的值？</strong></p>
+<p>后置 x++ 先交出旧值再加一，前置 ++x 先加一再交出新值。自减同理。独立写成一条语句时，两种写法对 x 的最终影响相同。</p>
+<p>复合赋值包含向左侧类型的转换。byte 的 127 加 1 后转回 byte 得 −128。这也解释了为什么 b += 1 能编译而 b = b + 1 通常不能。</p>
+<p><strong>完整代码</strong>　<code>Update.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Update {
+    public static void main(String[] args) {
+        int x = 3;
+        int before = x++;
+        int after = ++x;
+        System.out.println(before + &quot; &quot; + after + &quot; &quot; + x);
+        System.out.println(x--);
+        System.out.println(--x);
+        byte b = 127;
+        b += 1;
+        System.out.println(b);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Update.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">3 5 5
+5
+3
+-128
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 x++ 独立出来再赋值，如何保留旧含义？</p>
+<p><strong>参考答案</strong>　先写 int before = x，再写 x++。复杂表达式拆开后更容易检查每一步。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=29">对应课程第 29–30 集</a></p>
+<a id="ex13"></a>
+<h3>例 13　关系、逻辑、短路与三元表达式</h3>
+<p><strong>如何同时判断区间和除法是否安全？</strong></p>
+<p>比较产生 boolean。闭区间 1～10 要同时满足下界和上界，区间外只要违反任一条件。不能连写 1 &lt;= n &lt;= 10，因为第一次比较已得到布尔值。</p>
+<p>&amp;&amp; 左边为假就跳过右边，</p>
+<p>左边为真就跳过右边。布尔 &amp; 和竖线单写时两边都求值，! 取反，^ 表示恰好一边为真。三元表达式只执行被选中的结果分支。</p>
+<p><strong>完整代码</strong>　<code>Logic.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Logic {
+    public static void main(String[] args) {
+        int n = 1, d = 0;
+        boolean inside = n &gt;= 1 &amp;&amp; n &lt;= 10;
+        boolean outside = n &lt; 1 || n &gt; 10;
+        System.out.println(inside + &quot; &quot; + outside);
+        System.out.println(d != 0 &amp;&amp; n / d &gt; 1);
+        System.out.println(inside ? &quot;区间内&quot; : &quot;区间外&quot;);
+        System.out.println(!inside ^ outside);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Logic.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">true false
+false
+区间内
+false
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把除法前的 &amp;&amp; 改成 &amp; 会怎样？</p>
+<p><strong>参考答案</strong>　仍会计算右边的整数除法，抛 ArithmeticException。原练习 Demo15 采用开区间，所以 1 和 10 都得到 false。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=31">对应课程第 31–35 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch08"></a>
+<h2>08　if 分支、嵌套判断与业务边界</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/08-if-branches/raw.md">查看原始记录</a>　W01-C11　12.7.docx P0960～P1242</p>
+<p>根据条件选择执行路径，并把输入合法性与正常业务分支分开。</p>
+<p>原文覆盖：原文从单 if 到血量上下限、成绩、多分支价格、优惠对比，再穿插 Collatz 变换案例。</p>
+<h3>三种常见形式</h3>
+<ul>
+<li>单 if：条件满足才做一件事。</li>
+<li>if-else：两条路径只执行一条。</li>
+<li>if-else if-else：自上而下判断，命中后不再继续检查后续分支。</li>
+</ul>
+<p>成绩例子先检查 <code>score &gt;= 0 &amp;&amp; score &lt;= 100</code>，再检查是否至少 60。后续若需要浮点的完整校验，可先排除 NaN 与无穷大。
+多条独立 if 可能同时命中；它们不等同于 else-if 链。</p>
+<h3>业务顺序也影响结果</h3>
+<p>血量例子先扣伤害、将结果下限限制为 1，再恢复并将上限限制为 200。
+如果规则明确先受伤再恢复，就不能随意合并成一个“最后再限制”的公式。
+负伤害、负恢复量与整数溢出属于题目尚需补充的输入规则。</p>
+<p>优惠对比先分别计算价格，再比较。两家同价时也要有分支；原文只写 <code>&lt;</code> 与 <code>else</code>，会把同价归入第二家。
+满减阈值要测试刚好等于 10、50、100、200 等位置，避免分支出现空档或重叠。</p>
+<h3>把大任务拆成明确问题</h3>
+<p>每条规则说明输入、前置条件、成功动作、拒绝原因。例如教学“创建批次”先验证批次号非空、数量大于 0，再考虑创建。
+这些只是教学校验示意，本周还没有完成 Mini MES 的实际功能。</p>
+<h3>Collatz 的单次与重复变换不同</h3>
+<p>单次按奇偶执行 <code>n / 2</code> 或 <code>3 * n + 1</code>；重复版本还需要循环条件。
+输入 1 时，单次变换可得到 4，而“已经到 1 就停止”的重复版本不会再变换。这是需求差异。
+实现重复变换时应限制正整数输入、检查乘法溢出并设置步数上限，不把有限样例当作所有输入的终止证明。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo16.java">Demo16.java</a>。当前活跃的 main 是成绩判断，固定分数 80，AI 运行输出 <code>通过</code>。
+血量案例在这个源文件里被注释，不会因为看到代码就当作本次执行过。</p>
+<p>AI 建议练习：为 0、59.9、60、100、101 分分别写预期；为优惠方案加上“同价”分支。
+Word 中的 Collatz 与完整优惠片段尚未作为独立源码运行；本轮不将它们计为已完成程序。</p>
+<h3>易错点与纠正</h3>
+<p>原文标题把 while 混在 if 的判断语句里；while 是循环，不应放进 if 语法分类。
+<code>if (condition);</code> 的分号会形成空语句，使后面的代码块不再按预期受条件控制。
+本章健康/价格/游戏案例只用于演示条件，不提供医疗或真实计费规则。</p>
+<h3>复习问题</h3>
+<ul>
+<li>用两个独立 if 与用 if-else 检查成绩，会有什么差别？</li>
+<li>列出一个输入恰好等于阈值的例子，说明它该归哪个分支。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.9">JLS 21 §14.9：if 语句</a></p>
+<h3>最小示例：先验证范围，再分级</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">double score = 80;
+if (!Double.isFinite(score) || score &lt; 0 || score &gt; 100) {
+    System.out.println(&quot;成绩不合法&quot;);
+} else if (score &gt;= 90) {
+    System.out.println(&quot;优秀&quot;);
+} else if (score &gt;= 60) {
+    System.out.println(&quot;通过&quot;);
+} else {
+    System.out.println(&quot;未通过&quot;);
+}
+</code></pre></figure>
+<p>用 0、59.9、60、89.9、90、100、101 和 NaN 检查分支边界。这里只是程序分级示例，不替代实际业务标准。</p>
+<a id="ex14"></a>
+<h3>例 14　单分支、二选一和多档判断</h3>
+<p><strong>为什么 90 分必须先比较 90 再比较 60？</strong></p>
+<p>if 只在条件成立时执行，else 处理另一种情况。else if 链只执行第一个成立的分支。若先判断大于等于 60，高分也会提前归入通过。</p>
+<p>先排除范围外的值，再从高到低检查阈值。多个独立的 if 可以同时生效，这里用单独的 if 记录满分次数。大括号能让控制范围一目了然。</p>
+<p><strong>完整代码</strong>　<code>Branch.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Branch {
+    public static void main(String[] args) {
+        int perfect = 0;
+        for (int score : new int[]{-1, 59, 60, 90, 100, 101}) {
+            if (score == 100) perfect++;
+            if (score &lt; 0 || score &gt; 100) System.out.println(&quot;无效&quot;);
+            else if (score &gt;= 90) System.out.println(&quot;优秀&quot;);
+            else if (score &gt;= 60) System.out.println(&quot;通过&quot;);
+            else System.out.println(&quot;未通过&quot;);
+        }
+        System.out.println(&quot;满分 &quot; + perfect);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Branch.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">无效
+未通过
+通过
+优秀
+优秀
+无效
+满分 1
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把第二个 else if 的 &gt;= 改成 &gt; 会漏掉谁？</p>
+<p><strong>参考答案</strong>　恰好 60 分会被归到未通过。测试阈值时至少检查前一位、阈值本身和后一位。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=36">对应课程第 36–40 集</a></p>
+<a id="ex15"></a>
+<h3>例 15　按顺序更新数值与比较优惠</h3>
+<p><strong>先受伤再恢复，能把两步合成一次加减吗？</strong></p>
+<p>第一周例子约定生命最低为 1，恢复后最高为 200。原生命 5，受到 12 点伤害后要先保底到 1，再恢复 10，最终为 11。如果直接算 5 − 12 + 10 会得到 3。</p>
+<p>比较两个优惠也要先分别算最终金额。这里用整数分计算，满 100 元减 10 元和九折在 100 元时刚好相同。比较要留出相等的分支。本例的金额保证可整除且乘法不溢出。</p>
+<p><strong>完整代码</strong>　<code>Bounds.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Bounds {
+    public static void main(String[] args) {
+        int hp = 5;
+        hp = Math.max(1, hp - 12);
+        hp = Math.min(200, hp + 10);
+        System.out.println(hp);
+        int price = 10000;
+        int a = price &gt;= 10000 ? price - 1000 : price;
+        int b = price * 9 / 10;
+        if (a == b) System.out.println(&quot;同价&quot;);
+        else System.out.println(a &lt; b ? &quot;满减&quot; : &quot;九折&quot;);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Bounds.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">11
+同价
+</code></pre></figure>
+<p><strong>动手改一改</strong>　第二周完整项目也要保底到 1 吗？</p>
+<p><strong>参考答案</strong>　项目允许生命降到 0 以判定结束。项目的最低伤害和最低生命是两个不同约束。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=14">对应课程第 14,37–40 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch09"></a>
+<h2>09　switch 语句、表达式与 yield</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/09-switch/raw.md">查看原始记录</a>　W01-C12　12.7.docx P1243～P1455</p>
+<p>按离散取值选择分支，区分执行动作的 switch 与产生值的 switch。</p>
+<p>原文覆盖：原文按传统 switch、case 穿透、季节分组、箭头、多值、表达式返回结果介绍。</p>
+<h3>冒号写法与穿透</h3>
+<p>匹配 <code>case</code> 后从相应位置开始执行；冒号形式如果没有 break、return 等终止动作，可能继续执行后面的语句，直到退出。
+<code>default</code> 是未匹配时的兜底，习惯放最后；传统非增强 switch 语句可以不写，但表达式必须穷尽可能情况。
+输入月份时把多个空 case 汇集到同一段输出，是有意共享分支，不是所有穿透都算错误。</p>
+<h3>AI 校正：case 可以是常量表达式</h3>
+<p>原文“不能是变量或表达式”说得过绝对。<code>case 1+2</code> 或 <code>final int READY=1; case READY</code> 可以成立，因为是适用的编译期常量。
+普通可变变量不行；同一 switch 的常量 case 不能重复。
+入门常用 int、String、enum 等离散值；Java 21 还支持引用类型模式匹配，不应把旧教程列表当成 Java 21 的全部能力。
+本章不需要展开模式匹配，也不使用预览特性。</p>
+<h3>箭头和表达式</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int a = 10, b = 20;
+String operator = &quot;+&quot;;
+int result = switch (operator) {
+    case &quot;+&quot; -&gt; a + b;
+    case &quot;-&quot; -&gt; a - b;
+    default -&gt; throw new IllegalArgumentException(&quot;不支持的操作符&quot;);
+};
+</code></pre></figure>
+<p>箭头分支不会像冒号分支那样向下一条规则穿透；<code>case 1,2,3 -&gt; ...</code> 可共享规则。
+箭头右侧是代码块且需要产生结果时，用 <code>yield value;</code>；<code>yield</code> 给出表达式结果，不能用 <code>return</code> 直接跳出 switch 表达式。
+表达式赋值末尾有分号，因为整个赋值语句还要结束。</p>
+<p>原 Word 用 <code>String result</code> 接收 int 分支结果，会编译失败；应改为 <code>int result</code>，或明确把所有分支转换成字符串。
+字符串选择值为 null 时，单独的 default 不能兜底。Java 21 可先判空或写 case null。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo17.java">Demo17</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo18.java">Demo18</a>。
+AI 运行 <code>Demo17</code>，输入 3 得到 <code>慢走</code>；输入 8 得到兜底提示。<code>Demo18</code> 的箭头写法固定输出 <code>三</code>。</p>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/SwitchExpressionDemo.java">SwitchExpressionDemo.java</a>，包含多值季节、int 结果、yield、除零和不支持操作符检查。
+原 Word 返回值类型错误在隔离目录中做了编译复现，不改原 Word。</p>
+<h3>易错点与纠正</h3>
+<p>箭头是语法形式，不表示它一定是表达式；<code>Demo18</code> 使用的仍可以是只执行动作的语句。
+不能用 <code>break 结果</code> 代替 Java 21 的 yield。
+if 更适合区间和复杂条件，switch 更适合固定选项；不必为了语法新而改写所有 if。</p>
+<h3>复习问题</h3>
+<ul>
+<li>为什么 String result 不能直接接收 int 类型的加减乘除结果？</li>
+<li>说明 break、yield、return 各结束哪一层控制结构。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11">JLS 21 §14.11 与 §14.21：switch 标签与 yield</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.28">JLS 21 §15.28：switch 表达式</a></p>
+<h3>最小示例：在表达式代码块里使用 yield</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int a = 10, b = 3;
+String operator = &quot;/&quot;;
+int result = switch (operator) {
+    case &quot;+&quot; -&gt; a + b;
+    case &quot;/&quot; -&gt; {
+        if (b == 0) {
+            throw new IllegalArgumentException(&quot;除数不能为 0&quot;);
+        }
+        yield a / b;
+    }
+    default -&gt; throw new IllegalArgumentException(&quot;未知操作符&quot;);
+};
+System.out.println(result); // 3，仍然是整数除法
+</code></pre></figure>
+<a id="ex16"></a>
+<h3>例 16　传统 switch、箭头分支与 yield</h3>
+<p><strong>何时需要 break，何时用 yield？</strong></p>
+<p>传统冒号分支匹配后继续向下执行。把多个 case 放在同一段语句前可以共用逻辑，执行完用 break 退出。箭头分支不穿透。离散选项适合 switch，连续区间通常用 if。</p>
+<p>switch 表达式必须覆盖所有可能情况。箭头右侧可直接给值，在语句块中用 yield 给出结果。普通变量不能当常量标签，适用的编译期常量表达式可以。Java 21 的字符串选择值为 null 时要单独处理。</p>
+<p><strong>完整代码</strong>　<code>SwitchForm.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class SwitchForm {
+    public static void main(String[] args) {
+        int day = 6;
+        switch (day) {
+            case 6: case 7: System.out.println(&quot;周末&quot;); break;
+            default: System.out.println(&quot;其他&quot;);
+        }
+        String op = &quot;+&quot;;
+        int value = switch (op) {
+            case null -&gt; 0;
+            case &quot;+&quot; -&gt; 2 + 3;
+            case &quot;/&quot; -&gt; {
+                int divisor = 3;
+                yield 6 / divisor;
+            }
+            default -&gt; -1;
+        };
+        System.out.println(value);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java SwitchForm.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">周末
+5
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 op 改成 null；再试 &quot;/&quot;。输出多少？</p>
+<p><strong>参考答案</strong>　分别得到 0 和 2。只留下 default 无法处理 null。分支给出整数，要用兼容的类型接收。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=41">对应课程第 41–42 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch10"></a>
+<h2>10　for、while、do-while 与循环控制</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/10-loops-control/raw.md">查看原始记录</a>　W01-C04　12.7.docx P1456～P1644</p>
+<p>确定重复工作的起点、条件、更新和退出方式，避免死循环与边界遗漏。</p>
+<p>原文覆盖：原文从循环次数与求和，讲到 while、do-while、无限循环、break、输入重试和 continue。</p>
+<h3>循环四要素</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int sum = 0;
+for (int i = 2; i &lt;= 100; i += 2) {
+    sum += i;
+}
+System.out.println(sum); // 预期 2550
+</code></pre></figure>
+<p>for 的顺序为：初始化一次 → 判断 → 循环体 → 更新 → 再判断。
+累加器放在循环外；若每一轮都 <code>int sum=0</code>，就无法保留前面轮次的结果。
+计数器记录数量，累加器记录总值，不要只因都用 int 就混用。</p>
+<h3>三种结构</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>结构</th>
+<th>判断时机</th>
+<th>最少执行次数</th>
+<th>适合本周的场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for</code></td>
+<td>每轮执行前</td>
+<td>0</td>
+<td>已知范围的遍历、数组索引</td>
+</tr>
+<tr>
+<td><code>while</code></td>
+<td>每轮执行前</td>
+<td>0</td>
+<td>条件驱动的重复输入</td>
+</tr>
+<tr>
+<td><code>do...while</code></td>
+<td>每轮执行后</td>
+<td>1</td>
+<td>至少显示一次菜单</td>
+</tr>
+</tbody>
+</table></div>
+<p>for 与 while 都能表达很多相同任务，选择主要出于可读性；不是语法强制“知道次数只能用 for”。
+变量在循环后能否访问由声明位置与作用域决定，不是 for 会销毁变量、while 天生保留变量。
+<code>do { ... } while (condition);</code> 末尾分号是语法要求。</p>
+<h3>原文整理与 AI 校正：跳出与跳过</h3>
+<p>不带标签的 <code>break</code> 退出最近的循环或 switch；不带标签的 <code>continue</code> 跳过当前轮剩余部分。
+在 for 中 continue 后会进入更新表达式；在 while 中要确保不会跳过唯一的更新语句。
+嵌套循环中，一个普通 break 只结束内层。原文“break 只能用于循环或 switch”是在讨论无标签写法，标签 break 是后续扩展。</p>
+<p>无限循环本身不是必然错误，关键是是否有预期退出路径，例如输入 q、读取到 EOF 或命中条件。
+读取失败却不消费输入、条件变量永远不变化，才会导致不可用的重试或空转。</p>
+<h3>质数判断的乘法边界</h3>
+<p>Word 的 <code>i * i &lt;= number</code> 思路能减少尝试次数，但 int 乘法可能溢出。
+针对 <code>number &gt;= 2</code>，可以写 <code>i &lt;= number / i</code>，或在乘法前提升为 long：<code>(long)i * i &lt;= number</code>。
+输入 2、3、4 与较大数都应核对，不把“跑过小数值样例”当作已覆盖范围。</p>
+<h3>课堂练习与验证</h3>
+<p>Word 中的求和、do-while、质数片段主要是文档材料，并不都对应现有独立类。
+AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/InputValidationDemo.java">InputValidationDemo</a>实际演示 while、continue、break、EOF 和非法输入后的恢复。</p>
+<p>本人练习：分别用 for 与 while 求 1～100 偶数和，手算循环的开始值、末值和执行次数；再写一个会跳过数字 3 的循环。
+质数算法的溢出修正是本次静态分析建议，本轮没有把完整质数程序作为新增运行示例。</p>
+<h3>易错点与纠正</h3>
+<p><code>for(int i=1; i&lt;=100; i++)</code> 遇到 i=15 后 break，不能说“只遍历过 1～14”：实际上已经进入 i=15 这一轮，只是 break 后的语句不执行。
+continue 不是退出循环；在 while 中盲目 continue 可能跳过自增而反复处理同一值。
+循环只检查范围和流程，不自动保证业务数据有效。</p>
+<h3>复习问题</h3>
+<ul>
+<li>在 for 中执行 continue 后，i++ 还执行吗？在 while 中呢？</li>
+<li>用纸面表格记录 i、条件、sum 的变化，先手推再运行。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.14">JLS 21 §14.12～14.16：循环、break 与 continue</a></p>
+<h3>最小示例：跳过与结束不同</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">for (int i = 1; i &lt;= 5; i++) {
+    if (i == 3) continue;
+    System.out.println(i);
+}
+// 输出 1、2、4、5；改成 break 后只输出 1、2。
+</code></pre></figure>
+<p>while 中若把自增写在 continue 后面，就可能永远不更新循环变量。先手推执行路径，再运行验证。</p>
+<a id="ex17"></a>
+<h3>例 17　for、求和、计数与数列递推</h3>
+<p><strong>从 1 到 10 的偶数有几个，总和是多少？</strong></p>
+<p>for 的初始化只执行一次。每轮先判断条件，执行循环体后更新变量。计数器只加一，累加器加本轮的值。将它们放在循环外，才能保留上轮结果。</p>
+<p>递推时需要记住上两项。先计算 next，再把旧的第二项移到第一项，最后把 next 放到第二项。本例从 0、1 开始，打印前六项。</p>
+<p><strong>递推的三个临时值</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>输出 a</th>
+<th>更新前 b</th>
+<th>next</th>
+<th>更新后 a,b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1,1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>1,2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>2,3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>5,8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>5</td>
+<td>8</td>
+<td>13</td>
+<td>8,13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>ForLoop.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class ForLoop {
+    public static void main(String[] args) {
+        int count = 0, sum = 0;
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i % 2 == 0) {
+                count++;
+                sum += i;
+            }
+        }
+        System.out.println(count + &quot; &quot; + sum);
+        int a = 0, b = 1;
+        for (int i = 0; i &lt; 6; i++) {
+            System.out.println(a);
+            int next = a + b;
+            a = b;
+            b = next;
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java ForLoop.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">5 30
+0
+1
+1
+2
+3
+5
+</code></pre></figure>
+<p><strong>动手改一改</strong>　若把 &lt;= 10 换成 &lt; 10？</p>
+<p><strong>参考答案</strong>　最后一个偶数 10 不再参与，得到 4 和 20。数列继续延长时还要考虑整数溢出。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=43">对应课程第 43–45 集</a></p>
+<a id="ex18"></a>
+<h3>例 18　while 与有上限的奇偶递推</h3>
+<p><strong>已知停止条件但不知道次数，如何保证运行有出口？</strong></p>
+<p>while 进入循环前先检查条件，可能一次都不执行。奇偶递推对偶数除以 2，对奇数做 3n+1。初始值为 1 时，重复到 1 就停止的版本不会先变成 4。</p>
+<p>这里限定正整数、最多 100 步，并在乘法前检查 long 上界。样例到达 1 只能说明这个输入的行为。打印每一步有助于检查更新顺序。</p>
+<p><strong>完整代码</strong>　<code>WhileLoop.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class WhileLoop {
+    public static void main(String[] args) {
+        long n = 6;
+        if (n &lt;= 0) return;
+        int steps = 0;
+        while (n != 1 &amp;&amp; steps &lt; 100) {
+            if (n % 2 != 0 &amp;&amp; n &gt; (Long.MAX_VALUE - 1) / 3) break;
+            n = n % 2 == 0 ? n / 2 : 3 * n + 1;
+            steps++;
+            System.out.println(n);
+        }
+        System.out.println(&quot;步数 &quot; + steps);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java WhileLoop.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">3
+10
+5
+16
+8
+4
+2
+1
+步数 8
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 n 改为 1 会执行几轮？</p>
+<p><strong>参考答案</strong>　零轮。若因步数上限退出，要再检查 n 是否为 1 才能报告到达目标。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=46">对应课程第 46–47 集</a></p>
+<a id="ex19"></a>
+<h3>例 19　do-while、break 和 continue</h3>
+<p><strong>菜单至少展示一次，什么时候跳过本轮，什么时候彻底退出？</strong></p>
+<p>do-while 先执行循环体再判断，最后有分号。while(true) 则持续执行直到遇到 break、return 等出口。普通 break 退出最近一层循环或 switch。</p>
+<p>continue 跳过本轮剩余语句。在 while 中，应先更新控制变量或读取新输入。否则下一轮可能再次走进同一条 continue 分支。</p>
+<p><strong>完整代码</strong>　<code>Control.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Control {
+    public static void main(String[] args) {
+        int visits = 0;
+        do {
+            visits++;
+        } while (visits &lt; 0);
+        System.out.println(visits);
+        int i = 0;
+        while (true) {
+            i++;
+            if (i == 3) continue;
+            if (i == 5) break;
+            System.out.println(i);
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Control.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">1
+1
+2
+4
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 continue 改为 break 后还会打印 4 吗？</p>
+<p><strong>参考答案</strong>　不会。首次遇到 3 时整个 while 就结束。do-while 的第一次执行不受末尾条件影响。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=48">对应课程第 48–51 集</a></p>
+<a id="ex20"></a>
+<h3>例 20　猜数、反馈与次数限制</h3>
+<p><strong>怎样把输入、比较和退出组合成一轮可复现的游戏？</strong></p>
+<p>练习固定目标 7，便于每次核对相同结果。先判断有没有可读的整数，再消耗一次机会。偏小或偏大要给提示，正确时用 return 结束本次程序。</p>
+<p>本例只接受整数，遇到无效输入就停止，三次都没猜中也会结束。想改为随机目标时，把 7 换成 new Random().nextInt(10) + 1，并重新记录每次目标。</p>
+<p><strong>完整代码</strong>　<code>Guess.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Guess {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int target = 7;
+        for (int i = 1; i &lt;= 3 &amp;&amp; in.hasNextInt(); i++) {
+            int x = in.nextInt();
+            if (x == target) {
+                System.out.println(&quot;猜中 &quot; + i);
+                return;
+            }
+            System.out.println(x &lt; target ? &quot;小了&quot; : &quot;大了&quot;);
+        }
+        System.out.println(&quot;结束&quot;);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Guess.java</code>。</p>
+<p>示例输入</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">3 9 7
+</code></pre></figure>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">小了
+大了
+猜中 3
+</code></pre></figure>
+<p><strong>动手改一改</strong>　第一轮就输入 7，后面的值还会读取吗？</p>
+<p><strong>参考答案</strong>　不会。return 结束 main，程序不会继续打印“结束”。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=52">对应课程第 52 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch11"></a>
+<h2>11　嵌套循环、九九乘法表与制表符</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/11-nested-loops-formatting/raw.md">查看原始记录</a>　W01-C13　12.7.docx P1645～P1723</p>
+<p>把二维输出拆成行与列，准确计算内层循环次数和格式化效果。</p>
+<p>原文覆盖：原文按嵌套循环、空格和星号图形、九九乘法表、制表符的顺序展开。</p>
+<h3>外层一次，内层一轮</h3>
+<p>外层通常控制行数，内层控制当前行的输出。三角形打印中，第 i 行循环 i 次，总次数是 <code>1+2+...+n</code>。
+但不是“只要嵌套就是 O(n²)”：外层 n 次、内层固定 5 次时总量是 5n；若内层随 i 增长才有不同分析。</p>
+<h3>原文整理与 AI 纠正：先数空格，再看注释</h3>
+<p><code>Demo19</code> 中空格循环是 <code>for(int j=i; j&lt;=2; j++)</code>，i=1、2、3 时分别执行 2、1、0 次。
+因此当前源码输出向左移动，而不是注释里“逐行增加缩进”。
+若需求真是每行 1、2、3 个空格，可用 <code>for(int j=0; j&lt;i; j++)</code>，但本轮保留原代码作为对照。</p>
+<h3>乘法表</h3>
+<p>外层 <code>i=1..9</code> 表示第几行，内层 <code>j=1..i</code> 打印当前行的算式。
+<code>System.out.print(j + &quot;*&quot; + i + &quot;=&quot; + i*j + &quot;\t&quot;);</code> 中 <code>i*j</code> 先算乘法，其他部分是字符串拼接。
+内层结束后只调用一次 println 换行；把换行放进内层会变成一行一个算式。</p>
+<h3>AI 校正：Tab 不是字节对齐规则</h3>
+<p><code>\t</code> 输出制表符，显示效果取决于控制台或编辑器的制表位，不能保证固定 4/8 个空格，更不是 Java 规定的“8 位字节对齐”。
+如果需要明确列宽，可了解 <code>System.out.printf(&quot;%-8s&quot;, text)</code>；中文显示宽度还取决于终端，不能只按字节数计算。
+本周先区分转义字符、显示列和换行，不必做复杂报表排版。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo19.java">Demo19</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo20.java">Demo20</a>，均由 AI 编译运行。
+<code>Demo19</code> 的实际输出为：</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">  *****
+ *****
+*****
+</code></pre></figure>
+<p><code>Demo20</code> 实际是九九乘法表，其顶部还留着星号图案注释，是复制注释未同步的现象。
+练习时可以保留原版，再另建一个自己修订的类，对照输出，避免不理解就覆盖。</p>
+<h3>易错点与纠正</h3>
+<p>数内层循环次数要代入初值、终值和步长，不能只看变量名 i、j。
+不同循环块分别声明 j 通常合法，但不能据此推导任何嵌套层级都可以重复声明同名局部变量。
+截图的控制台排版不保证在另一种终端完全相同。</p>
+<h3>复习问题</h3>
+<ul>
+<li>i=1 时，<code>for(int j=i;j&lt;=2;j++)</code> 究竟执行几次？</li>
+<li>为乘法表的前 3 行写出 i、j 与每行项数。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.14">JLS 21 §14.14：for 执行过程</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.10.7">JLS 21 §3.10.7：转义序列</a></p>
+<h3>最小示例：用行号限制当前行的列数</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">for (int row = 1; row &lt;= 9; row++) {
+    for (int column = 1; column &lt;= row; column++) {
+        System.out.print(column + &quot;*&quot; + row + &quot;=&quot;
+                + column * row + &quot;\t&quot;);
+    }
+    System.out.println();
+}
+</code></pre></figure>
+<p>外层控制 9 行，第 row 行打印 row 个算式。当前例子产生 45 个算式，换行在内层结束后执行。</p>
+<a id="ex21"></a>
+<h3>例 21　嵌套循环、图形与乘法表</h3>
+<p><strong>每行列数不同时，内层循环的上界由谁决定？</strong></p>
+<p>外层 row 控制行，内层 col 从 1 走到 row。前三行的乘法式个数是 1+2+3。若打印 n 行，总次数是 n(n+1)/2。只有知道每层执行次数，才能判断时间复杂度。</p>
+<p>行内用 print，整行完成再 println。制表符跳到下一个制表位，具体宽度取决于终端。下面用显式分隔符避免行末多余空格，并演示三行递减缩进。</p>
+<p><strong>完整代码</strong>　<code>NestedLoop.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class NestedLoop {
+    public static void main(String[] args) {
+        for (int row = 1; row &lt;= 3; row++) {
+            System.out.println(&quot; &quot;.repeat(3 - row) + &quot;*&quot;.repeat(row));
+        }
+        for (int row = 1; row &lt;= 9; row++) {
+            for (int col = 1; col &lt;= row; col++) {
+                if (col &gt; 1) System.out.print(&quot;  &quot;);
+                System.out.print(col + &quot;*&quot; + row + &quot;=&quot; + col * row);
+            }
+            System.out.println();
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java NestedLoop.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">  *
+ **
+***
+1*1=1
+1*2=2  2*2=4
+1*3=3  2*3=6  3*3=9
+1*4=4  2*4=8  3*4=12  4*4=16
+1*5=5  2*5=10  3*5=15  4*5=20  5*5=25
+1*6=6  2*6=12  3*6=18  4*6=24  5*6=30  6*6=36
+1*7=7  2*7=14  3*7=21  4*7=28  5*7=35  6*7=42  7*7=49
+1*8=8  2*8=16  3*8=24  4*8=32  5*8=40  6*8=48  7*8=56  8*8=64
+1*9=9  2*9=18  3*9=27  4*9=36  5*9=45  6*9=54  7*9=63  8*9=72  9*9=81
+</code></pre></figure>
+<p><strong>动手改一改</strong>　九九乘法表一共打印几个乘法式？</p>
+<p><strong>参考答案</strong>　45 个。将内层上界改成固定 9 后会打印 81 个，形成矩形。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=53">对应课程第 53–55 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch12"></a>
+<h2>12　数组初始化、索引、遍历与默认值</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/12-arrays-basics/raw.md">查看原始记录</a>　W01-C14　12.7.docx P1724～P1875</p>
+<p>用一个数组组织同类型数据，区分数组变量、数组对象、长度与有效索引。</p>
+<p>原文覆盖：原文介绍静态初始化、数组特点、索引读写、length、动态初始化、录入 5 个值和越界。</p>
+<h3>两种创建方式</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int[] known = {10, 20, 30};      // 声明时使用简写初始化器
+int[] waiting = new int[5];     // 指定长度，元素先为默认值
+known = new int[]{1, 2};        // 后续重新赋值使用完整表达式
+</code></pre></figure>
+<p>已知数据可以用初始化器；只知道长度可以先创建再填充。
+“静态初始化”不表示元素永远不能改；“动态初始化”也不是之后可以随意改变长度。
+不能把长度与元素清单同时写成 <code>new int[3]{1,2,3}</code>。</p>
+<h3>索引与 length</h3>
+<p>长度为 n 的数组，合法索引是 0～n−1。读取 <code>arr[i]</code>，写入 <code>arr[i]=value</code>。
+数组的 <code>length</code> 是字段，不写小括号；不要与 <code>String.length()</code>、集合的 <code>size()</code> 混淆。
+常用遍历条件是 <code>i &lt; arr.length</code>，而不是 <code>&lt;=</code>。</p>
+<h3>默认值和空数组</h3>
+<p>整数元素默认 0，浮点默认 0.0，boolean 默认 false，引用默认 null，char 默认 <code>\u0000</code>。
+数组引用本身可以是 null；<code>new int[0]</code> 则是存在但没有元素的数组。
+空数组可正常读取 length=0，但访问 <code>[0]</code> 仍越界；null 引用连 length 都不能读取。</p>
+<h3>AI 校正：固定的是对象长度</h3>
+<p>数组对象创建后长度不变，但变量可以重新指向另一个长度不同的数组；这并非原对象被扩容。
+本章用“按索引排列的元素”理解数组，不把 Java 规范解释成对底层物理连续布局的统一保证。
+增强 for 适合逐个读取值；若要按索引改数组元素，普通索引循环通常更直接。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo21.java">Demo21.java</a>。AI 输入 1、2、3、4、5 后，程序依次输出这五个值。
+当前源码使用 nextInt，没有在每次输入时做非法数据恢复；可结合<a href="#ch04">Scanner 章节</a>练习改进。</p>
+<p>AI 建议：分别创建长度 0、1、5 的数组；读写最后一个合法索引，再故意访问 length 对应的位置并读异常。
+Word 中后续数组算法放在<a href="#ch13">下一章</a>，不把基础索引与复杂算法堆在同一个主题里。</p>
+<h3>易错点与纠正</h3>
+<p><code>int[] arr;</code> 只声明引用变量，没有创建数组，也不能在未赋值时读取这个局部变量。
+“数组有默认值”指元素等指定位置，不代表任意局部变量都有默认值。
+增强 for 中 <code>value=99</code> 只是改变当前基本类型循环变量，不会自动写回原数组。</p>
+<h3>复习问题</h3>
+<ul>
+<li>null 数组引用与长度为 0 的数组，哪种情况下可以读取 length？</li>
+<li>解释把 arr 改指向新数组后，旧数组为什么不会跟着变长。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html">JLS 21 第 10 章：数组</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.12.5">JLS 21 §4.12.5：初始值</a></p>
+<h3>最小示例：索引遍历与增强 for</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int[] counts = {10, 20, 30};
+for (int i = 0; i &lt; counts.length; i++) {
+    counts[i] += 1;           // 通过索引写回原数组
+}
+for (int count : counts) {
+    System.out.println(count);
+}
+</code></pre></figure>
+<p>增强 for 中给 count 重新赋值，只会改变这个基本类型循环变量，不会自动写回 counts 的元素。</p>
+<a id="ex22"></a>
+<h3>例 22　创建数组、访问下标与遍历</h3>
+<p><strong>怎样创建五个位置，又怎样知道实际填了几个？</strong></p>
+<p>已知内容时用静态初始化，已知长度时用 new int[长度]。数组创建后长度固定，合法下标从 0 到 length − 1。数值元素默认 0，boolean 为 false，引用为 null。</p>
+<p>按下标循环能改写槽位，增强 for 更适合只读取值。给增强 for 中的 int 临时变量赋值不会改数组。长度为 0 的数组可以遍历，null 不能读取 length。</p>
+<p><strong>完整代码</strong>　<code>ArraysIntro.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class ArraysIntro {
+    public static void main(String[] args) {
+        int[] known = {4, 6};
+        int[] target = new int[5];
+        int size = 0;
+        for (int n : known) target[size++] = n;
+        for (int i = 0; i &lt; size; i++) target[i] *= 2;
+        System.out.println(Arrays.toString(target));
+        System.out.println(size + &quot; / &quot; + target.length);
+        String[] names = new String[1];
+        System.out.println(names[0] == null);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java ArraysIntro.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[8, 12, 0, 0, 0]
+2 / 5
+true
+</code></pre></figure>
+<p><strong>动手改一改</strong>　如何只处理已经录入的数据？</p>
+<p><strong>参考答案</strong>　循环用 i &lt; size。未使用的位置虽然也有 0，却不能当作已经录入。在读取 target[0] 前也要检查 size。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=56">对应课程第 56–62 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch13"></a>
+<h2>13　数组查找、极值、随机打乱与双指针去重</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">查看原始记录</a>　W01-C15　12.7.docx P1876～P2028</p>
+<p>把遍历、条件与状态变量组合成算法，明确输入前提、结果范围和空数组行为。</p>
+<p>原文覆盖：原文依次讨论查找与计数、擂台求最大值、随机交换、已排序数组的双指针去重。</p>
+<h3>原文整理与 AI 补充：查找位置和统计次数</h3>
+<p><code>firstIndex=-1</code> 表示尚未找到，<code>count=0</code> 累计匹配数。
+扫描到匹配值时，只有第一次设置 firstIndex，每次都增加 count。
+只求首次位置可以找到就 break；如果还要总次数，就不能同时提前终止。Word 原片段主要统计次数，没有完整保存首次位置。</p>
+<h3>擂台法求最大值</h3>
+<p>非空数组先让 <code>max=arr[0]</code>，后面每个元素与当前 max 比较，较大就替换。
+不能随意把 max 初始化为 0，否则全负数数组可能得到不存在的最大值。
+空数组与 null 应明确拒绝或使用另一个定义好的返回契约，不能先读 arr[0] 再处理。</p>
+<h3>AI 纠正：随机交换不等于均匀随机排列</h3>
+<p>Word 每个 i 都与全数组中随机位置交换，虽然能改变顺序，但一般不保证每种排列等概率。
+用 3 个不同元素就能看出问题：原方案连续做 3 次各有 3 种选择，共 27 条等概率选择路径，而排列只有 6 种。27 不能被 6 整除，因此这些路径不可能平均分给 6 种排列。
+Fisher–Yates 的本章实现从最后一个位置倒序处理，在 <code>0..i</code> 中选 j，交换 arr[i] 与 arr[j]，然后缩小待处理区间。
+等概率结论还依赖随机选择本身的条件；固定种子只方便复现，不表示新的运行每次都随机不同。
+验证可先检查长度与元素多重集合不变，不能凭几次输出好像很乱就宣称已经证明均匀性。</p>
+<h3>有序数组原地去重</h3>
+<p>非降序要求后一项不小于前一项，因此相同值相邻。[2,2,1,1] 相同值相邻却有下降。<code>slow</code> 指向最后一个保留元素，<code>fast</code> 扫描后面的值。
+不同才将 slow 前进一步并覆盖保存，相同则只前移 fast。
+非空时有效长度是 slow+1；空数组应直接返回 0。返回长度内的前缀有效，后面的旧值不保证被清除。
+时间 O(n)，额外工作空间 O(1)；数组对象本身的长度不会因此改变。</p>
+<p>AI 补充手推 <code>[1,1,2,2,3]</code>，表中的 slow 始终是最后一个保留位置：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>fast</th>
+<th>本轮读到的值</th>
+<th>操作后 slow</th>
+<th>有效前缀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><code>[1]</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td><code>[1,2]</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td><code>[1,2]</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td><code>[1,2,3]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>课堂练习与验证</h3>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/ArrayAlgorithmsDemo.java">ArrayAlgorithmsDemo.java</a>。
+它补齐首次位置与次数、非空极值、Fisher–Yates 和有序数组去重，具体运行与边界记录见<a href="#checks">核对报告</a>。</p>
+<p>建议用 <code>[33,5,22,44,55,33]</code> 查 33，应得到首次索引 0、次数 2；最大值为 55。
+再测试全负数、空数组、单元素、全部重复，以及去重后的有效前缀。不要把未排序输入当作此去重算法的有效前提。</p>
+<h3>易错点与纠正</h3>
+<p>原文一处说 slow 指向“下一个存入位置”，但给出的 slow=0、先 slow++ 再写入代码实际使用“最后一个保留位置”。必须让定义与代码一致。
+原文空数组情况下仍可能输出 arr[0]，需要显式处理。
+复制一个去重结果数组用于展示会额外分配空间；这与原地去重核心本身的 O(1) 工作空间要区分。</p>
+<h3>复习问题</h3>
+<ul>
+<li>为什么要统计所有出现次数时不能第一次找到就 break？</li>
+<li>手推 <code>[1,1,2,2,3]</code>，每轮列出 slow、fast、有效前缀。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html#shuffle(java.util.List)">Java 21 Collections.shuffle：随机排列与从后向前交换的说明</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html#jls-10.2">JLS 21 §10.2：数组变量与固定对象长度</a></p>
+<h3>算法一：查找首次位置并统计次数</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int[] values = {33, 5, 22, 44, 55, 33};
+int target = 33, firstIndex = -1, count = 0;
+for (int i = 0; i &lt; values.length; i++) {
+    if (values[i] == target) {
+        if (firstIndex == -1) firstIndex = i;
+        count++;
+    }
+}
+// firstIndex = 0，count = 2。
+</code></pre></figure>
+<h3>算法二：非空数组求最大值</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">if (values == null || values.length == 0) {
+    throw new IllegalArgumentException(&quot;必须提供非空数组&quot;);
+}
+int max = values[0];
+for (int i = 1; i &lt; values.length; i++) {
+    if (values[i] &gt; max) max = values[i];
+}
+</code></pre></figure>
+<h3>算法三：Fisher–Yates 打乱</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">// 需要 import java.util.Random;
+Random random = new Random();
+for (int i = values.length - 1; i &gt; 0; i--) {
+    int j = random.nextInt(i + 1); // 0～i，含两端
+    int temporary = values[i];
+    values[i] = values[j];
+    values[j] = temporary;
+}
+</code></pre></figure>
+<h3>算法四：有序数组原地去重</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">// 前提：values 非 null，按非降序排列。
+static int removeDuplicates(int[] values) {
+    if (values.length == 0) return 0;
+    int slow = 0;
+    for (int fast = 1; fast &lt; values.length; fast++) {
+        if (values[fast] != values[slow]) {
+            values[++slow] = values[fast];
+        }
+    }
+    return slow + 1;
+}
+</code></pre></figure>
+<p>调用者只读取返回长度以内的前缀；例如 <code>[1,1,2,2,3]</code> 得到长度 3，有效前缀为 <code>[1,2,3]</code>。
+此方法没有自动判断“输入已排序”，必须由调用方保证前提或另行增加验证。</p>
+<a id="ex23"></a>
+<h3>例 23　顺序查找与统计次数</h3>
+<p><strong>同时需要首次位置和总次数，找到一次能退出吗？</strong></p>
+<p>用 −1 表示还没找到，因为 0 是合法下标。每次命中都计数，但仅在首次命中时写入 first。若提前 break，后面的相同值会漏掉。</p>
+<p>逐项访问一次，时间随数组长度线性增长，额外只用几个变量。对空数组，循环不运行，保持 −1 和 0 即可。</p>
+<p><strong>完整代码</strong>　<code>Search.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Search {
+    public static void main(String[] args) {
+        int[] a = {7, 2, 7, 7};
+        int first = -1, count = 0;
+        for (int i = 0; i &lt; a.length; i++) {
+            if (a[i] != 7) continue;
+            if (first == -1) first = i;
+            count++;
+        }
+        System.out.println(first + &quot; &quot; + count);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Search.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">0 3
+</code></pre></figure>
+<p><strong>动手改一改</strong>　查找 9 会得到什么？</p>
+<p><strong>参考答案</strong>　首次下标 −1，次数 0。若只问是否存在，第一次命中时就能结束。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=63">对应课程第 63 集</a></p>
+<a id="ex24"></a>
+<h3>例 24　最大值、最小值与位置</h3>
+<p><strong>全是负数时，为什么最大值不应从 0 开始？</strong></p>
+<p>擂台法用一个真实元素作初值。之后读到更大的数就更新最佳下标。每一轮结束时，best 指着已扫描部分的最大值。</p>
+<p>若两个值同为最大，严格大于保留第一次出现的位置，大于等于会改成最后一次。空数组没有最大值，要先决定退出还是抛异常。</p>
+<p><strong>完整代码</strong>　<code>Maximum.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Maximum {
+    public static void main(String[] args) {
+        int[] a = {-7, -2, -9, -2};
+        if (a.length == 0) return;
+        int best = 0, min = a[0];
+        for (int i = 1; i &lt; a.length; i++) {
+            if (a[i] &gt; a[best]) best = i;
+            if (a[i] &lt; min) min = a[i];
+        }
+        System.out.println(a[best] + &quot; &quot; + best + &quot; &quot; + min);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Maximum.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">-2 1 -9
+</code></pre></figure>
+<p><strong>动手改一改</strong>　将 &gt; 改为 &gt;=，哪个结果发生改变？</p>
+<p><strong>参考答案</strong>　最大值保持 −2，下标从 1 变为 3。最小值仍为 −9。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=64">对应课程第 64 集</a></p>
+<a id="ex25"></a>
+<h3>例 25　随机交换与 Fisher–Yates 洗牌</h3>
+<p><strong>每次都和全数组的任意位置交换，为什么可能有偏？</strong></p>
+<p>三个元素各随机挑三种下标，共有 27 条等概率路径，但有 6 种排列。27 无法均分成 6 份。Fisher–Yates 从末尾向前，每次只在还没确定的区间中等概率选一个。</p>
+<p>i 从末尾缩到 1，选 j 时写 nextInt(i+1) 才能包含 i 自身。先存临时值再交换，确保不丢元素。固定种子方便复现，排序后可再查元素是否齐全。</p>
+<p><strong>完整代码</strong>　<code>Shuffle.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Shuffle {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        Random r = new Random(7);
+        for (int i = a.length - 1; i &gt; 0; i--) {
+            int j = r.nextInt(i + 1);
+            int temp = a[i];
+            a[i] = a[j];
+            a[j] = temp;
+        }
+        System.out.println(Arrays.toString(a));
+        Arrays.sort(a);
+        System.out.println(Arrays.toString(a));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Shuffle.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[5, 4, 1, 3, 2]
+[1, 2, 3, 4, 5]
+</code></pre></figure>
+<p><strong>动手改一改</strong>　若 j 只能选到 i − 1，会漏掉什么？</p>
+<p><strong>参考答案</strong>　当前位置不可能保留它原来的元素，整体保持原顺序的排列就不能产生。一次排序检查只能验证元素没丢，无法证明均匀性。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=65">对应课程第 65 集</a></p>
+<a id="ex26"></a>
+<h3>例 26　快慢指针与有序数组去重</h3>
+<p><strong>不新建结果数组，如何把唯一值集中到前面？</strong></p>
+<p>先确认输入非降序。相同数会连续出现，用 read 读取下一个元素，用 size 表示已经保留的个数。size 为 0 时直接写入，否则只和最后保留的值比较。</p>
+<p>读到第二个 1 时跳过。读到 2 就写入下标 1，再把 size 增至 2。写入位置不会超过当前读取位置。结束后只有前 size 项有意义，后面的旧值不必清空。</p>
+<p><strong>每次只看有效前缀</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>read</th>
+<th>读到</th>
+<th>动作</th>
+<th>size</th>
+<th>有效前缀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>首项写入</td>
+<td>1</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>跳过重复项</td>
+<td>1</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>写到下标 1</td>
+<td>2</td>
+<td>[1,2]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>跳过重复项</td>
+<td>2</td>
+<td>[1,2]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>写到下标 2</td>
+<td>3</td>
+<td>[1,2,3]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>Dedup.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Dedup {
+    public static void main(String[] args) {
+        int[] a = {1, 1, 2, 2, 3};
+        int size = 0;
+        for (int read = 0; read &lt; a.length; read++) {
+            if (size == 0 || a[read] != a[size - 1]) {
+                a[size++] = a[read];
+            }
+        }
+        System.out.println(size + &quot; / &quot; + a.length);
+        System.out.println(Arrays.toString(Arrays.copyOf(a, size)));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Dedup.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">3 / 5
+[1, 2, 3]
+</code></pre></figure>
+<p><strong>动手改一改</strong>　改成 [1,2,1] 还会去掉第二个 1 吗？</p>
+<p><strong>参考答案</strong>　不会。相同值被隔开了。若允许改变顺序，可先排序。Arrays.copyOf 仅用于展示，原地处理本身只需常量额外空间。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=66">对应课程第 66–68 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch14"></a>
+<h2>14　方法定义、调用与返回结果</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/14-methods-intro/raw.md">查看原始记录</a>　W01-C16　12.7.docx P2029～P2076</p>
+<p>把一个独立计算封装起来，能看懂调用处、参数、返回类型与实际结果的关系。</p>
+<p>原文覆盖：原文介绍 public static 返回值类型 方法名(参数列表)，并用 getSum 区分定义与调用。</p>
+<h3>先读方法契约</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public static int getSum(int a, int b) {
+    return a + b;
+}
+</code></pre></figure>
+<p><code>public</code> 表示访问控制，<code>static</code> 表示这里定义的是类方法；<code>int</code> 是结果类型。
+<code>getSum</code> 是方法名，<code>int a,int b</code> 是形参列表。调用 <code>getSum(10,20)</code> 时把两个实参值交给方法。
+普通方法声明写在类体中，不再套进另一个普通方法体里。</p>
+<h3>定义不等于已经执行</h3>
+<p>声明了方法只表示存在这段功能；调用时才执行方法体。
+<code>int total=getSum(10,20);</code> 接收返回结果；<code>System.out.println(getSum(10,20));</code> 则把结果立即交给打印方法。
+打印不是返回：方法里输出 30，并不自动让调用者得到一个可以继续计算的 int。</p>
+<h3>从单一职责开始</h3>
+<p>本周可以分别提取“计算总数”“判断数量是否有效”“打印摘要”，而不是把读取、修改、打印全塞进一个名字含糊的方法。
+方法先写输入、输出、拒绝条件，再写实现。例如 <code>sum(int a,int b)</code> 仍需知道 int 可能溢出，不能因为封装成方法就忽略数值范围。</p>
+<p><code>void</code> 表示没有返回值，不是返回一个叫 void 的值。非 void 方法正常返回时必须给出兼容的结果；抛异常等不能正常返回的路径另论。</p>
+<h3>课堂练习与验证</h3>
+<p>Word 中的 getSum 目前是文档片段；没有据此声称原 HelloWorld 项目已经新增了方法练习类。
+AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/ReferenceAndMethodDemo.java">ReferenceAndMethodDemo.java</a>包含 sum(10,20)，运行得到 30。</p>
+<p>本人练习：不看例子，写 <code>isPositive(int count)</code> 返回 boolean，再让 main 根据结果打印提示。
+先只做一个职责，之后结合输入校验讨论无效参数怎么处理。</p>
+<h3>易错点与纠正</h3>
+<p>不能把方法说成 Java 语法上的“最小执行单元”；本周只需把它理解为组织一个功能的可调用结构，方法内部还有语句与表达式。
+调用时传类型和值是两回事：写 <code>getSum(10,20)</code>，不是 <code>getSum(int 10,int 20)</code>。
+方法内声明的局部变量不能直接在调用者的方法中按名字访问。</p>
+<h3>复习问题</h3>
+<ul>
+<li>为什么打印结果的方法不一定能赋值给 int total？</li>
+<li>把数组求最大值提成方法，并写清空数组时的行为。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4">JLS 21 §8.4：方法声明</a></p>
+<h3>最小示例：计算结果不等于控制台输出</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">static int sum(int a, int b) {
+    return a + b;
+}
+// 调用处，放在 main 中：
+int total = sum(10, 20);
+System.out.println(total); // 打印的是方法返回的值
+</code></pre></figure>
+<p>若方法只调用 println 而声明为 void，就不能把它的“打印内容”赋给 total。返回值是程序间的数据通道，打印是输出行为。</p>
+<a id="ex27"></a>
+<h3>例 27　定义方法、形参与返回值</h3>
+<p><strong>为什么打印出结果后，调用处仍然得不到可用的值？</strong></p>
+<p>方法签名中的参数说明需要什么输入。调用时的实参按顺序给形参赋值。返回类型说明能交付什么结果，return 把结果交回调用处。void 只表示没有返回值，仍能完成打印等操作。</p>
+<p>把判断、计算和展示分开。下面 add 的第一个参数先转 long，避免两个 int 在相加时先溢出。show 负责展示，调用者可以在展示前继续计算。</p>
+<p><strong>完整代码</strong>　<code>Methods.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Methods {
+    public static void main(String[] args) {
+        long total = add(7, 8);
+        show(total * 2);
+    }
+
+    static long add(int a, int b) {
+        return (long) a + b;
+    }
+    static void show(long value) {
+        System.out.println(&quot;合计 &quot; + value);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Methods.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">合计 30
+</code></pre></figure>
+<p><strong>动手改一改</strong>　能否写 long x = show(10)？</p>
+<p><strong>参考答案</strong>　不能。show 的返回类型为 void。若要后续使用结果，应保存 add 返回的值。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=69">对应课程第 69–71 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch15"></a>
+<h2>15　JVM 运行时内存区域与值传递</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/15-memory-references/raw.md">查看原始记录</a>　W01-C17　12.7.docx P2077～P2115</p>
+<p>解释为什么修改共享对象能被另一个变量看到，而重设方法形参不替换调用者变量。</p>
+<p>原文覆盖：原文概括运行时内存区域，并用 arr、brr 指向同一数组说明引用赋值。</p>
+<h3>原文整理与 AI 校正：把图当作概念模型</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>常见运行时区域</th>
+<th>本周理解</th>
+<th>是否通常按线程区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序计数器</td>
+<td>当前线程执行位置相关状态</td>
+<td>每线程</td>
+</tr>
+<tr>
+<td>JVM 栈与栈帧</td>
+<td>方法执行、局部变量槽、操作数栈等</td>
+<td>每线程</td>
+</tr>
+<tr>
+<td>堆</td>
+<td>对象和数组的分配区域</td>
+<td>共享</td>
+</tr>
+<tr>
+<td>方法区</td>
+<td>类结构、方法代码、运行时常量池等逻辑区域</td>
+<td>共享</td>
+</tr>
+<tr>
+<td>本地方法栈</td>
+<td>本地方法执行的相关支持</td>
+<td>按实现与线程理解</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是规范层面的运行时概念，不是拿图上的五个框就能推断每个值的物理位置。
+本章讨论的是运行时内存区域；并发课程中的 Java 内存模型（JMM）讨论线程间可见性、顺序等规则，不能只凭本章的分区图解释。
+不要绝对化成“基本类型都在栈、引用类型都在堆”：对象里的 int 字段与局部 int 不是同一个存放上下文。
+“所有静态变量都物理存放在方法区”也不适合作为跨 JVM 实现的统一描述；具体实现与优化以后再学。</p>
+<h3>原文整理与 AI 校正：引用不是暴露的内存地址</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">int[] first = {1, 2};
+int[] second = first;
+second[0] = 99;
+</code></pre></figure>
+<p>first 与 second 保存的引用值指向同一数组，所以 first[0] 也会变成 99。
+图上的 0x0011 是帮助理解的编号，不是本例真实打印出的地址；Java 不提供 C/C++ 那样的普通引用地址运算。</p>
+<h3>Java 的参数始终按值传递</h3>
+<p>基本类型实参复制其基本值；引用类型实参复制其引用值。复制引用后双方可以访问同一对象，但形参本身仍是新变量。
+方法中 <code>array[0]=99</code> 修改共享对象；<code>array=new int[]{7,8}</code> 只给方法内部形参重新赋值。
+后者不会自动把 main 里的数组变量改指向新数组。这是理解“值传递”最重要的小实验。</p>
+<p>下面是概念示意，不表示实际地址：</p>
+<figure class="mermaid"><figcaption>mermaid<button type="button">复制</button></figcaption><pre><code class="language-mermaid">flowchart LR
+    subgraph before[调用 rebind 之前]
+        A[main 中的 values] --&gt; O[原数组 99,2,3]
+        P[方法形参中的引用副本] --&gt; O
+    end
+    subgraph after[方法内重新赋值之后]
+        A2[main 中的 values] --&gt; O2[原数组 99,2,3]
+        P2[方法形参中的新引用] --&gt; N[新数组 7,8]
+    end
+</code></pre></figure>
+<h3>课堂练习与验证</h3>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/ReferenceAndMethodDemo.java">ReferenceAndMethodDemo.java</a>。
+实际运行中，基本类型 number 调用后仍为 10；修改数组元素后输出 <code>[99, 2, 3]</code>；重新指向局部新数组后，调用者仍看到 <code>[99, 2, 3]</code>。</p>
+<p>本人可在 main 与两个数组方法处设断点，对照“两个变量持有同一引用”与“一个变量后来换了引用”。
+本轮验证只涉及语言可观察行为，不推断真实堆地址、GC 时刻或 JIT 优化后的布局。</p>
+<h3>易错点与纠正</h3>
+<p>“引用类型是传地址，所以 Java 是引用传递”会误导。准确说法是复制引用值，修改对象与替换调用者变量是两件事。
+方法返回不表示对象立刻被释放；可达性与垃圾回收另有规则。
+JVM 栈帧的入栈出栈模型用于理解调用，不等于所有实际机器指令都必须逐项对应画出的框。</p>
+<h3>复习问题</h3>
+<ul>
+<li>修改 array[0] 与给 array 重新赋值，分别改变了什么？</li>
+<li>对照 C++ 引用参数与 Java 参数变量，找出会混淆的那一步。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5">JVMS 21 §2.5、§2.6、§2.7：运行时区域、栈帧和对象表示</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.1">JLS 21 §8.4.1：形参由实参值初始化</a></p>
+<h3>最小示例：修改对象与重新绑定形参</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">static void changeElement(int[] array) {
+    array[0] = 99;
+}
+static void rebind(int[] array) {
+    array = new int[]{7, 8};
+}
+// main 中：
+int[] values = {1, 2, 3};
+changeElement(values); // values[0] 变成 99
+rebind(values);        // values 仍指向原数组
+</code></pre></figure>
+<p>前一个方法改了双方能访问的对象；后一个方法只改了自己持有的引用副本。二者都是按值传参。</p>
+<a id="ex30"></a>
+<h3>例 30　方法栈帧、引用与值传递</h3>
+<p><strong>为什么方法能改数组里的数，却不能替换外面的整个数组？</strong></p>
+<p>每次调用为本次执行建立栈帧，其中有形参和局部变量。可以用堆上的数组对象与指向它的引用来理解共享。引用值不能当作可以直接运算的物理地址。</p>
+<p>Java 始终按值传递。基本类型复制数值，数组参数复制引用值。先经复制来的引用改槽位，外面也能看到；再让参数改指向新数组，外面的变量仍指向旧数组。</p>
+<p><strong>沿调用栈追踪数值与引用</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>执行位置</th>
+<th>外层 n</th>
+<th>形参 n</th>
+<th>a 指向</th>
+<th>data 指向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>刚调用 change</td>
+<td>5</td>
+<td>5</td>
+<td>数组甲 [5]</td>
+<td>数组甲 [5]</td>
+</tr>
+<tr>
+<td>给 n 赋 99</td>
+<td>5</td>
+<td>99</td>
+<td>数组甲 [5]</td>
+<td>数组甲 [5]</td>
+</tr>
+<tr>
+<td>改 data[0]</td>
+<td>5</td>
+<td>99</td>
+<td>数组甲 [8]</td>
+<td>数组甲 [8]</td>
+</tr>
+<tr>
+<td>重新赋值 data</td>
+<td>5</td>
+<td>99</td>
+<td>数组甲 [8]</td>
+<td>数组乙 [42]</td>
+</tr>
+<tr>
+<td>方法返回</td>
+<td>5</td>
+<td>已退出</td>
+<td>数组甲 [8]</td>
+<td>已退出</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>PassValue.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class PassValue {
+    public static void main(String[] args) {
+        int n = 5;
+        int[] a = {5};
+        int[] alias = a;
+        change(n, a);
+        System.out.println(n + &quot; &quot; + a[0]);
+        System.out.println(a == alias);
+    }
+
+    static void change(int n, int[] data) {
+        n = 99;
+        data[0] = 8;
+        data = new int[]{42};
+        System.out.println(n + &quot; &quot; + data[0]);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java PassValue.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">99 42
+5 8
+true
+</code></pre></figure>
+<p><strong>动手改一改</strong>　交换 change 最后两条赋值的顺序会怎样？</p>
+<p><strong>参考答案</strong>　先重新绑定参数再写入，外面的数组保持 5，新数组的首项变为 8。每次方法调用的局部变量彼此独立。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=74">对应课程第 74–78 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch16"></a>
+<h2>16　类、对象、字段与 JavaBean 入门</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/16-classes-objects/raw.md">查看原始记录</a>　W01-C18　12.7.docx P2116～P2181</p>
+<p>把一组有关的数据放进对象，理解每个实例的字段、对象引用、构造与封装。</p>
+<p>原文覆盖：原文用 Dog 描述一类事物，用 d1、d2 记录不同个体，并延伸到 JavaBean 和带 main 的启动类。</p>
+<h3>类是定义，对象是实例</h3>
+<p>Dog 声明 name、age、weight、color 等字段；<code>new Dog()</code> 创建对象。
+<code>Dog d1</code> 里的 d1 是引用变量，而不是对象本身；<code>d1.name</code> 通过引用访问那个对象的字段。
+<code>new Dog()</code> 两次通常表示两个独立实例；把 d2=d1 则变成两个变量引用同一个对象，不是复制出第二只狗。</p>
+<h3>字段与局部变量</h3>
+<p>实例字段属于各个对象，例如每只狗自己的 age；static 字段属于类层面，不适合记录每只狗各自的年龄。
+未显式赋值的实例字段会有默认值，局部变量的赋值规则不同。
+原 Dog 的字段没有访问修饰符，是包访问，并非 public；同一包的 Test 能访问，不代表任何包都能直接访问。</p>
+<h3>构造与封装</h3>
+<p>没有声明任何构造方法时，编译器可提供默认无参构造方法；一旦自己声明了构造方法，不能再想当然认为无参版本仍自动存在。
+<code>private</code> 字段配合适当的公开方法，可以在赋值处集中校验，例如年龄不能为负数。
+封装不等于机械地为一切字段生成 setter；允许哪些修改仍取决于业务对象的设计。</p>
+<h3>原文整理与 AI 校正：JavaBean、实体类与启动类</h3>
+<p>Dog 先是一个普通教学实体类，不能因为“描述一类事物”就认定它已经符合常见 JavaBean 属性访问约定。
+入门可了解公开无参构造、getter/setter 等约定；JavaBean 是组件与属性约定，不是 Java 关键字或所有类的同义词。
+带 main 的类是本例启动或演示入口，“测试类”是课程中的用途叫法，不代表 JUnit 自动化测试。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/Dog.java">Dog.java</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/Test.java">Test.java</a>已由 AI 一起编译并运行 Test，能够分别打印两只狗的数据。
+原始字段直接访问的写法保留，便于看清对象创建过程。</p>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/TeacherBeanDemo.java">TeacherBeanDemo.java</a>，用 private 字段、无参构造、getter/setter 与年龄校验演示封装。
+例子中的辅助 Teacher 类与原 <code>test1.teacher</code> 不同，包名也不同，避免覆盖你的原练习。</p>
+<h3>易错点与纠正</h3>
+<p>类被定义不等于所有实例字段已经有你想要的业务数据；创建与默认初始化也不等于已完成业务校验。
+对象引用赋值不是深复制，这与上一章的数组共享是同一种基本规则。
+类名 teacher/test 当前能编译，但习惯应写 Teacher/Test；这是规范改进建议，本轮不改原文件名。</p>
+<h3>复习问题</h3>
+<ul>
+<li>d2=d1 后再改 d2.name，d1.name 会不会变？为什么？</li>
+<li>给批次对象选两个字段，说明哪些字段应允许外部修改。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.8.9">JLS 21 §8.3 与 §8.8：字段和构造方法</a>；<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/beans/Introspector.html">Java 21 Introspector：JavaBeans 属性约定的识别背景</a></p>
+<h3>最小示例：封装一个对象的字段和行为</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">class Teacher {
+    private String name;
+    private int age;
+
+    public Teacher() { }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public int getAge() { return age; }
+    public void setAge(int age) {
+        if (age &lt; 0) {
+            throw new IllegalArgumentException(&quot;年龄不能为负数&quot;);
+        }
+        this.age = age;
+    }
+    public void teach() {
+        System.out.println(name + &quot;在授课&quot;);
+    }
+}
+</code></pre></figure>
+<p><code>this.age</code> 是当前对象的字段，右边 age 是形参。这个片段演示封装，不表示所有数据都已校验：姓名是否为空仍可按需求增加规则。
+实际代码可以把 Teacher 与含 main 的启动类分开写。</p>
+<a id="ex31"></a>
+<h3>例 31　类、对象、字段与实例方法</h3>
+<p><strong>创建两只狗时，为什么给一只改名不会影响另一只？</strong></p>
+<p>类给出字段和行为的定义。每次 new 创建一个实例，实例字段属于各自的对象。没有显式初始化的引用字段默认为 null，int 字段默认为 0。局部变量在读取前仍要明确赋值。</p>
+<p>原稿中的 JavaBean 示例按约定使用无参构造和属性访问方法。这里先用简单字段观察对象身份，再在第二周把字段收进 private。变量 c = a 只复制引用，不创建第三只狗。</p>
+<p><strong>完整代码</strong>　<code>Objects.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Objects {
+    public static void main(String[] args) {
+        Dog a = new Dog();
+        Dog b = new Dog();
+        Dog c = a;
+        a.name = &quot;小黑&quot;;
+        b.name = &quot;小白&quot;;
+        c.age++;
+        a.show();
+        b.show();
+        System.out.println(c == a);
+    }
+
+    static class Dog {
+        String name;
+        int age;
+        void show() { System.out.println(name + &quot; &quot; + age); }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Objects.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">小黑 1
+小白 0
+true
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 c = a 改成 c = new Dog() 呢？</p>
+<p><strong>参考答案</strong>　c.age 的变化只影响第三只狗。a.age 仍为 0，c == a 为 false。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=85">对应课程第 85–87 集</a></p>
+<h3>综合练习　批次统计</h3>
+<p>按行输入 A 25 2、B 18 1、q，依次表示两条记录及退出指令。统计结果为两批共 43 片，最大为 A。输入 s 查看当前汇总。数量为正整数，优先级为 1～3，最多 100 条，同号按多次录入统计。</p>
+<p><strong>源文件</strong>　<code>LotSummary.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.Scanner;
+
+// AI 补充 · 第 1 周。每行一条教学记录，不连接 Mini MES。
+public class LotSummary {
+    static final int LIMIT = 100;
+
+    static class Lot {
+        final String id;
+        final int quantity;
+        final int priority;
+
+        Lot(String id, int quantity, int priority) {
+            this.id = id;
+            this.quantity = quantity;
+            this.priority = priority;
+        }
+    }
+
+    static Lot parse(String line) {
+        String[] parts = line.strip().split(&quot;\\s+&quot;);
+        if (parts.length != 3) return null;
+        try {
+            int quantity = Integer.parseInt(parts[1]);
+            int priority = Integer.parseInt(parts[2]);
+            if (quantity &lt;= 0 || priority &lt; 1 || priority &gt; 3) return null;
+            return new Lot(parts[0], quantity, priority);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    static void report(Lot[] lots, int size) {
+        if (size == 0) {
+            System.out.println(&quot;批次 0，总片数 0，暂无最大批次&quot;);
+            return;
+        }
+        long total = 0;
+        Lot largest = lots[0];
+        for (int i = 0; i &lt; size; i++) {
+            total += lots[i].quantity;
+            if (lots[i].quantity &gt; largest.quantity) largest = lots[i];
+        }
+        System.out.printf(&quot;批次 %d，总片数 %d，最大 %s (%d)%n&quot;,
+                size, total, largest.id, largest.quantity);
+    }
+
+    public static void main(String[] args) {
+        Lot[] lots = new Lot[LIMIT];
+        int size = 0;
+        System.out.println(&quot;每行输入 批次号 数量 优先级(1~3)，s 统计，q 退出&quot;);
+        Scanner in = new Scanner(System.in);
+        while (in.hasNextLine()) {
+            String line = in.nextLine().strip();
+            if (line.equalsIgnoreCase(&quot;q&quot;)) break;
+            if (line.equalsIgnoreCase(&quot;s&quot;)) {
+                report(lots, size);
+                continue;
+            }
+            Lot lot = parse(line);
+            if (lot == null) {
+                System.out.println(&quot;格式或范围有误，请重试，例如 A01 25 2&quot;);
+                continue;
+            }
+            if (size == lots.length) {
+                System.out.println(&quot;容量已满，本条未录入&quot;);
+                continue;
+            }
+            lots[size++] = lot;
+            System.out.printf(&quot;已录入 %s，%d 片，优先级 %d%n&quot;, lot.id, lot.quantity, lot.priority);
+        }
+        report(lots, size);
+    }
+}
+</code></pre></figure>
+<p>运行 <code>java LotSummary.java</code>，依次输入以下三行。</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">A 25 2
+B 18 1
+q
+</code></pre></figure>
+<p><strong>实测输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">每行输入 批次号 数量 优先级(1~3)，s 统计，q 退出
+已录入 A，25 片，优先级 2
+已录入 B，18 片，优先级 1
+批次 2，总片数 43，最大 A (25)
+</code></pre></figure>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch17"></a>
+<h2>17　形参、实参、return 与数组打印方法</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/17-parameters-return/raw.md">查看原始记录</a>　W01-C19　12.7.docx P2182～P2220</p>
+<p>正确使用方法的输入和输出，编写能处理空数组的打印方法，并理解外部注解的边界。</p>
+<p>原文覆盖：原文再次解释形参与实参、return 与方法用途，并给出带 @NotNull 的数组打印方法。</p>
+<h3>参数是接收值的新变量</h3>
+<p>形参写在声明里，如 <code>int a,int b</code>；实参写在调用里，如 <code>getSum(10,20)</code>。
+实参也可以是表达式、方法调用结果或合法的引用值，不限于字面量和某个已赋值变量名。
+方法按声明顺序接收对应值；类型、个数和可用转换要匹配。
+参数传递的可观察行为沿用<a href="#ch15">值传递章节</a>。</p>
+<h3>return 做两件事</h3>
+<p><code>return value;</code> 结束当前方法并把一个结果交给调用处；<code>return;</code> 可提前结束 void 方法。
+它不等于 println，也不自动结束整个程序。
+普通方法执行到 return 后不会继续执行其后同一路径的语句；这与循环内的 break、switch 表达式里的 yield 要区分。</p>
+<h3>数组打印</h3>
+<p>原文按索引打印，最后一个元素不加逗号。也可以在“不是第一个元素”时先打印分隔符，再打印当前值。
+后一种写法处理空数组更自然：循环不进入，只得到 <code>[]</code>。
+方法应先说明 null 是拒绝、输出某个提示，还是另作处理。本次补充选择抛出明确参数错误。</p>
+<h3>AI 校正：NotNull 不是 JDK 自带的保证</h3>
+<p>Word 中 <code>org.jetbrains.annotations.NotNull</code> 来自外部注解库，不是 Java 21 标准库。
+没有该依赖时 import 就可能导致编译失败；即使有注解，也不能推导运行时一定自动阻止 null。
+IntelliJ IDEA 构建工具可以按设置为 NotNull 插入运行时断言；标准 javac 不会仅凭这个外部注解自动产生相同检查。因此要把注解、依赖和具体构建行为分开理解。
+本周用显式的 <code>if(array==null)</code> 说明行为，暂不为了一个注解增加依赖。</p>
+<h3>课堂练习与验证</h3>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/ReferenceAndMethodDemo.java">ReferenceAndMethodDemo.java</a>采用无外部依赖的数组打印方法，已编译运行。
+本人建议自测 null、空数组、单元素和多个元素，分别写预期。</p>
+<p>Word 原方法片段没有作为原项目现成类出现，因此本轮不把它标为“原练习已运行通过”。
+补充示例的运行结果与参数拒绝行为记录在<a href="#checks">练习核对记录</a>。</p>
+<h3>易错点与纠正</h3>
+<p>“void 方法没有返回值”不等于它不能有 return 语句；可以用不带值的 <code>return;</code>。
+数组元素有默认值，并不意味着传给方法的引用不会是 null。
+代码上出现看起来正规的注解，不代表依赖与行为已经配置好了。</p>
+<h3>复习问题</h3>
+<ul>
+<li>为什么 <code>return;</code> 不能替代非 void 方法需要返回的结果？</li>
+<li>不使用最后元素特判，写出不会多一个逗号的数组打印循环。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.5">JLS 21 §8.4.1 与 §8.4.5：参数和结果</a>；<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.17">JLS 21 §14.17：return</a>；<a href="https://www.jetbrains.com/help/idea/annotating-source-code.html#nullability-annotations">JetBrains：空值注解、依赖与运行时断言</a></p>
+<h3>最小示例：不多输出逗号的数组打印方法</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">static void printArr(int[] array) {
+    if (array == null) {
+        throw new IllegalArgumentException(&quot;数组不能为 null&quot;);
+    }
+    System.out.print(&quot;[&quot;);
+    for (int i = 0; i &lt; array.length; i++) {
+        if (i &gt; 0) System.out.print(&quot;, &quot;);
+        System.out.print(array[i]);
+    }
+    System.out.println(&quot;]&quot;);
+}
+</code></pre></figure>
+<p>空数组不进入循环，输出 <code>[]</code>。这里显式检查 null，不需要外部 NotNull 注解依赖。</p>
+<a id="ex28"></a>
+<h3>例 28　数组参数、提前返回与格式化</h3>
+<p><strong>打印前 n 项，怎样避免越界和末尾多一个逗号？</strong></p>
+<p>先规定边界。null 返回提示，n 小于 0 按 0 处理，大于数组长度则取数组长度。把分隔符放在第 2 项及后续项前，就不需要删除最后一个逗号。</p>
+<p>数组参数得到引用的副本。此例只读取元素并返回一个字符串，由调用者选择如何展示。return 后本次方法结束，空引用不会继续执行下面的 length 读取。</p>
+<p><strong>完整代码</strong>　<code>PrintArray.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class PrintArray {
+    public static void main(String[] args) {
+        int[] a = {4, 8, 9};
+        System.out.println(format(a, 2));
+        System.out.println(format(a, 9));
+        System.out.println(format(null, 1));
+    }
+
+    static String format(int[] a, int n) {
+        if (a == null) return &quot;无数组&quot;;
+        int end = Math.min(a.length, Math.max(0, n));
+        String text = &quot;[&quot;;
+        for (int i = 0; i &lt; end; i++) {
+            if (i &gt; 0) text += &quot;, &quot;;
+            text += a[i];
+        }
+        return text + &quot;]&quot;;
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java PrintArray.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[4, 8]
+[4, 8, 9]
+无数组
+</code></pre></figure>
+<p><strong>动手改一改</strong>　传入长度为 0 的数组会返回什么？</p>
+<p><strong>参考答案</strong>　返回 []。对很长的数组，循环里反复拼接可改用后面的 StringBuilder。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=70">对应课程第 70–73 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch18"></a>
+<h2>18　方法重载与对象行为调用</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/18-overloading-behavior/raw.md">查看原始记录</a>　W01-C20　12.7.docx P2221～P2324</p>
+<p>识别真正不同的参数列表，并区分类方法调用、实例方法调用和课堂演示的重载条件。</p>
+<p>原文覆盖：原文最后介绍重载、不同数组与前 n 项打印，并用老师对象的 teach/eat/sleep 练习实例行为。</p>
+<h3>同名方法用参数列表区分</h3>
+<p>本周在同一个类里练 <code>printArr(int[])</code>、<code>printArr(String[])</code>、<code>printArr(int[],int)</code>。
+参数类型、个数或类型排列不同可以形成不同签名；只改参数名字不行，只改返回类型也不行。
+两个参数都是 int 时交换变量名，不会产生新方法。</p>
+<h3>调用处看实参的编译期类型</h3>
+<p>编译器按适用参数列表等规则选择重载，不能只看想接收的返回值。
+本周先写清楚 int[] 与 String[] 的区别；涉及自动装箱、可变参数和 null 歧义时先标记扩展。
+“功能相似”是让 API 可读的设计建议，不是编译器用来判断重载的业务条件。
+原文“必须同一个类”是本章的入门练习范围；继承来的同名方法也可能参与重载，不能推广为完整语言定义。</p>
+<h3>AI 纠正：前 n 项打印的有效边界</h3>
+<p>先约定 n 非负，实际打印数为 <code>min(n,array.length)</code>。
+Word 用 <code>i==n-1</code> 判断最后一项；当 n 大于数组长度时会误留末尾逗号。
+改为按实际 limit 判断，或像补充示例那样在 i&gt;0 时输出分隔符，就能同时处理 n=0、n=长度和 n&gt;长度。</p>
+<h3>对象的方法表现行为</h3>
+<p>原 teacher 类的 teach、eat、sleep 没有 static，通过 <code>teacher t=new teacher(); t.teach();</code> 调用。
+补充示例采用 Teacher 的常见类名写法，并通过实例字段展示“哪位老师在授课”。
+类方法属于类层面；实例方法通过某个实例工作。此处不把“去掉 static”作为唯一设计原则，应先判断行为需不需要实例状态。</p>
+<h3>课堂练习与验证</h3>
+<p>原练习：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/test1/teacher.java">test1/teacher.java</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/test1/test.java">test1/test.java</a>。
+AI 编译并运行 <code>test1.test</code>，输出姓名、年龄与授课/吃饭/睡觉三段行为文本。
+类名小写是当前源码事实，保留不动；规范化讲解使用 Teacher/Test 命名。</p>
+<p>AI 补充：<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/ReferenceAndMethodDemo.java">ReferenceAndMethodDemo</a>演示前 n 项打印的重载；<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/src/study/week01/TeacherBeanDemo.java">TeacherBeanDemo</a>演示带字段校验的实例行为。
+未实现 Word 所有重载形式的独立类，只验证补充文件中实际存在的方法，避免把文档代码当完整项目。</p>
+<h3>易错点与纠正</h3>
+<p>重载（overload）与后续学习的重写（override）不是一回事。
+同一方法签名不能只凭返回 int / 返回 double 分成两份。
+调用实例方法前要有合适的对象引用；引用为 null 时不会自动创建对象。</p>
+<h3>复习问题</h3>
+<ul>
+<li><code>sum(int a,int b)</code> 与 <code>sum(int x,int y)</code> 能同时声明吗？</li>
+<li>手推前 n 项打印在 n=0、2、20 时的分隔符输出。</li>
+</ul>
+<p>核对资料：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9">JLS 21 §8.4.2 与 §8.4.9：方法签名与重载</a></p>
+<h3>最小示例：按不同参数类型重载</h3>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">static void print(int[] values) {
+    System.out.println(java.util.Arrays.toString(values));
+}
+static void print(String[] values) {
+    System.out.println(java.util.Arrays.toString(values));
+}
+</code></pre></figure>
+<p><code>print(new int[]{1,2})</code> 与 <code>print(new String[]{&quot;Java&quot;})</code> 选择不同方法。
+直接写 <code>print(null)</code> 会产生歧义：编译器无法仅凭 null 在 int[] 与 String[] 间选定一个。可通过明确类型表达调用意图。</p>
+<a id="ex29"></a>
+<h3>例 29　重载与编译期选择</h3>
+<p><strong>同名方法怎么知道调用的是哪一个？</strong></p>
+<p>重载（overload）让同名方法拥有不同的参数列表。可以改变参数个数、类型或不同类型的顺序。参数名字和返回类型不能单独区分重载。</p>
+<p>编译器根据调用处能看到的参数类型选适用方法。Object 变量即便引用的是字符串，传给 pick 仍选择 Object 版本。后面的重写则涉及运行时对象。</p>
+<p><strong>完整代码</strong>　<code>Overload.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Overload {
+    public static void main(String[] args) {
+        Object x = &quot;Java&quot;;
+        System.out.println(pick(x));
+        System.out.println(pick(&quot;Java&quot;));
+        System.out.println(pick(&quot;Java&quot;, 2));
+    }
+
+    static String pick(Object x) { return &quot;对象&quot;; }
+    static String pick(String x) { return &quot;文本&quot;; }
+    static String pick(String x, int n) { return x.repeat(n); }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Overload.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">对象
+文本
+JavaJava
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 pick(x) 改成 pick((String) x) 会怎样？</p>
+<p><strong>参考答案</strong>　本例实际对象是字符串，转换成立，选择 String 版本。对其他对象强转可能失败。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=72">对应课程第 72–73 集</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="algorithms"></a>
+<h2>综合算法练习</h2>
+<a id="ex32"></a>
+<h3>例 32　删除指定值与稳定压缩</h3>
+<p><strong>怎样删除所有 2，并保持其余元素的先后顺序？</strong></p>
+<p>用 read 检查每一个值，用 size 指向下一处可写位置。保留规则从“与前一个不同”变为“当前值不等于目标”。这道题不要求排序。</p>
+<p>写指针从不超过读指针，尚未检查的数不会被覆盖。每个数只检查一次，时间 O(n)。返回有效长度，后面的旧值不要继续参与统计。</p>
+<p><strong>完整代码</strong>　<code>DeleteValue.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class DeleteValue {
+    public static void main(String[] args) {
+        int[] a = {2, 3, 2, 2, 4};
+        int size = 0;
+        for (int read = 0; read &lt; a.length; read++) {
+            if (a[read] != 2) a[size++] = a[read];
+        }
+        System.out.println(Arrays.toString(Arrays.copyOf(a, size)));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java DeleteValue.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[3, 4]
+</code></pre></figure>
+<p><strong>动手改一改</strong>　全是 2 时会怎样？</p>
+<p><strong>参考答案</strong>　size 始终为 0。打印有效前缀得到 []，原数组长度保持不变。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=79">对应课程第 79 集</a> · AI 补充题</p>
+<a id="ex33"></a>
+<h3>例 33　随机分配与总量守恒</h3>
+<p><strong>10 分钱分给 4 人，每人至少 1 分，如何保证最后还有钱？</strong></p>
+<p>先验证总额不小于人数，金额用整数分表示。轮到第 i 人，要给后面每人预留 1 分。因此可分上限等于余额减剩余人数，随机结果至少 1 分。</p>
+<p>每次从余额扣掉实际份额，最后一人拿走全部剩余。这个方案用于练习不变量，不能保证所有分法等概率，也不保证各个位置的期望值相同。</p>
+<p><strong>用固定种子复算余额</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>领取顺序</th>
+<th>分配前</th>
+<th>要预留</th>
+<th>本次上限</th>
+<th>本次实得</th>
+<th>分配后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>3</td>
+<td>7</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>Share.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Share {
+    public static void main(String[] args) {
+        int left = 10, people = 4;
+        if (people &lt; 1 || left &lt; people) return;
+        Random r = new Random(7);
+        int[] result = new int[people];
+        for (int i = 0; i &lt; people - 1; i++) {
+            int max = left - (people - i - 1);
+            result[i] = 1 + r.nextInt(max);
+            left -= result[i];
+        }
+        result[people - 1] = left;
+        System.out.println(Arrays.toString(result));
+        System.out.println(Arrays.stream(result).sum());
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Share.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[4, 3, 2, 1]
+10
+</code></pre></figure>
+<p><strong>动手改一改</strong>　如果只有 4 分呢？</p>
+<p><strong>参考答案</strong>　每个人恰好 1 分。若只有 3 分，前置条件不成立，本例直接返回。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=80">对应课程第 80 集</a> · AI 补充题</p>
+<a id="ex34"></a>
+<h3>例 34　双指针归并与中位数</h3>
+<p><strong>两组已排好序的数据，怎样合并后取中间值？</strong></p>
+<p>两个指针分别指向两组未处理的最小值，取较小的一方并前进。某一组耗尽后只取另一组。判断耗尽的条件要放在读数组前，靠短路保护下标。</p>
+<p>总长度为奇数时只取中间一个，偶数时取中间两个的平均值。统一用 (n−1)/2 和 n/2 找位置，先转换 long 再求和。本解时间、额外空间均为 O(m+n)。</p>
+<p><strong>先选较小值，再移动对应指针</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>写入位置</th>
+<th>a 候选</th>
+<th>b 候选</th>
+<th>取自</th>
+<th>更新后 i,j</th>
+<th>已合并</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>a</td>
+<td>1,0</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>b</td>
+<td>1,1</td>
+<td>[1,2]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>b</td>
+<td>1,2</td>
+<td>[1,2,3]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>耗尽</td>
+<td>a</td>
+<td>2,2</td>
+<td>[1,2,3,4]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>Median.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Median {
+    public static void main(String[] args) {
+        int[] a = {1, 4}, b = {2, 3};
+        int n = a.length + b.length;
+        if (n == 0) return;
+        int[] c = new int[n];
+        int i = 0, j = 0;
+        for (int k = 0; k &lt; n; k++) {
+            if (j == b.length || (i &lt; a.length &amp;&amp; a[i] &lt;= b[j])) c[k] = a[i++];
+            else c[k] = b[j++];
+        }
+        System.out.println(Arrays.toString(c));
+        System.out.println(((long) c[(n-1)/2] + c[n/2]) / 2.0);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Median.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[1, 2, 3, 4]
+2.5
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 a 换成空数组，b 换成 [1,3,5] 呢？</p>
+<p><strong>参考答案</strong>　边界条件会连续选择 b，两个中间下标都是 1，结果为 3.0。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=81">对应课程第 81 集</a> · AI 补充题</p>
+<a id="ex35"></a>
+<h3>例 35　用下标分类计数</h3>
+<p><strong>编号 1 到 3 的三位候选人，如何一次遍历完成计票？</strong></p>
+<p>让编号本身做下标，多留一个不用的 0 号位置。有效票增加对应槽位，无效票单独计数。检查范围时先判下界再判上界，避免数组越界。</p>
+<p>一次扫描后，所有合法票数之和加无效票数应当等于原始记录总数。若编号很稀疏，用数组可能浪费空间，后续可换成映射。</p>
+<p><strong>完整代码</strong>　<code>Votes.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Votes {
+    public static void main(String[] args) {
+        int[] votes = {1, 2, 2, 3, 0, 4};
+        int[] counts = new int[4];
+        int bad = 0;
+        for (int v : votes) {
+            if (v &gt;= 1 &amp;&amp; v &lt; counts.length) counts[v]++;
+            else bad++;
+        }
+        for (int i = 1; i &lt;= 3; i++) System.out.println(i + &quot;号 &quot; + counts[i]);
+        System.out.println(&quot;无效 &quot; + bad);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Votes.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">1号 1
+2号 2
+3号 1
+无效 2
+</code></pre></figure>
+<p><strong>动手改一改</strong>　给 3 号再加一票后，谁是第一名？</p>
+<p><strong>参考答案</strong>　2 号与 3 号并列。若要输出全部第一名，可先求最大票数，再遍历输出等于它的编号。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=82">对应课程第 82 集</a> · AI 补充题</p>
+<a id="ex36"></a>
+<h3>例 36　接雨水与左右最大值</h3>
+<p><strong>每个位置能存多少水，为什么取两边较矮的一侧？</strong></p>
+<p>假设柱宽都为 1、高度非负。水位受两侧最高挡板中较矮的一块限制。先从左到右保存截至当前位置的最高柱，再从右向左维护另一侧最高柱。</p>
+<p>例子 [3,0,2,0,4] 的两端没有水，中间依次盛 3、1、3。两次线性扫描，时间 O(n)，左侧辅助数组占 O(n) 空间。左右最高值都包含当前柱，所以结果不会为负。</p>
+<p><strong>逐列计算水深，累加方向为从右到左</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>下标</th>
+<th>柱高</th>
+<th>左侧最高</th>
+<th>右侧最高</th>
+<th>水深</th>
+<th>累计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>Water.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Water {
+    public static void main(String[] args) {
+        int[] h = {3, 0, 2, 0, 4};
+        int[] left = new int[h.length];
+        int high = 0;
+        for (int i = 0; i &lt; h.length; i++) {
+            high = Math.max(high, h[i]);
+            left[i] = high;
+        }
+        int right = 0;
+        long total = 0;
+        for (int i = h.length - 1; i &gt;= 0; i--) {
+            right = Math.max(right, h[i]);
+            total += Math.min(left[i], right) - h[i];
+        }
+        System.out.println(total);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Water.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">7
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把数组改成 [1,2,3]，为什么得到 0？</p>
+<p><strong>参考答案</strong>　每个位置至少有一侧最高值等于自身高度，无法围成凹槽。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=83">对应课程第 83 集</a> · AI 补充题</p>
+<a id="ex37"></a>
+<h3>例 37　不放回抽样与结果核对</h3>
+<p><strong>怎样从两个号码池中各取一组不重复的数？</strong></p>
+<p>作为第 84 集的数组练习，前区从 1～35 取 5 个，后区从 1～12 取 2 个。先列出候选数组，逐次把随机选中的数交换到前端。下次只在尚未选过的区间内选。</p>
+<p>每个区内不能重复，两区之间可以出现相同数字。固定种子仅用于复现。校验时可分别检查长度、范围和去重后的元素数。原题具体奖项规则未纳入本例。</p>
+<p><strong>完整代码</strong>　<code>UniqueDraw.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class UniqueDraw {
+    public static void main(String[] args) {
+        Random r = new Random(7);
+        System.out.println(Arrays.toString(draw(35, 5, r)));
+        System.out.println(Arrays.toString(draw(12, 2, r)));
+    }
+
+    static int[] draw(int n, int k, Random r) {
+        if (k &lt; 0 || k &gt; n) throw new IllegalArgumentException();
+        int[] pool = new int[n];
+        for (int i = 0; i &lt; n; i++) pool[i] = i + 1;
+        for (int i = 0; i &lt; k; i++) {
+            int j = i + r.nextInt(n - i);
+            int t = pool[i];
+            pool[i] = pool[j];
+            pool[j] = t;
+        }
+        int[] result = Arrays.copyOf(pool, k);
+        Arrays.sort(result);
+        return result;
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java UniqueDraw.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">[4, 24, 26, 28, 32]
+[7, 11]
+</code></pre></figure>
+<p><strong>动手改一改</strong>　为什么每次都用 i + nextInt(n - i)？</p>
+<p><strong>参考答案</strong>　随机下标必须落在 [i,n) 内，这样不会换走已选定的前 i 项。将 k 改成 n 可得到完整号码池。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=84">对应课程第 84 集</a> · AI 补充题</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="recap"></a>
+<h2>综合复习与自测</h2>
+<h3>易错点集中复习</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>容易混淆的说法</th>
+<th>应当怎样理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main、String、System 都是关键字</td>
+<td>main 是约定的方法名，String/System 是类名；class、public 等才是关键字</td>
+</tr>
+<tr>
+<td>字符就是任意一个视觉字符</td>
+<td>char 是 UTF-16 码元；有些完整字符需要两个码元</td>
+</tr>
+<tr>
+<td>所有变量读取前都一样需要手动赋值</td>
+<td>局部变量要满足明确赋值；对象字段与数组元素有默认初始化规则</td>
+</tr>
+<tr>
+<td>boolean 在任何位置都固定占一个字节</td>
+<td>不把具体实现或数组布局推广为语言的统一内存大小保证</td>
+</tr>
+<tr>
+<td>小类型转大类型不会失真</td>
+<td>int/long 转浮点也可能舍入；范围与精度分开理解</td>
+</tr>
+<tr>
+<td>double x=10/3 会保留小数</td>
+<td>先发生整数除法，再把 3 转成 3.0</td>
+</tr>
+<tr>
+<td>强转可以安全防止溢出</td>
+<td>强转可能丢失高位或小数部分；需要另外检查范围</td>
+</tr>
+<tr>
+<td>“1～10”不用考虑两端</td>
+<td>先明确闭区间还是开区间，再选 &gt;= / &gt; 等运算符</td>
+</tr>
+<tr>
+<td>&amp; 与 &amp;&amp; 完全相同</td>
+<td>对 boolean 的结果规则相似，但 &amp; 会求值两侧，&amp;&amp; 可短路</td>
+</tr>
+<tr>
+<td>箭头 switch 一定产生返回值</td>
+<td>箭头也可用于语句；只有表达式才以一个值参与外围表达式</td>
+</tr>
+<tr>
+<td>case 后面不能出现表达式或变量</td>
+<td>适用的常量表达式、编译期常量变量可以；普通可变变量不行</td>
+</tr>
+<tr>
+<td>continue 表示循环结束</td>
+<td>它跳过本轮剩余语句；break 才退出相应循环或 switch</td>
+</tr>
+<tr>
+<td>嵌套循环必然是 O(n²)</td>
+<td>要按实际循环次数分析，不根据层数单独下结论</td>
+</tr>
+<tr>
+<td>Tab 就是固定空格或字节对齐</td>
+<td>它跳到下一个制表位，显示取决于终端或编辑器</td>
+</tr>
+<tr>
+<td>new int[0] 等于 null</td>
+<td>前者是存在的空数组，可读 length；后者是空引用</td>
+</tr>
+<tr>
+<td>去重会把数组物理缩短</td>
+<td>数组长度不变，只返回有效前缀长度</td>
+</tr>
+<tr>
+<td>随机全区间交换就是均匀打乱</td>
+<td>一般有偏；使用明确的打乱算法并说明随机性前提</td>
+</tr>
+<tr>
+<td>Java 引用类型是引用传参</td>
+<td>始终按值传递，引用值也只是复制给新形参</td>
+</tr>
+<tr>
+<td>带 main 的类就是自动化测试类</td>
+<td>main 只提供启动入口，不代表已经有断言与测试框架</td>
+</tr>
+<tr>
+<td>重载只改返回值也可以</td>
+<td>参数签名要满足不同条件；返回类型本身不能区分重载</td>
+</tr>
+</tbody>
+</table></div>
+<h3>知识串联：一个小需求怎样落到代码</h3>
+<p>以“读取多个批次的晶圆数量并输出统计”为教学任务，先按下面的顺序思考，不急着引入数据库或框架。</p>
+<ol>
+<li>明确输入：批次号是文本，数量是正整数；定义结束输入的方式。</li>
+<li>明确解析：一行一行读取，区分无法解析、超范围和业务不合法。</li>
+<li>明确流程：用循环持续读取，用分支拒绝错误并允许重试。</li>
+<li>明确存储：少量练习可以先用数组；记录实际已放入的元素数，不把默认 0 当有效批次。</li>
+<li>从第一笔开始用 long 累加。2147483647 加 1 应得 2147483648。最大值从首笔有效数据开始，无记录时单独提示。</li>
+<li>明确职责：把读取、校验、统计、打印分成能解释的方法；确有必要时用 Lot 类组织同一批次的数据。</li>
+<li>明确验证：先写下正常输入与失败输入的预期，再运行，最后看实际结果是否一致。</li>
+</ol>
+<p>AI 补充的 LotSummary 位于“4-complete-code”。每行输入批次号、正整数数量、优先级 1～3。输入 A 25 2、B 18 1、q，得到 2 批、43 片，最大为 A。上限 100 条，按行统计。规则仅用于教学。</p>
+<h3>最少应该覆盖的情况</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>建议输入或情形</th>
+<th>要检查的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常</td>
+<td>一个和多个合法批次</td>
+<td>数量、总数、最大值与输入相符</td>
+</tr>
+<tr>
+<td>数值边界</td>
+<td>0、负数、int 上限与超限</td>
+<td>拒绝无效数量或明确说明上限</td>
+</tr>
+<tr>
+<td>文本边界</td>
+<td>空行、空白、abc</td>
+<td>拒绝后仍能接受下一次输入</td>
+</tr>
+<tr>
+<td>结束行为</td>
+<td>q、直接 EOF、输入后 EOF</td>
+<td>正常退出，不死循环、不误报成功</td>
+</tr>
+<tr>
+<td>无数据</td>
+<td>一开始就退出</td>
+<td>不读取不存在的数组元素，不编造最大值</td>
+</tr>
+</tbody>
+</table></div>
+<h3>自测参考与后续巩固</h3>
+<p>先不看下面的参考要点，用自己的话解释，再回到正文核对。参考要点不是本人已经完成的答案。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>自测题</th>
+<th>参考要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JDK、JVM、IDE 分别解决什么问题？</td>
+<td>开发工具与运行能力、字节码执行、编辑/构建/调试协助，三者不能互相替代</td>
+</tr>
+<tr>
+<td>为什么 short+short 常得到 int？</td>
+<td>常见二元数值运算先进行数值提升，赋值规则不能只按实际数值是否装得下猜测</td>
+</tr>
+<tr>
+<td>为什么 Scanner 读错后可能反复报错？</td>
+<td>非法 token 未被消费，或 EOF 未被单独处理</td>
+</tr>
+<tr>
+<td>什么情况下 switch 比 if 更合适？</td>
+<td>离散固定选项；区间与复杂条件通常优先 if；还要看可读性</td>
+</tr>
+<tr>
+<td>如何避免数组越界？</td>
+<td>理解 0～length−1、空数组与 null，明确循环与有效数据长度</td>
+</tr>
+<tr>
+<td>为什么最大值不能一律从 0 开始？</td>
+<td>全负数数组可能被错误地返回不存在的 0</td>
+</tr>
+<tr>
+<td>双指针去重必须记住什么前提？</td>
+<td>输入已非降序排列，处理空数组，只保证返回长度内的前缀有效</td>
+</tr>
+<tr>
+<td>Java 值传递为什么仍能修改对象？</td>
+<td>双方持有同一个对象的引用副本；修改对象与改写调用者变量不同</td>
+</tr>
+<tr>
+<td>return 与 println 有什么不同？</td>
+<td>一个把值交还调用处，一个向输出流打印；void 不提供可赋值的结果</td>
+</tr>
+<tr>
+<td>封装与机械生成 setter 有什么不同？</td>
+<td>封装定义允许的访问与修改路径，可以集中校验，并非所有字段都应任意改写</td>
+</tr>
+<tr>
+<td>怎样区分重载与重写？</td>
+<td>本周重载看同名方法的不同参数签名；继承中的重写在后续单独学习</td>
+</tr>
+</tbody>
+</table></div>
+<p>后续以周为单位巩固：先复核类型、输入与边界，再独立写一个数组或方法小需求，最后用断点观察循环与引用。无需把知识安排到每天，也不要只因读过文档就上调掌握状态。</p>
+<h3>本人复核清单</h3>
+<ul>
+<li>[ ] 能脱离资料解释关键概念，而不仅记住代码外形。</li>
+<li>[ ] 能独立修改输入、字段或规则，并说清失败情况。</li>
+<li>[ ] 能说明原始理解与本次纠错的差别。</li>
+<li>[ ] 能把实际运行的证据与“我理解了”分开记录。</li>
+<li>[ ] 已补充仍不确定的问题与下一周应巩固的内容。</li>
+</ul>
+<h3>整理依据与验证范围</h3>
+<p>原 Word 与 18 章笔记记录了从输入、循环到数组去重和对象调用的过程。第 79～84 集综合题未见完整题解，第 85～87 集已有类与对象示例。第 88 集起可接着看第二周的封装练习。</p>
+<p>2026-12-11 的已有核对记录覆盖：27 个原 Java 文件编译、25 个 main 样例、6 个补充示例、17 项边界检查，以及两处类型错误的预期编译失败。这不代表本总结的全部片段或本人掌握程度均已验证。</p>
+<p>2026-12-16 按 Java 21 重跑原练习、补充示例与批次统计，合并此前勘误。详见本周的练习核对与分集索引。仍需本人复核，未逐集核看视频。</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="checks"></a>
+<h2>练习核对与勘误</h2>
+<p>核对日期：2026-12-11。执行者：AI。环境：JDK 21，<code>javac --release 21 -encoding UTF-8</code>，运行输出按 UTF-8 读取。
+这些是本轮实际检查记录，不代替本人独立练习或掌握确认。</p>
+<h3>原始材料与保留范围</h3>
+<ul>
+<li><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/12.7.docx">12.7.docx</a> 保留原样；七张原图逐张查看，整理按正文出现顺序进行。</li>
+<li>原 <code>HelloWorld/src/</code> 有 23 个 Java 文件，原 <code>oop/src/</code> 有 4 个 Java 文件，27 个源文件均能编译。</li>
+<li>其中带有 main 的入口共 25 个，逐个运行了下表样例，均正常结束；正常结束不等于题目所有边界均已满足。</li>
+<li><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/Dog.java">Dog.java</a> 与 <a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/test1/teacher.java">teacher.java</a> 没有 main，随对应项目编译，由 Test/test 调用。</li>
+<li>原 Word 和这 27 个源文件处理前后 SHA-256 一致。本轮不覆盖原代码，不移动原 IDEA 项目，不把其 out/.idea 当作学习成果。</li>
+<li>编译结果与隔离复现材料已归档到仓库外；没有改用原项目的输出目录。</li>
+</ul>
+<h3>原练习与章节对应</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原入口源码</th>
+<th>对应知识点</th>
+<th>样例输入</th>
+<th>实际输出摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo.java">wjj.test.Demo</a></td>
+<td><a href="#ch01">程序结构与注释</a></td>
+<td>无</td>
+<td>Hello World / 111 / 222 / 333 / 444</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo1.java">wjj.test.Demo1</a></td>
+<td><a href="#ch02">字面量</a></td>
+<td>无</td>
+<td>霸王龙 / 8 / 11.5 / 公</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo10.java">wjj.test.Demo10</a></td>
+<td><a href="#ch05">数位拆分</a></td>
+<td>123</td>
+<td>请输入一个三位数 / 123 / 3 / 2 / 1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo11.java">wjj.test.Demo11</a></td>
+<td><a href="#ch05">秒数换算</a></td>
+<td>无</td>
+<td>1 / 1 / 1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo12.java">wjj.test.Demo12</a></td>
+<td><a href="#ch06">字符与强转</a></td>
+<td>无</td>
+<td>b</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo13.java">wjj.test.Demo13</a></td>
+<td><a href="#ch07">赋值</a></td>
+<td>无</td>
+<td>30 / 20</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo14.java">wjj.test.Demo14</a></td>
+<td><a href="#ch07">比较</a></td>
+<td>1.8, 1.7</td>
+<td>请输入我的身高： / 请输入我好基友的身高： / true</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo15.java">wjj.test.Demo15</a></td>
+<td><a href="#ch07">区间与逻辑</a></td>
+<td>5</td>
+<td>请输入一个整数： / true</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo16.java">wjj.test.Demo16</a></td>
+<td><a href="#ch08">成绩判断</a></td>
+<td>无</td>
+<td>通过</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo17.java">wjj.test.Demo17</a></td>
+<td><a href="#ch09">传统 switch</a></td>
+<td>3</td>
+<td>请输入星期数： / 慢走</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo18.java">wjj.test.Demo18</a></td>
+<td><a href="#ch09">箭头 switch</a></td>
+<td>无</td>
+<td>三</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo19.java">wjj.test.Demo19</a></td>
+<td><a href="#ch11">空格与星号</a></td>
+<td>无</td>
+<td>***** /  ***** / *****</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo2.java">wjj.test.Demo2</a></td>
+<td><a href="#ch03">变量与数据类型</a></td>
+<td>无</td>
+<td>130.0 / 108.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo20.java">wjj.test.Demo20</a></td>
+<td><a href="#ch11">九九乘法表</a></td>
+<td>无</td>
+<td>1<em>1=1  / 1</em>2=2 2<em>2=4  / 1</em>3=3 2<em>3=6 3</em>3=9  / 1<em>4=4 2</em>4=8 3<em>4=12 4</em>4=16  / 1<em>5=5 2</em>5=10 3<em>5=15 4</em>5=20 5<em>5=25  / 1</em>6=6 2<em>6=12 3</em>6=18 4*6=…（仅展示开头）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo21.java">wjj.test.Demo21</a></td>
+<td><a href="#ch12">数组录入与遍历</a></td>
+<td>1, 2, 3, 4, 5</td>
+<td>请输入一个整数: / 请输入一个整数: / 请输入一个整数: / 请输入一个整数: / 请输入一个整数: / 1 / 2 / 3 / 4 / 5</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo3.java">wjj.test.Demo3</a></td>
+<td><a href="#ch03">变量与数据类型</a></td>
+<td>无</td>
+<td>1083.3 / 899.3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo4.java">wjj.test.Demo4</a></td>
+<td><a href="#ch03">变量与数据类型</a></td>
+<td>无</td>
+<td>10 / 10 / 10 / 10</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo5.java">wjj.test.Demo5</a></td>
+<td><a href="#ch03">变量与数据类型</a></td>
+<td>无</td>
+<td>127 / 32767 / 2147483647 / 9223372036854775807 / 3.14 / 2.71828 / A / true</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo6.java">wjj.test.Demo6</a></td>
+<td><a href="#ch03">变量与数据类型</a></td>
+<td>无</td>
+<td>28.058325968943315</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo7.java">wjj.test.Demo7</a></td>
+<td><a href="#ch04">Scanner 求和</a></td>
+<td>10, 20</td>
+<td>请键盘录入第一个整数： / 10 / 请键盘录入第二个整数： / 20 / 30</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo8.java">wjj.test.Demo8</a></td>
+<td><a href="#ch04">录入小数与公式</a></td>
+<td>68.3, 1.78</td>
+<td>请输入您的体重： / 请输入您的身高： / 21.556621638681982</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/Demo9.java">wjj.test.Demo9</a></td>
+<td><a href="#ch05">整数/小数运算</a></td>
+<td>无</td>
+<td>13 / 7 / 30 / 3 / 1 / -------------------- / 13.0 / 7.0 / 30.0 / 3.3333333333333335 / 1.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/HelloWorld/src/wjj/test/HelloWorld.java">wjj.test.HelloWorld</a></td>
+<td><a href="#ch01">第一个程序</a></td>
+<td>无</td>
+<td>Hello World</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/Test.java">Test</a></td>
+<td><a href="#ch16">Dog 对象</a></td>
+<td>无</td>
+<td>小狗的名字是：小黑, 年龄是：1, 体重是：2.5, 毛发颜色是：黑色 / 小狗的名字是：小白, 年龄是：2, 体重是：3.5, 毛发颜色是：白色</td>
+</tr>
+<tr>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/test1/test.java">test1.test</a></td>
+<td><a href="#ch18">老师对象行为</a></td>
+<td>无</td>
+<td>阿玮 / 18 / 老师在授课 / 老师在吃饭 / 老师在睡觉</td>
+</tr>
+</tbody>
+</table></div>
+<h3>原代码的差异、问题与改进方向</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>实际观察</th>
+<th>建议处理；原文件保留</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demo2</td>
+<td>代码初始余额为 100，注释或 Word 较早版本为 0；输出 130.0、108.0</td>
+<td>先确认以哪一版需求为准，再同步描述与预期，不混用旧截图</td>
+</tr>
+<tr>
+<td>Demo6</td>
+<td>注释重量与变量值不同</td>
+<td>按源码值解释此次结果；自行修改时同步注释</td>
+</tr>
+<tr>
+<td>Demo7 输入 abc</td>
+<td><code>InputMismatchException</code>，进程非零退出</td>
+<td>统一行读取或 hasNext 校验，并消费非法输入</td>
+</tr>
+<tr>
+<td>Demo8 输入 68.3、0</td>
+<td>输出 Infinity，进程仍正常结束</td>
+<td>检查除数、有限性及正数前提；这是计算练习，不作健康解释</td>
+</tr>
+<tr>
+<td>Demo10</td>
+<td>输入 123 可拆位；未限制三位正整数</td>
+<td>先校验 100～999，再使用当前拆分公式</td>
+</tr>
+<tr>
+<td>Demo14</td>
+<td>描述有两个任务，活跃源码只实现比较身高</td>
+<td>不把另一个任务当成已实现</td>
+</tr>
+<tr>
+<td>Demo15 输入 1 或 10</td>
+<td>两次都输出 false</td>
+<td>原实现是开区间；若题意含端点，改用 &gt;=1 &amp;&amp; &lt;=10</td>
+</tr>
+<tr>
+<td>Demo16</td>
+<td>main 活跃代码为固定 80 分的通过判断；血量代码被注释</td>
+<td>分清当前运行代码与参考片段</td>
+</tr>
+<tr>
+<td>Demo17 输入 8</td>
+<td>输出“没有这个星期”</td>
+<td>数字分支兜底存在；非数字恢复仍需另做</td>
+</tr>
+<tr>
+<td>Demo19</td>
+<td>三行前导空格为 2、1、0</td>
+<td>与递增缩进注释不符；按需求重写空格循环或修正说明</td>
+</tr>
+<tr>
+<td>Demo20</td>
+<td>实际打印九九乘法表，顶部仍是星号图案注释</td>
+<td>清理复制残留的描述；不影响本次编译，但会误导阅读</td>
+</tr>
+<tr>
+<td>Demo21</td>
+<td>只接收 5 次合法 nextInt</td>
+<td>增加非法输入、EOF 与有效录入计数的处理后再认为可靠</td>
+</tr>
+<tr>
+<td>teacher/test 类名</td>
+<td>当前小写名称合法，25 个入口运行记录包含该调用</td>
+<td>常规命名改用 Teacher/Test，但本轮不改原类名或 IDE 入口</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Word 解释中的重点纠正</h3>
+<ul>
+<li>boolean 不按 Java 语言统一规定的“1 字节”记忆；char 是 UTF-16 码元，不是任意一个视觉字符。</li>
+<li>long 字面量不是每一种赋值都必须加 L；拓宽为浮点数也可能损失整数精度。</li>
+<li>case 可使用适用的编译期常量表达式或常量变量；Java 21 的 switch 能力也不只限旧教程类型列表。</li>
+<li>Word 中 <code>String result = switch...</code> 的分支实际产生 int；需要统一结果类型。</li>
+<li>Tab 不保证固定空格数，也不是“8 位字节对齐”。</li>
+<li>Java 始终按值传递；引用值的复制不等于 C++ 引用参数。</li>
+<li>数组随机全区间交换一般不保证均匀排列；原地有序去重需处理空数组并区分有效前缀与物理长度。</li>
+<li>JavaBean 不等于所有描述对象的类；<code>@NotNull</code> 不是 Java 21 自带的运行时空值保证。</li>
+</ul>
+<p>每项的解释与官方核对链接放在对应章。原文提到的 Collatz、质数等案例还需要范围/溢出/停止条件，未把全部文档片段都声称为可运行项目。</p>
+<h3>AI 新增示例的实际结果</h3>
+<p>六个源文件位于<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/supplements/README.md">补充练习区</a>，均已编译运行，不覆盖原项目。</p>
+<h3>ArrayAlgorithmsDemo</h3>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">first = 0, count = 2
+max = 55
+negative max = -2
+unique = [1, 2, 3]
+empty unique size = 0
+shuffled = [1, 3, 2, 5, 4]
+</code></pre></figure>
+<h3>InputValidationDemo</h3>
+<p>输入顺序：空行、abc、超出 int 范围的整数、0、−1、25、q。</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">请输入晶圆数量（正整数；q 退出）：
+请输入 int 范围内的整数
+请输入晶圆数量（正整数；q 退出）：
+请输入 int 范围内的整数
+请输入晶圆数量（正整数；q 退出）：
+请输入 int 范围内的整数
+请输入晶圆数量（正整数；q 退出）：
+晶圆数量必须大于 0
+请输入晶圆数量（正整数；q 退出）：
+晶圆数量必须大于 0
+请输入晶圆数量（正整数；q 退出）：
+有效数量：25
+请输入晶圆数量（正整数；q 退出）：
+已退出
+</code></pre></figure>
+<h3>NumericRulesDemo</h3>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">integer division = 3
+cast before division = 3.3333333333333335
+cast after division = 3.0
+negative remainder = -1
+narrow 300 to byte = 44
+widening may lose precision = 16777216
+ASCII B to lower case = b
+concat = 18岁12
+short circuit = false, counter = 0
+inclusive boundaries = true, true
+floating zero = Infinity
+</code></pre></figure>
+<h3>ReferenceAndMethodDemo</h3>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">number = 10
+[99, 2, 3]
+[99, 2, 3]
+[99, 2]
+[99, 2, 3]
+[]
+sum = 30
+</code></pre></figure>
+<h3>SwitchExpressionDemo</h3>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">30
+3
+冬季
+常量变量可以用于 case
+</code></pre></figure>
+<h3>TeacherBeanDemo</h3>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">示例老师: 18
+示例老师在授课
+</code></pre></figure>
+<h3>边界与编译错误的隔离验证</h3>
+<ul>
+<li>数组/方法/实体示例：17 项检查通过，包括空数组去重、单元素与全重复去重、负数极值、非法参数拒绝、打乱前后元素保留、除零/操作符/null 拒绝、数组打印参数与年龄/姓名校验。</li>
+<li>输入示例：直接 EOF、合法输入后 EOF 均正常退出；非法输入系列后仍接受 25，并可用 q 退出。</li>
+<li>Word 类型错误最小复现：<code>String result</code> 接 int switch 分支、short 接收 short+short，均得到预期的编译失败。这是验证错误确实存在，不是运行结果通过。</li>
+<li>shuffle 只验证元素保留及固定种子的复现结果；未做统计均匀性实验，等概率解释依据算法设计与随机选择前提。</li>
+</ul>
+<h3>仍需本人完成的部分</h3>
+<ul>
+<li>[ ] 按顺序复核 18 章，尤其是原文与 AI 校正有差异的位置。</li>
+<li>[ ] 不照抄完成一个输入校验或数组小需求，并解释失败情况。</li>
+<li>[ ] 在 IDE 中设断点观察循环、数组引用与方法调用。</li>
+<li>[ ] 晶圆制造术语、批次录入菜单与 MES 业务部分按原计划继续，不根据这些 Java 例子自动记为已完成。</li>
+<li>[ ] 本人填写学习投入、真实理解、仍不确定内容，再确认自测与周验收。</li>
+</ul>
+<p>以上为 2026-12-11 核对记录。原项目现位于<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/README.md">本周代码</a>，原文和截图中的旧路径仅用于追溯。</p>
+<h3>2026-12-14 复习勘误</h3>
+<p>本页补充<a href="#recap">周总结</a>中容易误解的几处内容。下列勘误已在 2026-12-16 并入周总结。</p>
+<ul>
+<li>第 7 章的表格已修复逻辑或的显示。判断闭区间外的值用 <code>number &lt; 1 || number &gt; 10</code>。前置自减先减再取值，后置自减先取旧值再减。</li>
+<li>第 9 章用字符串做 switch 选择值时，单独的 default 不处理 null。Java 21 可以先判空或显式写 <code>case null</code>。在 switch 表达式分支内使用 yield 给出结果，不能直接用 return 跳出该表达式。</li>
+<li>第 13 章的非降序指每一项都不小于前一项。它能保证相同值连续出现。反过来，<code>[2,2,1,1]</code> 里相同值都在一起，却不满足非降序。</li>
+<li>第 15 章讲的是 JVM 运行时数据区和参数传递。并发中的 Java 内存模型讨论线程之间的可见性与顺序。</li>
+<li>第 16 章的 Teacher 只定义了 teach 这一项教学行为。第 18 章沿用该类时，先用 <code>t.setName(&quot;小林&quot;);</code> 设置姓名再调用 <code>t.teach();</code>，否则会输出“null在授课”。eat 和 sleep 见<a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/3-practice-code/oop/src/test1/teacher.java">原练习的 teacher 类</a>。</li>
+<li>第 20 节的批次统计还要检查累计溢出。两笔数量分别为 2147483647 和 1 时，int 累加会得到 −2147483648。使用 long 从第一笔开始累加，这组数据应得到 2147483648。</li>
+</ul>
+<h3>2026-12-16 · 分集核对与复现</h3>
+<p><a href="#episodes">分集和例程</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/README.md">完整源码</a></p>
+<ul>
+<li>按上表输入重跑 25 个原始入口，另跑 HelloMes 和 6 个补充示例。Demo15 分别输入 1、10 都为 false，Demo8 输入 68.3 和 0 得到 Infinity。重新编译两段错误示例，short 接收两个 short 的加法、String 接收整数 switch 结果均按预期被拒绝。</li>
+<li>第一周原稿涉及第 7、9～10、12～78、85～87 集的相关知识，不能据此推定每道习题已完成。第 79～84 集补充了 6 个独立算法实例。全部 37 个单文件实例分别编译、运行并保存输出。</li>
+<li>AI 新增 LotSummary 采用 100 条定长数组。空输入或 q 输出零条。空行、零、负数、abc、2147483648 与优先级 4 共 6 次被拒，之后 C 25 1 成功。两笔 2147483647 和 1 合计 2147483648。相同数量保留首笔，101 条时拒绝末笔。</li>
+<li>实测 JDK 21，编译参数为 <code>javac --release 21 -encoding UTF-8</code>，运行产物已归档到仓库外。复核与本人独立完成分开记录。</li>
+</ul>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="episodes"></a>
+<h2>分集、原稿与代码索引</h2>
+<p>以下对应 课程分集索引 的主题。题目经过改编，原项目分类不代表个人学习进度。第 79～84 集为补充算法，未见完整原题解。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>集数</th>
+<th>主题</th>
+<th>原稿或关联知识</th>
+<th>完整源码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=7">7,9–10</a></td>
+<td>程序结构、注释与输出</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/01-first-program/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/01-Program/Program.java">Program</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=12">12</a></td>
+<td>字面量、字符与字符串</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/02-literals/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/02-Literal/Literal.java">Literal</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=13">13–15,19</a></td>
+<td>声明、赋值、标识符和作用域</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/03-variables-types/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/03-Variable/Variable.java">Variable</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=16">16–17</a></td>
+<td>八种基本类型、范围与溢出</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/03-variables-types/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/04-Types/Types.java">Types</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20">20–21</a></td>
+<td>键盘录入、分隔符与换行</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/04-scanner-input/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/05-ScannerInput/ScannerInput.java">ScannerInput</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20">20–22</a></td>
+<td>整行解析、非法输入与结束条件</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/04-scanner-input/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/06-Retry/Retry.java">Retry</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=18">18,22</a></td>
+<td>浮点公式与输入前提</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/04-scanner-input/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/07-Formula/Formula.java">Formula</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=23">23–24</a></td>
+<td>整数除法、取余与数位拆分</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/05-arithmetic-digits/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/08-Digits/Digits.java">Digits</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=25">25</a></td>
+<td>整除和余数的组合应用</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/05-arithmetic-digits/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/09-TimeParts/TimeParts.java">TimeParts</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=26">26,27</a></td>
+<td>自动提升、强制转换与字符运算</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/06-type-conversions/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/10-Conversion/Conversion.java">Conversion</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=28">28</a></td>
+<td>加法与字符串拼接</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/07-operators-expressions/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/11-Concat/Concat.java">Concat</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=29">29–30</a></td>
+<td>自增、自减与复合赋值</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/07-operators-expressions/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/12-Update/Update.java">Update</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=31">31–35</a></td>
+<td>关系、逻辑、短路与三元表达式</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/07-operators-expressions/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/13-Logic/Logic.java">Logic</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=36">36–40</a></td>
+<td>单分支、二选一和多档判断</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/08-if-branches/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/14-Branch/Branch.java">Branch</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=14">14,37–40</a></td>
+<td>按顺序更新数值与比较优惠</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/08-if-branches/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/15-Bounds/Bounds.java">Bounds</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=41">41–42</a></td>
+<td>传统 switch、箭头分支与 yield</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/09-switch/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/16-SwitchForm/SwitchForm.java">SwitchForm</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=43">43–45</a></td>
+<td>for、求和、计数与数列递推</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/10-loops-control/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/17-ForLoop/ForLoop.java">ForLoop</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=46">46–47</a></td>
+<td>while 与有上限的奇偶递推</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/10-loops-control/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/18-WhileLoop/WhileLoop.java">WhileLoop</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=48">48–51</a></td>
+<td>do-while、break 和 continue</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/10-loops-control/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/19-Control/Control.java">Control</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=52">52</a></td>
+<td>猜数、反馈与次数限制</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/10-loops-control/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/20-Guess/Guess.java">Guess</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=53">53–55</a></td>
+<td>嵌套循环、图形与乘法表</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/11-nested-loops-formatting/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/21-NestedLoop/NestedLoop.java">NestedLoop</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=56">56–62</a></td>
+<td>创建数组、访问下标与遍历</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/12-arrays-basics/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/22-ArraysIntro/ArraysIntro.java">ArraysIntro</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=63">63</a></td>
+<td>顺序查找与统计次数</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/23-Search/Search.java">Search</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=64">64</a></td>
+<td>最大值、最小值与位置</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/24-Maximum/Maximum.java">Maximum</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=65">65</a></td>
+<td>随机交换与 Fisher–Yates 洗牌</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/25-Shuffle/Shuffle.java">Shuffle</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=66">66–68</a></td>
+<td>快慢指针与有序数组去重</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/26-Dedup/Dedup.java">Dedup</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=69">69–71</a></td>
+<td>定义方法、形参与返回值</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/14-methods-intro/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/27-Methods/Methods.java">Methods</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=70">70–73</a></td>
+<td>数组参数、提前返回与格式化</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/17-parameters-return/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/28-PrintArray/PrintArray.java">PrintArray</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=72">72–73</a></td>
+<td>重载与编译期选择</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/18-overloading-behavior/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/29-Overload/Overload.java">Overload</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=74">74–78</a></td>
+<td>方法栈帧、引用与值传递</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/15-memory-references/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/30-PassValue/PassValue.java">PassValue</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=85">85–87</a></td>
+<td>类、对象、字段与实例方法</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/16-classes-objects/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/31-Objects/Objects.java">Objects</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=79">79</a></td>
+<td>删除指定值与稳定压缩</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/32-DeleteValue/DeleteValue.java">DeleteValue</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=80">80</a></td>
+<td>随机分配与总量守恒</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/33-Share/Share.java">Share</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=81">81</a></td>
+<td>双指针归并与中位数</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/34-Median/Median.java">Median</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=82">82</a></td>
+<td>用下标分类计数</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/35-Votes/Votes.java">Votes</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=83">83</a></td>
+<td>接雨水与左右最大值</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/36-Water/Water.java">Water</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=84">84</a></td>
+<td>不放回抽样与结果核对</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/1-personal-notes/13-array-algorithms/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/37-UniqueDraw/UniqueDraw.java">UniqueDraw</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="mes"></a>
+<h2>Mini MES 教学规则与验证场景</h2>
+<p>摘自原始规划第 4.4～4.5 节，为后续实现目标；当前均未实现。实现时记录对应代码与验证证据。</p>
+<h3>4.4 状态与核心规则</h3>
+<p>批次主状态：</p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">READY（待加工） ──开工──&gt; RUNNING（加工中）
+     ↑                         │
+     └── 非最后一步完工 ────────┘
+
+RUNNING ──最后一步完工──&gt; COMPLETED（完成）
+READY   ──符合条件的报废──&gt; SCRAPPED（报废，仅规则设计或扩展）
+</code></pre></figure>
+<p>非最后一步完工后，当前步骤必须前进一次，再回到 READY。Hold 是独立的限制信息；本项目中有有效 Hold 的 READY 批次不能开工。</p>
+<p>设备状态可以先使用 IDLE、RUNNING、MAINTENANCE、FAULT。后两种状态拒绝开工。</p>
+<p>必须实现的规则：</p>
+<ol>
+<li>批次号唯一；新建时晶圆数为正数；同一晶圆不能同时归属两个有效批次。</li>
+<li>只有 READY、无有效 Hold 的批次才能开工。</li>
+<li>开工时检查当前步骤、设备可用状态、资格和配方版本匹配。</li>
+<li>一台教学设备同一时间只能被一个批次占用。</li>
+<li>只有 RUNNING 批次能完工，且设备与活动加工记录一致。</li>
+<li>开工、完工中的批次、设备、履历更新必须在同一数据库事务内完成。</li>
+<li>拆批只允许在教学模型规定的待加工、未占用设备状态下执行；明确 Hold 限制；保留来源关系。</li>
+<li>并发与重复请求不得产生重复占用、重复履历或多次步骤推进。</li>
+<li>同一幂等键复用不同参数时应拒绝，防止请求被错误识别为同一次操作。</li>
+<li>日志和履历能根据批次号、设备号、请求号串起主要操作。</li>
+</ol>
+<h3>4.5 只做规则设计的业务</h3>
+<p>合批、返工、报废、权限审批、复杂资格和配方变更，至少写出：</p>
+<ul>
+<li>谁可以操作，为什么需要操作。</li>
+<li>输入、前置条件、受影响对象。</li>
+<li>操作后的状态和数量变化。</li>
+<li>哪些情况必须拒绝。</li>
+<li>应保存哪些关联、履历和审批证据。</li>
+</ul>
+<p>时间允许再选择一个实现。核心流转没有通过验收前，不扩展这些功能。</p>
+<p>下列场景摘自原始规划，全部待验证，不代表当前实现能力。</p>
+<h3>6.1 项目必须覆盖的关键场景</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>场景</th>
+<th>期望业务结果</th>
+<th>主要证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>正常创建批次</td>
+<td>批次和晶圆身份建立，编号与数量正确</td>
+<td>响应、批次/晶圆查询</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>重复编号或非法数量</td>
+<td>明确拒绝，不新增错误数据</td>
+<td>错误返回、数据库</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>Hold 后开工</td>
+<td>拒绝开工</td>
+<td>状态、Hold 记录、无新加工记录</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>Release 后正常开工</td>
+<td>占用正确设备，建立活动履历</td>
+<td>批次、设备、履历</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>错误工序、设备资格或配方</td>
+<td>拒绝，数据不发生部分变化</td>
+<td>错误原因及相关表</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>正常完工</td>
+<td>释放设备，只推进一步</td>
+<td>当前步骤与结束履历</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>最后一步完工</td>
+<td>批次完成，不再推进到不存在的步骤</td>
+<td>COMPLETED 状态</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>更新中途异常</td>
+<td>整组更新回滚</td>
+<td>操作前后快照</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>同批次并发开工</td>
+<td>只有一次业务效果</td>
+<td>独立请求结果、唯一活动履历</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>两批次抢同一设备</td>
+<td>最多一批占用成功</td>
+<td>设备归属、两批状态、履历</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>同键顺序或并发重试</td>
+<td>只有一次效果，可确认原结果</td>
+<td>幂等记录、履历与设备</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>同键不同参数</td>
+<td>拒绝，不能返回另一请求的结果</td>
+<td>参数摘要与错误返回</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>提交成功后响应丢失</td>
+<td>再请求可确认原成功</td>
+<td>原结果和无重复变更</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>正常拆批</td>
+<td>数量守恒，身份和来源可追溯</td>
+<td>晶圆归属、源目标关联</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>非法拆批或拆批中途失败</td>
+<td>拒绝或整体回滚</td>
+<td>无部分转移、无错误关联</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>数据库断开、配置或端口错误</td>
+<td>可定位原因，失败不误报成功</td>
+<td>日志、进程/端口、配置检查</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>数据备份恢复</td>
+<td>独立测试库中数据可用</td>
+<td>表结构、样本记录、关键查询</td>
+</tr>
+</tbody>
+</table></div>
+<p>不要求每个场景都写复杂自动化测试。纯业务规则适合单元测试；SQL、约束、事务、锁和幂等竞争要用真实测试数据库验证；启动与故障定位可以保留手工记录。</p>
+<p>并发测试的重点是证明请求确实发生交错，并检查整体数据；单纯重复运行普通串行测试不能证明并发安全。</p>
+<h3>结果记录</h3>
+<p class="return"><a href="#toc">返回目录</a></p>
+</main></div><script>
+const menu=[...document.querySelectorAll('aside li a')], targets=menu.map(a=>document.getElementById(a.hash.slice(1)));
+document.querySelector('#filter').oninput=e=>{const s=e.target.value.trim().toLowerCase();menu.forEach(a=>a.parentNode.hidden=!a.textContent.toLowerCase().includes(s))};
+let active=-1;
+function mark(){let n=targets.reduce((v,t,i)=>t.getBoundingClientRect().top<120?i:v,-1);if(n!==active){menu[active]?.classList.remove('sel');menu[n]?.classList.add('sel');active=n}document.querySelector('#bar').style.width=(scrollY*100/(document.documentElement.scrollHeight-innerHeight))+'%'}
+addEventListener('scroll',mark,{passive:true});mark();
+document.querySelectorAll('figure button').forEach(btn=>btn.onclick=async()=>{let c=btn.closest('figure').querySelector('code');try{await navigator.clipboard.writeText(c.textContent);btn.textContent='已复制'}catch(e){let r=document.createRange();r.selectNodeContents(c);let s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已选中，请复制'}setTimeout(()=>btn.textContent='复制',2200)});
+</script></body></html>

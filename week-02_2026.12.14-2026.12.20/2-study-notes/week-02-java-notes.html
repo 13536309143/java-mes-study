@@ -1,0 +1,3431 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 02 周　面向对象、集合与综合项目</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;background:#fff;color:#1f3343;font:16px/1.87 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:#116992;text-underline-offset:4px}a:hover{color:#00765e}#frame{max-width:1270px;margin:auto;display:grid;grid-template-columns:292px minmax(0,1fr);gap:clamp(32px,5vw,75px);padding:0 35px 0 0}aside{top:0;position:sticky;height:100vh;overflow:auto;background:#f4f8f8;border-right:1px solid #dce7e6;padding:28px 17px 32px}aside b{display:block;font-size:14px;color:#087363;letter-spacing:1px;padding:0 10px 10px}aside a{text-decoration:none;color:#3e5060;font-size:13.5px;padding:6px 10px;display:block;border-radius:6px;line-height:1.65}aside a.sel,aside a:hover{color:#006451;background:#dfeee8}aside ul{list-style:none;margin:0;padding:0}aside li{margin:0}main{padding:48px 0 80px;min-width:0;max-width:835px}h1,h2,h3,h4{line-height:1.44;text-wrap:balance}h1{font-size:clamp(25px,3vw,35px);margin:0 0 15px;font-weight:750;color:#142e42}h2{font-size:25px;border-top:1px solid #cddfdf;padding-top:23px;margin:35px 0 16px}h3{font-size:20px;margin:32px 0 12px;color:#076557}strong{color:#0b695b}p{margin:.75em 0}li{margin:.35em 0}main ul{padding-left:23px}main a[id]{display:block;scroll-margin-top:20px}p:has(>a[id]:only-child){margin:0}code{font: .93em/1.65 Consolas,"Courier New",monospace;background:#edf4f3;border-radius:4px;padding:2px 4px}pre code{display:block;background:none;color:inherit;padding:0;border-radius:0;white-space:pre;font-size:14px;tab-size:4}pre{margin:0;overflow:auto;padding:14px 18px}figure{margin:14px 0 22px;border:1px solid #d6e4e4;border-radius:9px;overflow:hidden;background:#f4f8fa}figure.text{background:#eef8f2}figcaption{display:flex;justify-content:space-between;align-items:center;background:#e5eff2;color:#284456;padding:6px 16px;font:600 12px/1.8 "Segoe UI",sans-serif;letter-spacing:.04em}.text figcaption{background:#dceddf}button{font:inherit;padding:3px 9px;border:1px solid #aabecc;border-radius:5px;background:white;cursor:pointer;color:#165b69}.scroll{overflow:auto}table{font-size:14px;line-height:1.65;width:100%;border-collapse:collapse;min-width:570px}td,th{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid #d7e5e7}thead{background:#1d3c4d;color:white}tbody tr:nth-child(even){background:#f2f8f8}td:first-child{min-width:102px}th{white-space:nowrap}td{word-break:normal}blockquote{margin:18px 0;padding:6px 18px;border-left:3px solid #0d806a;background:#eff8f6}#bar{height:3px;background:#118c78;position:fixed;z-index:4;top:0;left:0;width:0}.top{font-size:13px;font-weight:600;letter-spacing:2px;color:#087363;margin-bottom:14px}.index{display:none}.return{font-size:13px;text-align:right}#filter{border:1px solid #b8cfcf;border-radius:5px;padding:9px 10px;font:inherit;font-size:14px;background:white;width:100%;margin:3px auto 15px}
+@media(max-width:900px){#frame{display:block;padding:0 6vw}aside{display:none}.index{display:block}main{padding-top:25px}h2{font-size:22px}pre code{font-size:13px}body{font-size:15px}}
+@media print{aside,#bar,.return,button{display:none}#frame{display:block;padding:0}.index{display:block}body{font-size:10pt}main{padding:0;max-width:none}pre code{white-space:pre-wrap;font-size:8pt}pre,.scroll{overflow:visible}table{min-width:auto;font-size:8pt}tr{break-inside:avoid}h2{break-before:page}h3{break-after:avoid}}
+</style></head><body>
+<div id="bar"></div><div id="frame"><aside><b>JAVA 21　 /　 第 02 周</b><input id="filter" type="search" placeholder="筛选目录" aria-label="筛选目录"><nav><ul>
+<li><a href="#ch01">01　封装与数据校验</a></li>
+<li><a href="#ch02">02　this、构造方法与对象引用</a></li>
+<li><a href="#ch03">03　静态字段、工具类与状态共享</a></li>
+<li><a href="#ch04">04　final 与枚举的使用边界</a></li>
+<li><a href="#ch05">05　继承、重写与构造顺序</a></li>
+<li><a href="#ch06">06　哪些成员能继承，哪些能访问</a></li>
+<li><a href="#ch07">07　多态、字段隐藏与安全转型</a></li>
+<li><a href="#ch08">08　抽象类与接口的分工</a></li>
+<li><a href="#ch09">09　嵌套类、匿名内部类与 Lambda</a></li>
+<li><a href="#ch10">10　读 API、导包与随机数的范围</a></li>
+<li><a href="#ch11">11　String 的创建、比较与遍历</a></li>
+<li><a href="#ch12">12　查找、截取、替换与清理文本</a></li>
+<li><a href="#ch13">13　StringBuilder 与字符算法</a></li>
+<li><a href="#ch14">14　ArrayList、泛型和删除重载</a></li>
+<li><a href="#ch15">15　综合项目：从主菜单到结算</a></li>
+<li><a href="#ch16">16　Math、质数与自幂数</a></li>
+<li><a href="#ch17">17　数组复制、计时与对象相等</a></li>
+<li><a href="#ch18">18　包装类、拆箱与字符串解析</a></li>
+<li><a href="#ch19">19　大整数与十进制精确计算</a></li>
+<li><a href="#recap">综合复习与自测</a></li>
+<li><a href="#checks">练习核对与勘误</a></li>
+<li><a href="#episodes">分集、原稿与代码索引</a></li>
+<li><a href="#review">两周学习回顾</a></li>
+<li><a href="#course">Java 课程 149 集与项目源码对照</a></li>
+</ul></nav></aside>
+<main><div class="top">JAVA 21　 /　 WEEK 02</div><h1>第 02 周　面向对象、集合与综合项目</h1>
+<p><strong>2026.12.14-2026.12.20</strong>　　Java 21　　19 章　　23 个独立示例</p>
+<p>从对象的状态变化开始，依次练习继承、字符串、集合与项目。跨包访问和文字格斗项目按标注的路径分别保存文件。独立示例可用 JDK 21 直接运行。</p>
+<a id="toc"></a>
+<div class="index"><h2>目录</h2>
+<ul>
+<li><a href="#ch01">01　封装与数据校验</a></li>
+<li><a href="#ch02">02　this、构造方法与对象引用</a></li>
+<li><a href="#ch03">03　静态字段、工具类与状态共享</a></li>
+<li><a href="#ch04">04　final 与枚举的使用边界</a></li>
+<li><a href="#ch05">05　继承、重写与构造顺序</a></li>
+<li><a href="#ch06">06　哪些成员能继承，哪些能访问</a></li>
+<li><a href="#ch07">07　多态、字段隐藏与安全转型</a></li>
+<li><a href="#ch08">08　抽象类与接口的分工</a></li>
+<li><a href="#ch09">09　嵌套类、匿名内部类与 Lambda</a></li>
+<li><a href="#ch10">10　读 API、导包与随机数的范围</a></li>
+<li><a href="#ch11">11　String 的创建、比较与遍历</a></li>
+<li><a href="#ch12">12　查找、截取、替换与清理文本</a></li>
+<li><a href="#ch13">13　StringBuilder 与字符算法</a></li>
+<li><a href="#ch14">14　ArrayList、泛型和删除重载</a></li>
+<li><a href="#ch15">15　综合项目：从主菜单到结算</a></li>
+<li><a href="#ch16">16　Math、质数与自幂数</a></li>
+<li><a href="#ch17">17　数组复制、计时与对象相等</a></li>
+<li><a href="#ch18">18　包装类、拆箱与字符串解析</a></li>
+<li><a href="#ch19">19　大整数与十进制精确计算</a></li>
+<li><a href="#recap">综合复习与自测</a></li>
+<li><a href="#checks">练习核对与勘误</a></li>
+<li><a href="#episodes">分集、原稿与代码索引</a></li>
+<li><a href="#review">两周学习回顾</a></li>
+<li><a href="#course">Java 课程 149 集与项目源码对照</a></li>
+</ul></div>
+<p>第一周用变量和数组存放数据，用方法处理数据。第二周从学生的年龄和体重出发，把可修改的状态和允许的操作放进同一个类。再用 Person 统一处理不同角色，用集合保存多个对象。</p>
+<p>复习时先读规则，再手算输出。章内程序均可独立运行。完整项目、跨包练习和字符串算法另见本周代码目录和本书相应章节。</p>
+<p>依据 12.14.docx和课程分集索引。P 为正文段落序号。原稿例题经过归纳，勘误与可运行程序为 AI 补充。整理进度与本人掌握情况分开记录。</p>
+<a id="ch01"></a>
+<h2>01　封装与数据校验</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/01-encapsulation/raw.md">查看原始记录</a>　W02-C06　12.14.docx   P0001～P0143 　第 88–89 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/learn/src/test1/Test.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/38-Encapsulation/Encapsulation.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex38"></a>
+<p><strong>例 38</strong>　<strong>把年龄设成 private，为什么还可能出现负数？</strong></p>
+<p>原稿用 Dog 的年龄说明封装（encapsulation）。示例先设为 2，再传入 −200。校验失败时保留 2，这条推理正确。学生练习则用同一个对象记录几次变化，体重依次是 60、70、67、67 千克。</p>
+<p>private 限制谁能直接访问字段。真正决定“允许写入什么”的是构造方法和修改方法。test1.Student 的 setAge 直接赋值，全参构造也直接赋值，两个入口都可能写进负数。可以把规则集中在同一处，并明确失败时保留旧值还是抛出异常。</p>
+<p>学生练习里 getWeight 读值、加 10、setWeight 写回是可行做法。若多处都要调整体重，也可以由对象自己提供 changeWeight 方法。只读属性可以只提供查询方法。</p>
+<p><strong>易错点</strong>　P41 的 d.name 与原稿前文的 private name 冲突。外部测试类应写 d.setName(&quot;小白&quot;)。0～30 是这道练习的约定。学生程序还没有输出题目中的学校。</p>
+<p><strong>完整代码</strong>　<code>Encapsulation.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Encapsulation {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.setAge(2);
+        System.out.println(dog.setAge(-200));
+        System.out.println(dog.getAge());
+    }
+
+    static class Dog {
+        private int age;
+        int getAge() { return age; }
+        boolean setAge(int n) {
+            if (n &lt; 0 || n &gt; 30) return false;
+            age = n;
+            return true;
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Encapsulation.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">false
+2
+</code></pre></figure>
+<p><strong>动手改一改</strong>　年龄原来是 2，依次传 30 和 31，最终是多少？</p>
+<p><strong>参考答案</strong>　30。第一次成功，第二次返回 false。再试 0 与 −1，确认下边界。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=88">对应课程第 88–89 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch02"></a>
+<h2>02　this、构造方法与对象引用</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/02-this-constructor/raw.md">查看原始记录</a>　W02-C07　12.14.docx   P0144～P0314 　第 90–96 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/learn/src/test2/Test.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/39-Constructor/Constructor.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex39"></a>
+<p><strong>例 39</strong>　<strong>同样写 age，什么时候改到了对象，什么时候只改了形参？</strong></p>
+<p>原稿的局部变量 age 为 10，未赋值的 int 实例字段为 0。局部同名变量遮蔽字段。this 是当前对象的引用，this.age 选中字段。age = age 只把形参赋给自身，原字段可能已经有值。</p>
+<p>构造方法（constructor）与类同名且没有返回类型。new 选择匹配的构造方法。Java 21 中可以在首条语句写 this(...) 委托本类其他构造，或 super(...) 调父类构造。this.show() 才是普通实例方法调用。</p>
+<p>接上周的数组实验。调用方法时复制的是引用的值。两个变量能指向同一个 Student，借一个引用改年龄，另一个也能看见。把形参改指向新对象，调用者的变量仍指向原对象。</p>
+<p><strong>易错点</strong>　P313 的无参和全参是练习约定。普通类没有声明任何构造器时才隐式提供默认构造器。只提供带参构造可以要求创建时就给出必要数据。链式 setter 还要返回 this。</p>
+<p><strong>完整代码</strong>　<code>Constructor.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Constructor {
+    public static void main(String[] args) {
+        Student s = new Student(18);
+        Student.change(s);
+        System.out.println(s.age);
+        System.out.println(new Student().age);
+    }
+
+    static class Student {
+        private int age;
+        Student() { this(0); }
+        Student(int age) { this.age = age; }
+        void birthday() { age++; }
+        static void change(Student s) {
+            s.birthday();
+            s = new Student(99);
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Constructor.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">19
+0
+</code></pre></figure>
+<p><strong>动手改一改</strong>　对 new Student(18) 调 change，调用方随后读到多少？</p>
+<p><strong>参考答案</strong>　19。先改了共享对象，再只改了局部形参。若删除显式无参构造，main 中的 new Student() 将无法编译。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=90">对应课程第 90–96 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch03"></a>
+<h2>03　静态字段、工具类与状态共享</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/03-static-tools/raw.md">查看原始记录</a>　W02-C08　12.14.docx   P0315～P0509 　第 97–100 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/40-Shared/Shared.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex40"></a>
+<p><strong>例 40</strong>　<strong>换一位老师，两名学生为什么都显示了新名字？</strong></p>
+<p>原稿里学生姓名各自独立，teacherName 却属于 Student 类。两个实例读的是同一份类变量（static field）。Student.teacherName 比用某个学生引用来访问更能表达共享含义。</p>
+<p>实例方法有接收对象，可以读取该对象的字段。静态方法没有当前实例，仍然能通过参数访问某个对象。工具方法适合只依赖参数的操作，例如数组求最大值。空数组没有最大值，需要先决定如何报告。</p>
+<p>只提供静态方法的工具类可以用私有构造器阻止误建实例。项目的 EnemyCharacter.randomOpponent(random, wins) 则是静态工厂方法，它返回新对手，每场都有独立的生命值。</p>
+<p><strong>易错点</strong>　P323～326 的“静态区”和“直到程序结束”是过度简化。按类理解共享即可，类也可能卸载。P505 的“静态只能调用静态”漏了“没有显式实例时”这个前提。</p>
+<p><strong>完整代码</strong>　<code>Shared.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Shared {
+    public static void main(String[] args) {
+        Student a = new Student(&quot;小林&quot;);
+        Student b = new Student(&quot;小明&quot;);
+        Student.teacher = &quot;王老师&quot;;
+        a.show();
+        b.show();
+        System.out.println(max(new int[]{-5, -3}));
+    }
+
+    static class Student {
+        static String teacher;
+        String name;
+        Student(String name) { this.name = name; }
+        void show() { System.out.println(name + &quot; &quot; + teacher); }
+    }
+    static int max(int[] a) {
+        if (a == null || a.length == 0) throw new IllegalArgumentException();
+        int best = a[0];
+        for (int n : a) best = Math.max(best, n);
+        return best;
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Shared.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">小林 王老师
+小明 王老师
+-3
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把每个角色的 hp 改成 static 会怎样？</p>
+<p><strong>参考答案</strong>　角色将共用生命值。一个受伤，另一个读到的生命也会变。POINTS 这种统一规则才适合共用。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=97">对应课程第 97–100 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch04"></a>
+<h2>04　final 与枚举的使用边界</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/04-final-enum/raw.md">查看原始记录</a>　W02-C09　12.14.docx   P0510～P0706 　第 101–103 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/learn/src/test3/Season.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/41-Seasons/Seasons.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex41"></a>
+<p><strong>例 41</strong>　<strong>哪些值可以修改，哪些选项应该在定义时就列全？</strong></p>
+<p>final 变量在完成赋值后不能重新赋值。局部变量可以稍后赋值，但每条读它的路径上都必须先明确赋值。final 引用限制重新指向，数组元素仍能改变。final 方法禁止重写，final 类禁止派生子类。</p>
+<p>枚举（enum）用命名实例表示有限集合。原稿的季节与订单状态、项目的敌人类型都适合这种表示。常量列表先于字段和方法。后面还有成员时用分号隔开。枚举构造器只能是私有的，省略访问修饰符也可以。</p>
+<p>values() 按声明顺序给出常量数组。valueOf 按常量名精确匹配，和自定义中文描述无关。枚举能实现接口，不能另写 extends 继承普通类。switch 可按枚举常量分支。</p>
+<p><strong>易错点</strong>　P623～631 的“第一行”指声明次序。枚举常量是枚举实例，能作 case 标签。Java 语言所称的常量变量限于以常量表达式初始化的 final 基本类型或 String，不能把两者混同。</p>
+<p><strong>完整代码</strong>　<code>Seasons.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Seasons {
+    public static void main(String[] args) {
+        final int[] points = {1, 2};
+        points[0] = 8;
+        System.out.println(points[0]);
+        Season s = Season.valueOf(&quot;SPRING&quot;);
+        System.out.println(s == Season.SPRING);
+        for (Season season : Season.values()) System.out.println(season.label);
+    }
+
+    enum Season {
+        SPRING(&quot;春&quot;), SUMMER(&quot;夏&quot;), AUTUMN(&quot;秋&quot;), WINTER(&quot;冬&quot;);
+        final String label;
+        Season(String label) { this.label = label; }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Seasons.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">8
+true
+春
+夏
+秋
+冬
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 SPRING 换成“春天”会怎样？</p>
+<p><strong>参考答案</strong>　这里的 valueOf 会抛 IllegalArgumentException。原练习的 getName() 才会返回中文名称。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=101">对应课程第 101–103 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch05"></a>
+<h2>05　继承、重写与构造顺序</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/05-inheritance/raw.md">查看原始记录</a>　W02-C10　12.14.docx   P0707～P0869 　第 104–111 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/learn/src/test4/Student.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/42-Parents/Parents.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex42"></a>
+<p><strong>例 42</strong>　<strong>Student 为什么可以直接 eat，却要把 name 交给 Person 初始化？</strong></p>
+<p>原稿把学生和其他人员共有的姓名、年龄与行为提到 Person。继承（inheritance）适合表达“学生是一种人”。一个类只有一个直接父类，可以多层继承。Student 自己再定义 school 和 study。</p>
+<p>构造器不会被继承。执行 new Student 时，先沿构造调用链完成父类部分的初始化，再完成本类的实例初始化和构造器剩余语句。父类的私有字段由父类负责维护。子类可通过公开的 getName() 读取。</p>
+<p>在普通子类构造器中，没有显式 this(...) 或 super(...) 时会隐含 super()。如果找不到可访问的无参父类构造，就要显式选择可用构造。super.show() 选择父类实现，@Override 让编译器检查重写意图。</p>
+<p><strong>易错点</strong>　P810 的“父类只有有参构造，子类会报错”缺少条件。例中的 Student 可以编译，因为显式传了 n。P855 所说框架是否需要无参构造，取决于实例化方式。</p>
+<p><strong>完整代码</strong>　<code>Parents.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Parents {
+    public static void main(String[] args) {
+        Student s = new Student(&quot;小林&quot;);
+        System.out.println(s.label());
+    }
+
+    static class Person {
+        private final String name;
+        Person(String n) {
+            name = n;
+            System.out.println(&quot;父类初始化&quot;);
+        }
+        String getName() { return name; }
+        String label() { return getName(); }
+    }
+    static class Student extends Person {
+        Student(String n) {
+            super(n);
+            System.out.println(&quot;子类初始化&quot;);
+        }
+        @Override String label() { return super.label() + &quot;同学&quot;; }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Parents.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">父类初始化
+子类初始化
+小林同学
+</code></pre></figure>
+<p><strong>动手改一改</strong>　删掉上例的 super(n) 会怎样？</p>
+<p><strong>参考答案</strong>　编译器尝试调用 Person()，该构造不存在。实际 test4.Person 有空参构造，因此两个例子要分开判断。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=104">对应课程第 104–111 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch06"></a>
+<h2>06　哪些成员能继承，哪些能访问</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/06-access-control/raw.md">查看原始记录</a>　W02-C11　12.14.docx   P0870～P1130 　第 112–113 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html">JLS 第 6 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/packages/src/com/b/Dog.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/43-Access/Access.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex43"></a>
+<p><strong>例 43</strong>　<strong>为什么同一个 Dog 对象，换个变量就不能读取 c？</strong></p>
+<p>先问父类成员能否成为子类成员，再问这行代码能否访问它，最后问子类能否改变实现。private 成员不被子类继承，但子类实例中仍有父类声明的实例字段，父类方法可以读写它们。构造器也不被继承。</p>
+<p>普通顶层类之间，private 限于本类，省略修饰符限于同包，protected 还允许跨包子类按规则访问，public 在声明类型可访问时对外开放。同一顶层类内的嵌套类型可访问彼此的私有成员。</p>
+<p>跨包子类 Dog 访问父类受保护的实例字段时，限定表达式的编译期类型要是 Dog 或其子类。看 com.b.Dog.compareReferences，dog 和 animal 指向同一对象，编译器仍分别检查它们。</p>
+<p><strong>普通类成员访问表，假设声明类本身可见</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>修饰符</th>
+<th>本类</th>
+<th>同包其他类</th>
+<th>跨包子类</th>
+<th>跨包无关类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>private</td>
+<td>可以</td>
+<td>不可以</td>
+<td>不可以</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td>不写</td>
+<td>可以</td>
+<td>可以</td>
+<td>不可以</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>可以</td>
+<td>可以</td>
+<td>受引用类型限制</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td>public</td>
+<td>可以</td>
+<td>可以</td>
+<td>可以</td>
+<td>可以</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>易错点</strong>　P898～901 把继承和重写混在了一起。满足继承条件的 final 实例方法能继承、不能重写。父类可访问的静态方法可继承，同签名静态方法发生隐藏。接口静态方法另有规则。虚方法表是说明动态分派的一种实现模型。 本节单文件演示可继承的方法。跨包访问见独立的 AccessDemo 工程。</p>
+<p><strong>完整代码</strong>　<code>Access.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Access {
+    public static void main(String[] args) {
+        Child x = new Child();
+        System.out.println(x.value());
+        System.out.println(Child.shared());
+        System.out.println(x.read());
+    }
+
+    static class Parent {
+        private int value = 7;
+        protected int count = 3;
+        public final int value() { return value; }
+        public static int shared() { return 9; }
+    }
+    static class Child extends Parent {
+        int read() { return count; }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Access.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">7
+9
+3
+</code></pre></figure>
+<p><strong>动手改一改</strong>　P1116 说跨包只能用 this 或 super，反例在哪里？</p>
+<p><strong>参考答案</strong>　dog.c 合法，dog 甚至可以是另一只 Dog。去掉访问限制会掩盖练习真正要观察的声明类型差别。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=112">对应课程第 112–113 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html">JLS 第 6 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a></p>
+<h3>跨包访问的五个源文件</h3>
+<p>将下面的五个文件按标注路径保存，编译两个包后运行 com.b.AccessDemo。观察同包、跨包子类与跨包普通类的区别。</p>
+<p><strong>源文件</strong>　<code>com/a/Animal.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.a;
+
+public class Animal {
+    private int a = 10;    // 私有
+    int b = 20;            // 默认权限，修饰符留空
+    protected int c = 30;  // 受保护
+    public int d = 40;     // 公开
+
+    public void showInAnimal() {
+        System.out.println(&quot;1. 本类 Animal&quot;);
+        System.out.println(&quot;a = &quot; + a);
+        System.out.println(&quot;b = &quot; + b);
+        System.out.println(&quot;c = &quot; + c);
+        System.out.println(&quot;d = &quot; + d);
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/a/Dog.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.a;
+
+public class Dog extends Animal {
+    public void show() {
+        System.out.println(&quot;\n3. 同包子类 com.a.Dog&quot;);
+
+        // System.out.println(&quot;a = &quot; + a); // 子类也不能直接访问父类的 private 字段
+        System.out.println(&quot;b = &quot; + b);    // 和 Animal 在同一个包，可以访问 b
+        System.out.println(&quot;c = &quot; + c);
+        System.out.println(&quot;d = &quot; + d);
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/a/SamePackageTest.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.a;
+
+public class SamePackageTest {
+    public static void show() {
+        System.out.println(&quot;\n2. 同包普通类 SamePackageTest&quot;);
+        Animal animal = new Animal();
+
+        // System.out.println(&quot;a = &quot; + animal.a); // private 只能在 Animal 内访问
+        System.out.println(&quot;b = &quot; + animal.b);
+        System.out.println(&quot;c = &quot; + animal.c); // 同包时，无需继承也能访问 protected
+        System.out.println(&quot;d = &quot; + animal.d);
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/b/AccessDemo.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.b;
+
+import com.a.Animal;
+import com.a.SamePackageTest;
+
+public class AccessDemo {
+    // 在 IDEA 中运行这个 main 方法。想看编译错误时，试着取消一行打印语句的注释。
+    public static void main(String[] args) {
+        System.out.println(&quot;Animal 的字段权限 | a 私有 | b 默认 | c 受保护 | d 公开&quot;);
+        Animal animal = new Animal();
+        animal.showInAnimal();
+        SamePackageTest.show();
+
+        // 两个包各有一个 Dog，用完整类名区分，方便对照。
+        com.a.Dog samePackageDog = new com.a.Dog();
+        samePackageDog.show();
+        com.b.Dog otherPackageDog = new com.b.Dog();
+        otherPackageDog.show();
+
+        System.out.println(&quot;\n5. 跨包普通类 AccessDemo&quot;);
+        // System.out.println(&quot;a = &quot; + animal.a); // private 不可访问
+        // System.out.println(&quot;b = &quot; + animal.b); // 不在同一个包
+        // System.out.println(&quot;c = &quot; + animal.c); // 不同包，AccessDemo 也不是 Animal 的子类
+        System.out.println(&quot;d = &quot; + animal.d);
+
+        otherPackageDog.compareReferences();
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/b/Dog.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.b;
+
+import com.a.Animal;
+
+public class Dog extends Animal {
+    public void show() {
+        System.out.println(&quot;\n4. 跨包子类 com.b.Dog&quot;);
+
+        // System.out.println(&quot;a = &quot; + a); // private 不可访问
+        // System.out.println(&quot;b = &quot; + b); // 离开 com.a 后，默认权限失效
+        System.out.println(&quot;c = &quot; + c);    // 子类可以访问继承来的 protected 字段
+        System.out.println(&quot;d = &quot; + d);
+    }
+
+    public void compareReferences() {
+        System.out.println(&quot;\n6. 跨包访问 protected 时，看看引用的声明类型&quot;);
+        Dog dog = new Dog();
+        Animal animal = dog; // 两个引用指向同一个对象
+
+        System.out.println(&quot;dog.c = &quot; + dog.c);
+        // System.out.println(&quot;animal.c = &quot; + animal.c); // 声明类型是 Animal，编译不通过
+        System.out.println(&quot;animal.d = &quot; + animal.d);    // public 不受这个限制
+    }
+}
+</code></pre></figure>
+<p>在包含 com 文件夹的目录执行以下命令。</p>
+<figure class="powershell"><figcaption>POWERSHELL<button type="button">复制</button></figcaption><pre><code class="language-powershell">javac --release 21 -encoding UTF-8 -d build com/a/*.java com/b/*.java
+java -cp build com.b.AccessDemo
+</code></pre></figure>
+<p><strong>实测输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">Animal 的字段权限 | a 私有 | b 默认 | c 受保护 | d 公开
+1. 本类 Animal
+a = 10
+b = 20
+c = 30
+d = 40
+
+2. 同包普通类 SamePackageTest
+b = 20
+c = 30
+d = 40
+
+3. 同包子类 com.a.Dog
+b = 20
+c = 30
+d = 40
+
+4. 跨包子类 com.b.Dog
+c = 30
+d = 40
+
+5. 跨包普通类 AccessDemo
+d = 40
+
+6. 跨包访问 protected 时，看看引用的声明类型
+dog.c = 30
+animal.d = 40
+</code></pre></figure>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch07"></a>
+<h2>07　多态、字段隐藏与安全转型</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/07-polymorphism/raw.md">查看原始记录</a>　W02-C12　12.14.docx   P1131～P1570 　第 114–116 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html">JLS 第 5 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/packages/src/com/itheima/test2/Test.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/44-Dispatch/Dispatch.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex44"></a>
+<p><strong>例 44</strong>　<strong>为什么先打印“动物”，随后却是“小狗在吃狗粮”？</strong></p>
+<p>原练习声明 Animal a = new Dog()。编译器先按 Animal 检查可访问成员，并决定字段或重载签名。运行时对可重写的实例方法按实际对象选择实现，这就是动态分派（dynamic dispatch）。</p>
+<p>字段按表达式的编译期类型选取。Dog 和 Animal 各有一个 name，两个值可同时存在。子类没重写的方法可继续使用父类实现。多态引用本身不要求子类一定重写方法，重写让差异更显眼。</p>
+<p>StudentManager.register(Person person) 接收三种用户，调用同一行 person.work()，分别执行学生、教师、管理员的实现。若只想给学生交作业，先用 instanceof 检查类型。</p>
+<p><strong>易错点</strong>　P1139～1144 还可写接口类型引用。向下转型没有把父类对象变成子类对象，只是检查并改变表达式的静态类型。不兼容的强转可能抛 ClassCastException。null 做 instanceof 测试为 false。</p>
+<p><strong>完整代码</strong>　<code>Dispatch.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Dispatch {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a.name);
+        a.eat();
+        if (a instanceof Dog d) {
+            System.out.println(d.name);
+            d.bark();
+        }
+    }
+
+    static class Animal {
+        String name = &quot;动物&quot;;
+        void eat() { System.out.println(&quot;进食&quot;); }
+    }
+    static class Dog extends Animal {
+        String name = &quot;小黑&quot;;
+        @Override void eat() { System.out.println(&quot;小狗在吃狗粮&quot;); }
+        void bark() { System.out.println(&quot;汪汪&quot;); }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Dispatch.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">动物
+小狗在吃狗粮
+小黑
+汪汪
+</code></pre></figure>
+<p><strong>动手改一改</strong>　让 a 指向真正的 Animal，哪几行发生变化？</p>
+<p><strong>参考答案</strong>　字段仍来自 Animal，eat 执行父类实现，if 块被跳过。直接写 a.bark() 始终不能通过编译。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=114">对应课程第 114–116 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html">JLS 第 5 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch08"></a>
+<h2>08　抽象类与接口的分工</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/08-abstract-interface/raw.md">查看原始记录</a>　W02-C13　12.14.docx   P1571～P1763 　第 117–120 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html">JLS 第 9 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/packages/src/com/itheima/test1/Person.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/45-Contract/Contract.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex45"></a>
+<p><strong>例 45</strong>　<strong>类都要工作，但工作内容不同，父类要把方法写到哪一步？</strong></p>
+<p>抽象类（abstract class）可以保存实例状态、有构造器、提供具体方法，也可以声明没有方法体的抽象方法。它不能直接实例化。具体子类必须拥有所有抽象方法的实现，已有继承实现也可以满足要求。</p>
+<p>接口（interface）描述能力。一个类能实现多个接口，接口也能扩展多个接口。接口字段隐含 public static final。接口没有实例构造器。没有方法体的普通接口方法隐含 public abstract，实现时不能降低可见性。</p>
+<p>Java 8 引入接口默认方法和静态方法，Java 9 允许私有辅助方法。默认方法可为实现类提供行为，接口静态方法用接口名调用。两个无关接口提供相同签名的冲突默认方法时，类需要明确解决冲突。</p>
+<p><strong>易错点</strong>　P1732 和 P1735 是等价写法，同一接口里只能保留一条。P1750 只适合描述抽象方法。项目 Character 是抽象类，虽然它没声明抽象方法，这依然合法。</p>
+<p><strong>完整代码</strong>　<code>Contract.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Contract {
+    public static void main(String[] args) {
+        Frog frog = new Frog();
+        Animal animal = frog;
+        animal.eat();
+        Swim s = frog;
+        s.start();
+        Swim.rule();
+    }
+
+    static abstract class Animal {
+        abstract void eat();
+    }
+    interface Swim {
+        void swim();
+        default void start() { prepare(); swim(); }
+        private void prepare() { System.out.println(&quot;准备&quot;); }
+        static void rule() { System.out.println(&quot;遵守规则&quot;); }
+    }
+    static class Frog extends Animal implements Swim {
+        @Override void eat() { System.out.println(&quot;吃虫&quot;); }
+        @Override public void swim() { System.out.println(&quot;蛙泳&quot;); }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Contract.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">吃虫
+准备
+蛙泳
+遵守规则
+</code></pre></figure>
+<p><strong>动手改一改</strong>　给不同继承树里的类添加游泳能力，哪种形式更合适？</p>
+<p><strong>参考答案</strong>　用 Swim 接口共享能力约定。若要共享姓名和初始化逻辑，可像 Person 那样用抽象父类。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=117">对应课程第 117–120 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html">JLS 第 9 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch09"></a>
+<h2>09　嵌套类、匿名内部类与 Lambda</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/09-nested-classes/raw.md">查看原始记录</a>　W02-C14　12.14.docx   P1764～P1994 　第 121–124 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html">JLS 第 9 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html">JLS 第 15 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/learn/src/AnonInnerClassTest.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/46-Nested/Nested.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex46"></a>
+<p><strong>例 46</strong>　<strong>把一条排序规则交给集合，为什么能有几种不同写法？</strong></p>
+<p>非静态成员内部类关联外部实例，用 outer.new Inner() 创建。静态嵌套类用 new Outer.Nested()，不需要外部实例。局部类定义在方法等局部作用域内。匿名类在 new 表达式中声明并创建，可继承类或实现接口。</p>
+<p>局部类、匿名类与 Lambda 捕获局部变量时，变量必须是 final 或事实上不再赋值。捕获的引用指向可变列表时，仍能修改列表内容。匿名类不能显式声明构造器，编译器会隐式声明一个。需要初始化时能用实例初始化块。</p>
+<p>Lambda 的目标类型须为函数式接口。匿名类中的 this 指向该匿名对象，Lambda 沿用外层作用域的 this。匿名比较器与 Lambda 都可按长度排序。Comparator.comparingInt(String::length) 用方法引用提取长度。</p>
+<p>本例先按长度排序，pear 和 kiwi 都是 4 个字母，所以保留相对次序。最后切换比较器，apple 虽有 5 个字母，却排在最前。比较打印结果时只改动一条排序规则。</p>
+<p><strong>易错点</strong>　原练习第 11 项用的 String.CASE_INSENSITIVE_ORDER 是比较器常量，按忽略大小写的字典顺序排列。第 10 项预测的 this$0 在本机 javap 检查中未出现，不能依赖编译器字段名。</p>
+<p><strong>完整代码</strong>　<code>Nested.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Nested {
+    public static void main(String[] args) {
+        Nested outer = new Nested();
+        Inner inner = outer.new Inner();
+        System.out.println(inner.read());
+        System.out.println(new Box().read());
+        int base = 4;
+        class Local { int result() { return base + 1; } }
+        System.out.println(new Local().result());
+        var words = new ArrayList&lt;&gt;(List.of(&quot;pear&quot;,&quot;kiwi&quot;,&quot;apple&quot;,&quot;banana&quot;));
+        Comparator&lt;String&gt; byLength = new Comparator&lt;&gt;() {
+            @Override public int compare(String a, String b) {
+                return Integer.compare(a.length(), b.length());
+            }
+        };
+        words.sort(byLength);
+        System.out.println(words);
+        words.sort((a, b) -&gt; Integer.compare(a.length(), b.length()));
+        words.sort(Comparator.comparingInt(String::length));
+        words.sort(String.CASE_INSENSITIVE_ORDER);
+        System.out.println(words);
+    }
+
+    private int n = 3;
+    class Inner { int read() { return n; } }
+    static class Box { int read() { return 8; } }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Nested.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">3
+8
+5
+[pear, kiwi, apple, banana]
+[apple, banana, kiwi, pear]
+</code></pre></figure>
+<p><strong>动手改一改</strong>　长度相同的 pear 和 kiwi 为什么没交换？</p>
+<p><strong>参考答案</strong>　List.sort 是稳定排序。用长度比较相等时保留先后。换成字典顺序会把 kiwi 放在 pear 前面。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=121">对应课程第 121–124 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html">JLS 第 9 章</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html">JLS 第 15 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch10"></a>
+<h2>10　读 API、导包与随机数的范围</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/10-api-random/raw.md">查看原始记录</a>　W02-C15　12.14.docx   P1995～P2045 　第 125 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/random/RandomGenerator.html">RandomGenerator</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/learn/src/test1.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/47-Range/Range.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex47"></a>
+<p><strong>例 47</strong>　<strong>怎样从方法签名推出随机数能取到的最小值和最大边界？</strong></p>
+<p>先查类所在的包、方法是否静态，再看参数、返回值和异常。java.lang 中的公开类型由编译单元隐式导入。同包类型通常可直接使用。其他包可以 import，也可以写全限定名。通配符不会递归导入子包。</p>
+<p>Random.nextInt(10) 给出 0～9 的整数，加 1 得到 1～10。nextDouble() 范围是 [0,1)，nextDouble(1.5,2.7) 范围是 [1.5,2.7)。双参数调用要求有限的下界严格小于上界。</p>
+<p>长度为 4 的字符串有 4 个字符位置和 5 个插入空隙。取字符时上界传 4，插入数字时传 5。固定种子方便重复观察；验证范围应检查边界条件，不能靠一次输出猜测。</p>
+<p><strong>易错点</strong>　P2039 和 test1.java 第三行注释写了 [0,10)，实际调用给了 1.5 和 2.7。P1998 的隐式导入发生在编译环节，包名相同还需要区分类型是否可见。</p>
+<p><strong>完整代码</strong>　<code>Range.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Range {
+    public static void main(String[] args) {
+        Random r = new Random(7);
+        double x = r.nextDouble(1.5, 2.7);
+        System.out.println(x &gt;= 1.5 &amp;&amp; x &lt; 2.7);
+        StringBuilder b = new StringBuilder(&quot;ABCD&quot;);
+        b.insert(r.nextInt(b.length() + 1), r.nextInt(10));
+        System.out.println(b);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Range.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">true
+4ABCD
+</code></pre></figure>
+<p><strong>动手改一改</strong>　随机挑最后一个字母，能把 length() 当作字符下标吗？</p>
+<p><strong>参考答案</strong>　不能。末尾下标是 length() − 1。若用 insert 在末尾追加，才允许等于 length()。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=125">对应课程第 125 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/random/RandomGenerator.html">RandomGenerator</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch11"></a>
+<h2>11　String 的创建、比较与遍历</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/11-string-equality/raw.md">查看原始记录</a>　W02-C16　12.14.docx   P2046～P2187 　第 126–127 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html">String</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/48-Strings/Strings.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex48"></a>
+<p><strong>例 48</strong>　<strong>屏幕都显示 abc，为什么有时比较会得到 false？</strong></p>
+<p>双引号字面量可以复用同一实例。new String(&quot;abc&quot;) 显式创建新对象。== 对引用比较身份，equals 按字符串内容比较，equalsIgnoreCase 适合题目允许忽略大小写的字段。空串 &quot;&quot; 可以调用方法，null 不可以。</p>
+<p>无参构造得到空串。可以从 char[] 构造文本，或从字节数组按字符集解码。new String(bytes) 使用默认字符集，字节 97～101 在 UTF-8 下恰好得到 abcde。与文件交互时可明确使用 StandardCharsets.UTF_8。</p>
+<p>length 和 charAt 以 UTF-16 码元为单位。统计 ASCII 字母数字时可逐个扫描。要按 Unicode 码点遍历可用 codePoints()。登录练习中用户名精确比较，验证码忽略大小写，密码不要擅自改写。</p>
+<p><strong>易错点</strong>　P2115 的“有变量就必用 StringBuilder”过于绝对。常量变量可参与常量折叠，运行期拼接的具体实现也不固定。对可能为 null 的输入，可用已知非空字面量调用 equals。</p>
+<p><strong>完整代码</strong>　<code>Strings.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.nio.charset.StandardCharsets;
+
+public class Strings {
+    public static void main(String[] args) {
+        String a = &quot;abc&quot;;
+        String b = new String(a);
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(new String(new char[]{'a','b','c'}));
+        byte[] data = {97, 98, 99};
+        System.out.println(new String(data, StandardCharsets.UTF_8));
+        String face = &quot;😀&quot;;
+        System.out.println(face.length() + &quot; &quot; + face.codePointCount(0, face.length()));
+        int count = 0;
+        for (char c : &quot;Java21&quot;.toCharArray()) if (Character.isDigit(c)) count++;
+        System.out.println(count);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Strings.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">false
+true
+abc
+abc
+2 1
+2
+</code></pre></figure>
+<p><strong>动手改一改</strong>　一个表情 😀 的 length 是多少？</p>
+<p><strong>参考答案</strong>　2。它由一对代理码元表示。codePointCount(0, length()) 得到 1。一个视觉字符还可能含多个码点。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=126">对应课程第 126–127 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html">String</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch12"></a>
+<h2>12　查找、截取、替换与清理文本</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/12-string-operations/raw.md">查看原始记录</a>　W02-C17　12.14.docx   P2188～P2558 　第 128 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html">String</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/49-TextTools/TextTools.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex49"></a>
+<p><strong>例 49</strong>　<strong>如何只保留首字或最后四位，同时避免下标越界？</strong></p>
+<p>substring(begin,end) 左闭右开，长度为 end − begin，要求 0 ≤ begin ≤ end ≤ length。单参数版本取到末尾。abcdefg 从 1 取到 5 得到 bcde。遮盖姓名时先排除空串，表情开头可用 offsetByCodePoints 找边界。</p>
+<p>contains 判断是否包含一段文本，startsWith 和 endsWith 判断前后缀。indexOf、lastIndexOf 找不到返回 −1，起点命中是 0。replace 按字面替换，replaceAll 和 matches 使用正则。matches 要匹配整串。</p>
+<p>trim 仅去掉两端不大于 U+0020 的码元，strip 按 Character.isWhitespace 处理，能去掉全角空格。toUpperCase 和 toLowerCase 的结果可能受语言区域影响。处理固定格式代码可选 Locale.ROOT。</p>
+<p>例如编号 AB007521 长度为 8，保留末四位可从 8 − 4 = 4 处截取，得到 7521。短于四位时可以先把起点限制在 0 以上，使用 s.substring(Math.max(0, s.length() - 4))。</p>
+<p><strong>易错点</strong>　P2553 的“全部返回新对象”不准确。String 的内容不变，方法在无变化时可以返回原引用。replace(&quot; &quot;, &quot;&quot;) 只去普通空格。所有需要保留的转换结果都应接住。</p>
+<p><strong>完整代码</strong>　<code>TextTools.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class TextTools {
+    public static void main(String[] args) {
+        String s = &quot;　A-007　&quot;;
+        String clean = s.strip().replace(&quot;-&quot;, &quot;&quot;);
+        System.out.println(clean.substring(1));
+        System.out.println(clean.indexOf(&quot;A&quot;));
+        System.out.println(clean.matches(&quot;A[0-9]{3}&quot;));
+        System.out.println(clean.startsWith(&quot;A&quot;) &amp;&amp; clean.endsWith(&quot;07&quot;));
+        System.out.println(clean.contains(&quot;00&quot;));
+        System.out.println(clean.toLowerCase(Locale.ROOT));
+        System.out.println(clean.replaceAll(&quot;[0-9]&quot;, &quot;*&quot;));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java TextTools.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">007
+0
+true
+true
+true
+a007
+A***
+</code></pre></figure>
+<p><strong>动手改一改</strong>　文件名 .env 的最后一个点在 0，是否一定有扩展名？</p>
+<p><strong>参考答案</strong>　不一定。可先约定“点不在首尾”，再判断 pos &gt; 0 且 pos &lt; length − 1。规则取决于需求。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=128">对应课程第 128 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html">String</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch13"></a>
+<h2>13　StringBuilder 与字符算法</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/13-string-builder/raw.md">查看原始记录</a>　W02-C18　12.14.docx   P2559～P2789 　第 129–132 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html">StringBuilder</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/50-Builder/Builder.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex50"></a>
+<p><strong>例 50</strong>　<strong>反转字符串后，怎样保留反转前的内容？</strong></p>
+<p>StringBuilder 是可变字符序列。append 追加，insert 插入，delete 和 replace 操作左闭右开区间，setCharAt 修改一位。reverse 原地反转并返回自身。需要保留旧内容时先调用 toString 得到 String 快照。</p>
+<p>length 是已有内容的长度，capacity 是当前容量。反复追加时可复用同一个容器。少量固定拼接用加号也清楚。StringBuffer 提供同步方法，多步操作是否需要整体同步还要另行判断。</p>
+<p>判断回文时保留原串再比较反转结果。第 131 集的长整数加法可同样利用反转，先从个位逐位相加，把每位结果追加到容器，最后反转。这个算法是补充练习，原稿未给出完整题解。</p>
+<p><strong>易错点</strong>　P2700 的 append(null) 不能直接编译，因为存在多个可匹配的重载。append((String) null) 会追加文本 null。显式传入空 char[] 引用则可能抛空指针异常。</p>
+<p><strong>完整代码</strong>　<code>Builder.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Builder {
+    public static void main(String[] args) {
+        StringBuilder b = new StringBuilder(&quot;abc&quot;);
+        String old = b.toString();
+        System.out.println(b == b.reverse());
+        System.out.println(old + &quot; / &quot; + b);
+        b.reverse().insert(1, &quot;X&quot;).delete(1, 2);
+        b.setCharAt(0, 'A');
+        System.out.println(b.replace(1, 3, &quot;BC&quot;));
+        System.out.println(b.length() &lt;= b.capacity());
+        System.out.println(b.append((String) null));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Builder.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">true
+abc / cba
+ABC
+true
+ABCnull
+</code></pre></figure>
+<p><strong>动手改一改</strong>　要在 abc 中间插入 X，再恢复原串，怎样选边界？</p>
+<p><strong>参考答案</strong>　insert(1, &quot;X&quot;) 得 aXbc，再 delete(1, 2) 恢复 abc。末尾插入时下标可等于长度。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=129">对应课程第 129–132 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html">StringBuilder</a></p>
+<a id="ex51"></a>
+<h3>例 51　反转、回文和随机打乱</h3>
+<p><strong>反转与打乱的区别是什么？</strong></p>
+<p>反转后每个位置都由原长度和下标唯一决定。回文串和反转后的文本相同。随机打乱则要求保留字符数量和各字符出现次数，顺序不固定。</p>
+<p>先用 substring 取出两侧标记之间的文本，再做比较。打乱部分只处理简单英文字母。若逐个 char 交换含表情的字符串，可能拆散一对代理码元。</p>
+<p><strong>完整代码</strong>　<code>Palindrome.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Palindrome {
+    public static void main(String[] args) {
+        String raw = &quot;[level]&quot;;
+        String s = raw.substring(1, raw.length() - 1);
+        System.out.println(s.equals(new StringBuilder(s).reverse().toString()));
+        char[] a = s.toCharArray();
+        Random random = new Random(7);
+        for (int i = a.length - 1; i &gt; 0; i--) {
+            int j = random.nextInt(i + 1);
+            char tmp = a[i];
+            a[i] = a[j];
+            a[j] = tmp;
+        }
+        System.out.println(new String(a));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Palindrome.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">true
+lelve
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 level 换成 java 会怎样？</p>
+<p><strong>参考答案</strong>　反转后为 avaj，与原文不同。第一行变为 false。打乱结果偶尔和原文一样也合法。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=130">对应课程第 130 集</a> · AI 补充题</p>
+<a id="ex52"></a>
+<h3>例 52　长整数字符串逐位相加</h3>
+<p><strong>999 加 1，为何最后还要多写一位？</strong></p>
+<p>从最右边的个位开始相加。当前和取余 10 得到本位，整除 10 得到进位。两串长度不同时，读完的一侧视为 0。循环条件还要检查最后一次进位。</p>
+<p>输入约定为不含多余前导零的非负十进制整数字符串。先得到的个位在最前面，因此要反转。两个数最多扫描一遍，额外空间用于输出，各位的和最多为 19。</p>
+<p><strong>999 + 1 从个位开始，没有的数位按零处理</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>两位数字</th>
+<th>原进位</th>
+<th>和</th>
+<th>追加的数字</th>
+<th>新进位</th>
+<th>容器内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9 和 1</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9 和 0</td>
+<td>1</td>
+<td>10</td>
+<td>0</td>
+<td>1</td>
+<td>00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9 和 0</td>
+<td>1</td>
+<td>10</td>
+<td>0</td>
+<td>1</td>
+<td>000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0 和 0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0001</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整代码</strong>　<code>AddStrings.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class AddStrings {
+    public static void main(String[] args) {
+        System.out.println(add(&quot;999&quot;, &quot;1&quot;));
+        System.out.println(add(&quot;99999999999999999999&quot;, &quot;25&quot;));
+    }
+
+    static String add(String a, String b) {
+        if (!a.matches(&quot;0|[1-9][0-9]*&quot;) || !b.matches(&quot;0|[1-9][0-9]*&quot;)) {
+            throw new IllegalArgumentException(&quot;只接受规范十进制文本&quot;);
+        }
+        int i = a.length() - 1, j = b.length() - 1, carry = 0;
+        StringBuilder digits = new StringBuilder();
+        while (i &gt;= 0 || j &gt;= 0 || carry != 0) {
+            int total = carry;
+            if (i &gt;= 0) total += a.charAt(i--) - '0';
+            if (j &gt;= 0) total += b.charAt(j--) - '0';
+            digits.append(total % 10);
+            carry = total / 10;
+        }
+        return digits.reverse().toString();
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java AddStrings.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">1000
+100000000000000000024
+</code></pre></figure>
+<p><strong>动手改一改</strong>　删掉循环条件中的 carry 检查会怎样？</p>
+<p><strong>参考答案</strong>　999 + 1 会丢掉最后的 1，只剩 000。测试 0 + 0 和 99 + 11 可检查普通与连续进位。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=131">对应课程第 131 集</a> · AI 补充题</p>
+<a id="ex53"></a>
+<h3>例 53　扫描单词与转换字符</h3>
+<p><strong>行末有多个空格，最后一个单词有多长？</strong></p>
+<p>先让下标从右向左跳过空白，再记下最后一个非空白字符的位置。继续向左，直到遇到空白或越过开头。两次下标之差就是长度。</p>
+<p>这里用 Character.isWhitespace 判断分隔符，按 char 统计英文单词。全是空白时第一次循环让下标变为 −1，第二次循环会跳过，返回 0。</p>
+<p><strong>完整代码</strong>　<code>LastWord.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class LastWord {
+    public static void main(String[] args) {
+        System.out.println(length(&quot;Hello Java  &quot;));
+        System.out.println(length(&quot;  &quot;));
+        System.out.println(&quot;abc&quot;.toUpperCase(Locale.ROOT));
+    }
+
+    static int length(String s) {
+        int i = s.length() - 1;
+        while (i &gt;= 0 &amp;&amp; Character.isWhitespace(s.charAt(i))) i--;
+        int end = i;
+        while (i &gt;= 0 &amp;&amp; !Character.isWhitespace(s.charAt(i))) i--;
+        return end - i;
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java LastWord.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">4
+0
+ABC
+</code></pre></figure>
+<p><strong>动手改一改</strong>　把 Hello Java 换成单个词 Code 会得到什么？</p>
+<p><strong>参考答案</strong>　右端下标为 3，扫描完整个词后 i 等于 −1，所以长度为 4。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=132">对应课程第 132 集</a> · AI 补充题</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch14"></a>
+<h2>14　ArrayList、泛型和删除重载</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/14-array-list/raw.md">查看原始记录</a>　W02-C19　12.14.docx   P2790～P2928 　第 133–134 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html">ArrayList</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html">LinkedList</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/3-practice-code/packages/src/com/itheima/test1/StudentManager.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/54-ListOps/ListOps.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex54"></a>
+<p><strong>例 54</strong>　<strong>在装着整数的列表中，remove(1) 究竟删除了什么？</strong></p>
+<p>数组创建后长度固定。ArrayList 按需要扩容，size() 返回元素个数。add(e) 追加，add(i,e) 插入时允许 i 等于 size。get(i)、set(i,e) 和按索引删除都要求 0 ≤ i &lt; size。set 返回旧值。</p>
+<p>remove(int) 删除索引并返回原元素，remove(Object) 删除第一个相等元素并返回布尔值。查找可用 contains 或 indexOf。连续删除会移动后续元素，倒序遍历或 removeIf 能避免跳过相邻匹配项。</p>
+<p><code>ArrayList&lt;Person&gt;</code> 既能放 Student 也能放 Teacher，读取时按 Person 使用。原始类型会丢失泛型检查。subList 是视图，通过它修改会反映到原列表。需要独立列表时显式复制，元素引用仍可能共享。</p>
+<p><strong>同一个列表的七次变化</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>表达式返回值</th>
+<th>列表状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td>新列表</td>
+<td>[1,2,1]</td>
+</tr>
+<tr>
+<td>remove(1)</td>
+<td>2</td>
+<td>[1,1]</td>
+</tr>
+<tr>
+<td>remove(Integer.valueOf(1))</td>
+<td>true</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>add(3)</td>
+<td>true</td>
+<td>[1,3]</td>
+</tr>
+<tr>
+<td>add(1,2)</td>
+<td>void</td>
+<td>[1,2,3]</td>
+</tr>
+<tr>
+<td>set(0,9)</td>
+<td>1</td>
+<td>[9,2,3]</td>
+</tr>
+<tr>
+<td>subList(1,3).clear()</td>
+<td>void</td>
+<td>[9]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>易错点</strong>　P2861 的 1.5 倍扩容不能作为通用保证。P2880 的链表中间插入还要算查找位置的成本。P2895 中普通类不会自动生成有业务含义的 toString，record 有专门的生成规则。</p>
+<p><strong>完整代码</strong>　<code>ListOps.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class ListOps {
+    public static void main(String[] args) {
+        var xs = new ArrayList&lt;&gt;(List.of(1, 2, 1));
+        System.out.println(xs.remove(1));
+        System.out.println(xs.remove(Integer.valueOf(1)));
+        System.out.println(xs);
+        xs.add(3);
+        xs.add(1, 2);
+        System.out.println(xs.set(0, 9));
+        System.out.println(xs.get(0) + &quot; &quot; + xs.size());
+        xs.subList(1, 3).clear();
+        System.out.println(xs);
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java ListOps.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">2
+true
+[1]
+1
+9 3
+[9]
+</code></pre></figure>
+<p><strong>动手改一改</strong>　原列表 [1,2,1] 先按下标删 1，再按值删 1，结果是什么？</p>
+<p><strong>参考答案</strong>　第一次删 2，第二次只删第一个 1，此时剩 [1]。接着插入 2、3 并替换首项，清除子视图后只剩 [9]。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=133">对应课程第 133–134 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html">ArrayList</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html">LinkedList</a></p>
+<a id="ex55"></a>
+<h3>例 55　对象集合、按编号查找和批量删除</h3>
+<p><strong>如何在列表中找到编号 A02，并删除连续两条无效记录？</strong></p>
+<p>集合中放的是对象引用。查找编号时比较字符串内容，命中后可直接返回对象。无匹配项时本例返回 null，调用处要先检查。</p>
+<p>同一对象的多个引用共享字段。删除时正向逐个 remove 容易跳过左移到当前位置的元素。可以用 removeIf，或从最后一项倒序处理。</p>
+<p><strong>完整代码</strong>　<code>StudentList.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class StudentList {
+    public static void main(String[] args) {
+        List&lt;Student&gt; group = new ArrayList&lt;&gt;();
+        group.add(new Student(&quot;A01&quot;, 0));
+        group.add(new Student(&quot;A02&quot;, 0));
+        group.add(new Student(&quot;A03&quot;, 80));
+        Student found = find(group, &quot;A02&quot;);
+        if (found != null) System.out.println(found.id);
+        group.removeIf(s -&gt; s.score == 0);
+        System.out.println(group.size() + &quot; &quot; + group.get(0).id);
+    }
+
+    static class Student {
+        String id;
+        int score;
+        Student(String id, int score) { this.id = id; this.score = score; }
+    }
+    static Student find(List&lt;Student&gt; group, String id) {
+        for (Student s : group) if (s.id.equals(id)) return s;
+        return null;
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java StudentList.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">A02
+1 A03
+</code></pre></figure>
+<p><strong>动手改一改</strong>　删除后 found 还能读取原学生吗？</p>
+<p><strong>参考答案</strong>　可以。列表不再保存它，局部变量仍引用它。此处零分删除只是题目假设。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=134">对应课程第 134 集</a> · AI 补充题</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch15"></a>
+<h2>15　综合项目：从主菜单到结算</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/15-project/raw.md">查看原始记录</a>　W02-C20　12.14.docx   P2929～P2930 　第 135–145 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html">ArrayList</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/56-RoundTrip/RoundTrip.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex56"></a>
+<p><strong>例 56</strong>　<strong>输入一次行动后，哪些对象变了，程序又回到哪里？</strong></p>
+<p>原稿 P2929 只标了项目位置。以下按本地七个源文件追踪。App 创建一个 Scanner，交给 Login。注册校验用户名、查重、确认两次密码，再加入 <code>ArrayList&lt;User&gt;</code>。账号只在本次进程中存在。验证码错误时留在内层循环，验证通过后才检查密码。</p>
+<p>登录成功后 FightingGame 创建一次 HeroCharacter。20 点按 10、5、5 分配，生命为 100 + 10×10 = 200，攻击为 10 + 5×2 = 20，防御为 5。每场按已有胜场和枚举类型创建新对手，每回合先让玩家行动。</p>
+<p>首场战士有 80 生命、10 防御。选择强力一击先消耗 10 生命，再算 20×180/100 − 10 = 26。若对手仍存活才执行敌方行动。胜利先恢复生命，再每三胜增加上限、攻击和防御。主动结束和失败都会输出总胜场。 下方单文件复现玩家的一次行动，完整项目保留七个源文件。</p>
+<p>读完整项目时依次打开 App.main、Login.start、FightingGame.start、fight、playerTurn 和 HeroCharacter.strongHit，再进入父类 Character.strike。看清 wins 在场次循环外声明，round 则在每次调用 fight 时重置为 1。</p>
+<p><strong>对照完整项目的第一回合</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>计算</th>
+<th>玩家生命</th>
+<th>对手生命</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建对象</td>
+<td>生命 100 + 10×10</td>
+<td>200</td>
+<td>80</td>
+</tr>
+<tr>
+<td>扣除技能消耗</td>
+<td>200 − 10</td>
+<td>190</td>
+<td>80</td>
+</tr>
+<tr>
+<td>计算伤害</td>
+<td>20×180/100 − 10 = 26</td>
+<td>190</td>
+<td>80</td>
+</tr>
+<tr>
+<td>应用伤害</td>
+<td>80 − 26</td>
+<td>190</td>
+<td>54</td>
+</tr>
+<tr>
+<td>检查是否存活</td>
+<td>54 大于 0，对手可继续行动</td>
+<td>190</td>
+<td>54</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>易错点</strong>　技能条件是 hp &gt; 10，正好 10 不可用。生命吸取会先扣再恢复，显示恢复量不等于净增量。第 145 集扩展未实现。账号与密码只作本地练习，不要输入真实资料。</p>
+<p><strong>完整代码</strong>　<code>RoundTrip.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class RoundTrip {
+    public static void main(String[] args) {
+        Hero hero = new Hero(10, 5, 5);
+        int enemyHp = 80;
+        int damage = hero.strongHit(10);
+        enemyHp = Math.max(0, enemyHp - damage);
+        System.out.println(damage);
+        System.out.println(hero.hp + &quot; / &quot; + enemyHp);
+    }
+
+    static class Hero {
+        int hp, attack;
+        Hero(int life, int power, int defense) {
+            if (life &lt; 0 || power &lt; 0 || defense &lt; 0 || (long) life + power + defense != 20) {
+                throw new IllegalArgumentException(&quot;需要分配 20 点&quot;);
+            }
+            hp = 100 + 10 * life;
+            attack = 10 + 2 * power;
+        }
+        int strongHit(int defense) {
+            if (hp &lt;= 10) return 0;
+            hp -= 10;
+            return Math.max(1, attack * 180 / 100 - defense);
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java RoundTrip.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">26
+190 / 54
+</code></pre></figure>
+<p><strong>动手改一改</strong>　为什么打满三场，生命上限变了却没有回满？</p>
+<p><strong>参考答案</strong>　levelUp 调用 grow 只改变上限和攻防。若升级前恰好 200/200，升级后为 200/230。下一场的对手也按 3 胜增强。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=135">对应课程第 135–145 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">JLS 第 8 章</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html">ArrayList</a></p>
+<h3>文字格斗项目的七个源文件</h3>
+<p>从 4-complete-code 目录运行 run.cmd，或按包名编译 src 下的七个文件后运行 com.itheima.App。选择 2 可注册练习账号，选择 3 退出。输入 1 后可按屏幕提示使用试玩账号，验证码每次随机生成。加点连续回车三次得到 10、5、5。</p>
+<p><strong>源文件</strong>　<code>com/itheima/App.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima;
+
+import com.itheima.ui.Login;
+
+import java.util.NoSuchElementException;
+import java.util.Scanner;
+
+public class App {
+    public static void main(String[] args) {
+        try (Scanner input = new Scanner(System.in)) {
+            new Login(input).start();
+        } catch (NoSuchElementException endOfInput) {
+            // 终端关闭输入（例如 Ctrl+Z）时正常退出。
+            System.out.println(&quot;输入已结束。&quot;);
+        }
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/itheima/bean/Character.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima.bean;
+
+// 玩家和对手共享的属性及伤害计算。
+public abstract class Character {
+    private final String name;
+    private int hp;
+    private int maxHp;
+    private int attack;
+    private int defense;
+
+    protected Character(String name, int maxHp, int attack, int defense) {
+        this.name = name;
+        this.hp = maxHp;
+        this.maxHp = maxHp;
+        this.attack = attack;
+        this.defense = defense;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getHp() {
+        return hp;
+    }
+
+    public int getMaxHp() {
+        return maxHp;
+    }
+
+    public boolean isAlive() {
+        return hp &gt; 0;
+    }
+
+    public void takeDamage(int damage) {
+        hp = Math.max(0, hp - damage);
+    }
+
+    protected int heal(int amount) {
+        int before = hp;
+        hp = Math.min(maxHp, hp + amount);
+        return hp - before;
+    }
+
+    protected void grow(int extraHp, int extraAttack, int extraDefense) {
+        maxHp += extraHp;
+        attack += extraAttack;
+        defense += extraDefense;
+    }
+
+    // 先乘技能倍率，再减防御。保留至少 1 点伤害，避免高防御导致僵局。
+    protected int strike(Character target, int percent) {
+        int damage = Math.max(1, attack * percent / 100 - target.defense);
+        damage = target.reduceDamage(damage);
+        target.takeDamage(damage);
+        return damage;
+    }
+
+    protected int reduceDamage(int damage) {
+        return damage;
+    }
+
+    public int normalAttack(Character target) {
+        return strike(target, 100);
+    }
+
+    public String healthBar() {
+        int filled = hp * 20 / maxHp;
+        return &quot;[&quot; + &quot;█&quot;.repeat(filled) + &quot; &quot;.repeat(20 - filled) + &quot;] &quot;
+                + hp + &quot;/&quot; + maxHp + &quot; HP&quot;;
+    }
+
+    @Override
+    public String toString() {
+        return name + &quot;  生命 &quot; + hp + &quot;/&quot; + maxHp + &quot;  攻击 &quot; + attack + &quot;  防御 &quot; + defense;
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/itheima/bean/EnemyCharacter.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima.bean;
+
+import java.util.Random;
+
+public class EnemyCharacter extends Character {
+    public enum Type {
+        WARRIOR(&quot;初级战士&quot;, 80, 15, 10, &quot;猛击&quot;),
+        ASSASSIN(&quot;敏捷刺客&quot;, 60, 20, 5, &quot;快速攻击&quot;),
+        TANK(&quot;重装坦克&quot;, 120, 10, 20, &quot;防御姿态&quot;),
+        MAGE(&quot;神秘法师&quot;, 70, 25, 8, &quot;火球术&quot;);
+
+        final String name;
+        final int hp, attack, defense;
+        final String skill;
+
+        Type(String name, int hp, int attack, int defense, String skill) {
+            this.name = name;
+            this.hp = hp;
+            this.attack = attack;
+            this.defense = defense;
+            this.skill = skill;
+        }
+    }
+
+    private final Type type;
+    private boolean defending;
+
+    public EnemyCharacter(Type type, int wins) {
+        super(type.name, type.hp + wins * 10, type.attack + wins * 3, type.defense + wins * 2);
+        this.type = type;
+    }
+
+    public static EnemyCharacter randomOpponent(Random random, int wins) {
+        Type[] types = Type.values();
+        return new EnemyCharacter(types[random.nextInt(types.length)], wins);
+    }
+
+    public String getSkill() {
+        return type.skill;
+    }
+
+    @Override
+    protected int reduceDamage(int damage) {
+        return defending ? Math.max(1, damage / 2) : damage;
+    }
+
+    public int act(HeroCharacter hero, boolean useSkill) {
+        // 上一回合的防御姿态只覆盖玩家的一次行动。
+        defending = false;
+        if (!useSkill) return normalAttack(hero);
+        return switch (type) {
+            case WARRIOR -&gt; strike(hero, 150);
+            case MAGE -&gt; strike(hero, 180);
+            case ASSASSIN -&gt; {
+                int first = strike(hero, 50);
+                yield first + (hero.isAlive() ? strike(hero, 50) : 0);
+            }
+            case TANK -&gt; {
+                defending = true;
+                yield 0;
+            }
+        };
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/itheima/bean/HeroCharacter.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima.bean;
+
+public class HeroCharacter extends Character {
+    public static final int POINTS = 20;
+    public static final int SKILL_COST = 10;
+
+    public HeroCharacter(String name, int life, int attack, int defense) {
+        super(name, 100 + life * 10, 10 + attack * 2, defense);
+        if (life &lt; 0 || attack &lt; 0 || defense &lt; 0 || life + attack + defense != POINTS) {
+            throw new IllegalArgumentException(&quot;请恰好分配 20 点属性。&quot;);
+        }
+    }
+
+    public boolean canUseSkill() {
+        return getHp() &gt; SKILL_COST;
+    }
+
+    public int strongHit(EnemyCharacter enemy) {
+        if (!canUseSkill()) return 0;
+        takeDamage(SKILL_COST);
+        return strike(enemy, 180);
+    }
+
+    public int absorbLife(int recovery) {
+        if (!canUseSkill()) return 0;
+        takeDamage(SKILL_COST);
+        return heal(recovery);
+    }
+
+    public int restAfterWin(int recovery) {
+        return heal(recovery);
+    }
+
+    public void levelUp() {
+        grow(30, 5, 3);
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/itheima/bean/User.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima.bean;
+
+public class User {
+    private final String id;
+    private final String username;
+    private final String password;
+    private int attemptsLeft = 3;
+
+    public User(String id, String username, String password) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public int getAttemptsLeft() {
+        return attemptsLeft;
+    }
+
+    public boolean isLocked() {
+        return attemptsLeft == 0;
+    }
+
+    public boolean checkPassword(String input) {
+        if (isLocked()) {
+            return false;
+        }
+        if (password.equals(input)) {
+            attemptsLeft = 3;
+            return true;
+        }
+        attemptsLeft--;
+        return false;
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/itheima/ui/FightingGame.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima.ui;
+
+import com.itheima.bean.EnemyCharacter;
+import com.itheima.bean.HeroCharacter;
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class FightingGame {
+    private final Scanner input;
+    private final Random random = new Random();
+
+    public FightingGame(Scanner input) {
+        this.input = input;
+    }
+
+    public void start(String username) {
+        HeroCharacter hero = createHero(username);
+        int wins = 0;
+        do {
+            EnemyCharacter enemy = EnemyCharacter.randomOpponent(random, wins);
+            System.out.printf(&quot;%n========== 第 %d 场 ==========%n&quot;, wins + 1);
+            System.out.println(&quot;我方  &quot; + hero);
+            System.out.println(&quot;对手  &quot; + enemy + &quot;  技能 &quot; + enemy.getSkill());
+            fight(hero, enemy);
+            if (!hero.isAlive()) {
+                System.out.println(&quot;你被&quot; + enemy.getName() + &quot;击败了。&quot;);
+                break;
+            }
+
+            wins++;
+            int recovered = hero.restAfterWin(20 + random.nextInt(21));
+            System.out.printf(&quot;战胜了%s！恢复 %d 点生命，当前胜场 %d。%n&quot;, enemy.getName(), recovered, wins);
+            if (wins % 3 == 0) {
+                hero.levelUp();
+                System.out.println(&quot;角色升级！生命上限 +30，攻击 +5，防御 +3。&quot;);
+            }
+            System.out.println(hero);
+        } while (continueGame());
+
+        System.out.printf(&quot;%n游戏结束，%s 的总胜场为 %d。%n&quot;, username, wins);
+    }
+
+    private HeroCharacter createHero(String name) {
+        System.out.println(&quot;\n创建角色 · &quot; + name + &quot;    共 20 点属性&quot;);
+        System.out.println(&quot;初始生命 100，攻击 10，防御 0。&quot;);
+        System.out.println(&quot;每点增加 10 生命、2 攻击或 1 防御。直接按回车可采用推荐加点。&quot;);
+        int life = readPoints(&quot;生命&quot;, 0, HeroCharacter.POINTS, 10);
+        int remaining = HeroCharacter.POINTS - life;
+        int attack = readPoints(&quot;攻击&quot;, 0, remaining, remaining / 2);
+        remaining -= attack;
+        int defense = readPoints(&quot;防御&quot;, remaining, remaining, remaining);
+        return new HeroCharacter(name, life, attack, defense);
+    }
+
+    private int readPoints(String attribute, int min, int max, int defaultValue) {
+        while (true) {
+            System.out.printf(&quot;%s（剩余 %d，回车分配 %d）&gt; &quot;, attribute, max, defaultValue);
+            String answer = input.nextLine().trim();
+            if (answer.isEmpty()) return defaultValue;
+            try {
+                int points = Integer.parseInt(answer);
+                if (points &gt;= min &amp;&amp; points &lt;= max) return points;
+            } catch (NumberFormatException ignored) {
+                // 超大整数和非数字输入统一提示后重试。
+            }
+            if (min == max) {
+                System.out.println(&quot;请将剩余 &quot; + max + &quot; 点全部分给防御。&quot;);
+            } else {
+                System.out.println(&quot;请输入 0 到 &quot; + max + &quot; 的整数。&quot;);
+            }
+        }
+    }
+
+    private void fight(HeroCharacter hero, EnemyCharacter enemy) {
+        int round = 1;
+        while (hero.isAlive() &amp;&amp; enemy.isAlive()) {
+            System.out.printf(&quot;%n── 第 %d 回合 ──%n&quot;, round++);
+            System.out.println(&quot;我方 &quot; + hero.healthBar() + &quot;  &quot; + hero.getName());
+            System.out.println(&quot;对手 &quot; + enemy.healthBar() + &quot;  &quot; + enemy.getName());
+            playerTurn(hero, enemy);
+            if (!enemy.isAlive()) break;
+
+            boolean useSkill = random.nextBoolean();
+            int damage = enemy.act(hero, useSkill);
+            String action = useSkill ? enemy.getSkill() : &quot;普通攻击&quot;;
+            if (damage == 0) {
+                System.out.println(enemy.getName() + &quot;进入防御姿态，下回合受到的伤害减半。&quot;);
+            } else {
+                System.out.printf(&quot;%s使用%s，造成 %d 点伤害。%n&quot;, enemy.getName(), action, damage);
+            }
+        }
+    }
+
+    private void playerTurn(HeroCharacter hero, EnemyCharacter enemy) {
+        System.out.println(&quot;[1] 普通攻击    [2] 强力一击    [3] 生命吸取&quot;);
+        System.out.println(&quot;技能消耗 10 HP。强力一击按 180% 攻击计算，生命吸取恢复 0~20 HP。&quot;);
+        while (true) {
+            System.out.print(&quot;选择行动 &gt; &quot;);
+            String action = input.nextLine().trim();
+            if ((action.equals(&quot;2&quot;) || action.equals(&quot;3&quot;)) &amp;&amp; !hero.canUseSkill()) {
+                System.out.println(&quot;生命不足，请选择普通攻击。&quot;);
+                continue;
+            }
+            switch (action) {
+                case &quot;1&quot; -&gt; System.out.printf(&quot;普通攻击造成 %d 点伤害。%n&quot;, hero.normalAttack(enemy));
+                case &quot;2&quot; -&gt; System.out.printf(&quot;消耗 10 HP，强力一击造成 %d 点伤害。%n&quot;, hero.strongHit(enemy));
+                case &quot;3&quot; -&gt; System.out.printf(&quot;消耗 10 HP，生命吸取恢复 %d 点生命。%n&quot;,
+                        hero.absorbLife(random.nextInt(21)));
+                default -&gt; {
+                    System.out.println(&quot;请输入 1、2 或 3。&quot;);
+                    continue;
+                }
+            }
+            return;
+        }
+    }
+
+    private boolean continueGame() {
+        while (true) {
+            System.out.print(&quot;继续下一场战斗？(y/n) &gt; &quot;);
+            String answer = input.nextLine().trim();
+            if (answer.equalsIgnoreCase(&quot;y&quot;)) return true;
+            if (answer.equalsIgnoreCase(&quot;n&quot;)) return false;
+            System.out.println(&quot;请输入 y 或 n。&quot;);
+        }
+    }
+}
+</code></pre></figure>
+<p><strong>源文件</strong>　<code>com/itheima/ui/Login.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">package com.itheima.ui;
+
+import com.itheima.bean.User;
+
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Scanner;
+
+public class Login {
+    private final ArrayList&lt;User&gt; users = new ArrayList&lt;&gt;();
+    private final Random random = new Random();
+    private final Scanner input;
+
+    public Login(Scanner input) {
+        this.input = input;
+        users.add(new User(&quot;heima10000&quot;, &quot;demo&quot;, &quot;demo123&quot;));
+    }
+
+    public void start() {
+        System.out.println(&quot;┌──────────────────────────────┐&quot;);
+        System.out.println(&quot;│         文字格斗游戏         │&quot;);
+        System.out.println(&quot;└──────────────────────────────┘&quot;);
+        System.out.println(&quot;试玩账号 demo    密码 demo123&quot;);
+        System.out.println(&quot;账号只在本次运行中有效，请勿使用真实密码。&quot;);
+        while (true) {
+            System.out.println(&quot;\n[1] 登录    [2] 注册    [3] 退出&quot;);
+            System.out.print(&quot;请选择 &gt; &quot;);
+            switch (input.nextLine().trim()) {
+                case &quot;1&quot; -&gt; {
+                    User user = login();
+                    if (user != null) {
+                        new FightingGame(input).start(user.getUsername());
+                    }
+                }
+                case &quot;2&quot; -&gt; register();
+                case &quot;3&quot; -&gt; {
+                    System.out.println(&quot;再见！&quot;);
+                    return;
+                }
+                default -&gt; System.out.println(&quot;请输入 1、2 或 3。&quot;);
+            }
+        }
+    }
+
+    private User findUser(String username) {
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    private String newId() {
+        while (true) {
+            String id = &quot;heima&quot; + (10000 + random.nextInt(90000));
+            if (users.stream().noneMatch(user -&gt; user.getId().equals(id))) {
+                return id;
+            }
+        }
+    }
+
+    private void register() {
+        String name;
+        while (true) {
+            System.out.print(&quot;用户名（3~16 位英文字母或数字，回车返回）&gt; &quot;);
+            name = input.nextLine().trim();
+            if (name.isEmpty()) return;
+            if (!name.matches(&quot;[a-zA-Z0-9]{3,16}&quot;) || name.matches(&quot;[0-9]+&quot;)) {
+                System.out.println(&quot;用户名应为 3~16 位字母或数字，不能是纯数字。&quot;);
+            } else if (findUser(name) != null) {
+                System.out.println(&quot;用户名已存在，请换一个。&quot;);
+            } else {
+                break;
+            }
+        }
+        while (true) {
+            System.out.print(&quot;设置密码（3~8 位，字母和数字组合，回车返回）&gt; &quot;);
+            String password = input.nextLine();
+            if (password.isEmpty()) return;
+            if (!password.matches(&quot;[a-zA-Z0-9]{3,8}&quot;) || password.matches(&quot;[0-9]+&quot;)
+                    || password.matches(&quot;[a-zA-Z]+&quot;)) {
+                System.out.println(&quot;密码必须同时含有字母和数字，长度 3~8 位。&quot;);
+                continue;
+            }
+            System.out.print(&quot;再次输入密码 &gt; &quot;);
+            if (!password.equals(input.nextLine())) {
+                System.out.println(&quot;两次密码不一致，请重新设置。&quot;);
+                continue;
+            }
+            User user = new User(newId(), name, password);
+            users.add(user);
+            System.out.printf(&quot;注册成功！%s 的编号为 %s，请登录。%n&quot;, name, user.getId());
+            return;
+        }
+    }
+
+    private String newCode() {
+        String letters = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz&quot;;
+        StringBuilder code = new StringBuilder();
+        for (int i = 0; i &lt; 4; i++) {
+            code.append(letters.charAt(random.nextInt(letters.length())));
+        }
+        code.insert(random.nextInt(5), random.nextInt(10));
+        return code.toString();
+    }
+
+    private User login() {
+        System.out.print(&quot;用户名（回车返回）&gt; &quot;);
+        String name = input.nextLine().trim();
+        if (name.isEmpty()) return null;
+        User user = findUser(name);
+        if (user == null) {
+            System.out.println(&quot;该用户名尚未注册。&quot;);
+            return null;
+        }
+
+        while (!user.isLocked()) {
+            System.out.print(&quot;密码（回车返回）&gt; &quot;);
+            String password = input.nextLine();
+            if (password.isEmpty()) return null;
+            // 验证码输错只刷新验证码，不扣密码尝试次数。
+            while (true) {
+                String code = newCode();
+                System.out.printf(&quot;验证码 [%s]（忽略大小写，回车返回）&gt; &quot;, code);
+                String answer = input.nextLine().trim();
+                if (answer.isEmpty()) return null;
+                if (code.equalsIgnoreCase(answer)) break;
+                System.out.println(&quot;验证码错误，请重新输入。&quot;);
+            }
+            if (user.checkPassword(password)) {
+                System.out.println(&quot;登录成功，欢迎你，&quot; + name + &quot;！&quot;);
+                return user;
+            }
+            System.out.printf(&quot;密码错误，剩余 %d 次机会。%n&quot;, user.getAttemptsLeft());
+        }
+        System.out.println(&quot;连续输错 3 次密码，该账号已锁定。重启游戏后重置。&quot;);
+        return null;
+    }
+}
+</code></pre></figure>
+<p>在 4-complete-code 目录启动项目，在主菜单输入 <code>3</code> 退出。</p>
+<figure class="powershell"><figcaption>POWERSHELL<button type="button">复制</button></figcaption><pre><code class="language-powershell">./run.cmd
+</code></pre></figure>
+<p><strong>实测输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">┌──────────────────────────────┐
+│         文字格斗游戏         │
+└──────────────────────────────┘
+试玩账号 demo    密码 demo123
+账号只在本次运行中有效，请勿使用真实密码。
+
+[1] 登录    [2] 注册    [3] 退出
+请选择 &gt; 再见！
+</code></pre></figure>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch16"></a>
+<h2>16　Math、质数与自幂数</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/16-math/raw.md">查看原始记录</a>　W02-C21　12.14.docx   P2931～P2997 　第 146 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html">Math</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/57-Numbers/Numbers.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex57"></a>
+<p><strong>例 57</strong>　<strong>判断 49 是不是质数，为什么必须试到 7？</strong></p>
+<p>大于 1 的合数可写成两个大于 1 的整数的积。若两个因子都大于平方根，乘积会大于原数，所以只需查到平方根并包含端点。对正整数用 i &lt;= n / i 可以避免 i * i 溢出。</p>
+<p>自幂数把每个十进制数位的 k 次幂相加，k 是位数。153 有三位，1 + 125 + 27 = 153。用 % 10 取末位，用 / 10 去掉末位。Math.pow 返回 double，整数练习可用 long 连乘保存精确结果。</p>
+<p>Math.max 与 min 可以分别限制下界和上界。ceil 向正无穷取整，floor 向负无穷取整，round 取最近整数且正好一半时取较大的整数。sqrt、cbrt 分别计算平方根和立方根，random 返回 [0,1) 内的值。</p>
+<p><strong>易错点</strong>　P2946 的“四舍五入”要补负数反例。Math.round(-1.5) 为 −1。Math.abs(Integer.MIN_VALUE) 仍然是负数，要先转成 long 再求绝对值。</p>
+<p><strong>完整代码</strong>　<code>Numbers.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class Numbers {
+    public static void main(String[] args) {
+        System.out.println(prime(49) + &quot; &quot; + prime(97));
+        System.out.println(powerSum(153) + &quot; &quot; + powerSum(1634));
+        System.out.println(Math.round(-1.5));
+        System.out.println(Math.ceil(-1.5) + &quot; &quot; + Math.floor(-1.5));
+        System.out.println(Math.sqrt(16) + &quot; &quot; + Math.cbrt(27));
+        System.out.println(Math.abs(-10) + &quot; &quot; + Math.pow(2, 3));
+    }
+
+    static boolean prime(int n) {
+        if (n &lt; 2) return false;
+        for (int i = 2; i &lt;= n / i; i++) if (n % i == 0) return false;
+        return true;
+    }
+    static boolean powerSum(int n) {
+        if (n &lt; 0) return false;
+        int k = Integer.toString(n).length(), rest = n;
+        long sum = 0;
+        do {
+            int d = rest % 10;
+            long power = 1;
+            for (int j = 0; j &lt; k; j++) power *= d;
+            sum += power;
+            rest /= 10;
+        } while (rest &gt; 0);
+        return sum == n;
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Numbers.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">false true
+true true
+-1
+-1.0 -2.0
+4.0 3.0
+10 8.0
+</code></pre></figure>
+<p><strong>动手改一改</strong>　1、2、49、97 哪些是质数？</p>
+<p><strong>参考答案</strong>　2 和 97。1 不满足定义，2 无需进入循环，49 会在 i 等于 7 时被排除。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146">对应课程第 146 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html">Math</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch17"></a>
+<h2>17　数组复制、计时与对象相等</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/17-system-object/raw.md">查看原始记录</a>　W02-C22　12.14.docx   P2998～P3067 　第 147 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html">System</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html">Object</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/58-CopyObject/CopyObject.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex58"></a>
+<p><strong>例 58</strong>　<strong>打印对象时为什么能看到角色属性？复制数组后为什么还会互相影响？</strong></p>
+<p>System.arraycopy(src, from, dst, to, count) 的最后一项是数量。对基本类型复制值，对引用数组复制引用值。修改副本里的共享对象会影响原数组看到的内容，替换副本槽位则不会。</p>
+<p>currentTimeMillis 适合记录时间戳。测量同一进程里的耗时更适合用 nanoTime 的差值。打印一万行的时间包括控制台输出。System.exit 会结束虚拟机，退出一个菜单通常用 return 即可。</p>
+<p>Object 是类层次的根。默认 equals 按身份，toString 默认形如类名、@ 与哈希值的十六进制表示。项目 Character 重写了 toString，没重写 equals。按业务值重写 equals 时必须保证相等对象的 hashCode 一致。</p>
+<p><strong>易错点</strong>　P3040 的后缀不能当作真实内存地址。两个对象哈希值相同也不保证 equals 为真。对象数组的复制没有自动创建新对象。</p>
+<p><strong>完整代码</strong>　<code>CopyObject.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">public class CopyObject {
+    public static void main(String[] args) {
+        long start = System.nanoTime();
+        StringBuilder[] a = {new StringBuilder(&quot;A&quot;)};
+        StringBuilder[] b = new StringBuilder[1];
+        System.arraycopy(a, 0, b, 0, 1);
+        b[0].append(&quot;B&quot;);
+        b[0] = new StringBuilder(&quot;C&quot;);
+        System.out.println(a[0]);
+        Item x = new Item(7), y = new Item(7);
+        System.out.println(x);
+        System.out.println(x == y);
+        System.out.println(x.equals(y) &amp;&amp; x.hashCode() == y.hashCode());
+        System.out.println(System.nanoTime() - start &gt;= 0);
+    }
+
+    static final class Item {
+        final int id;
+        Item(int id) { this.id = id; }
+        @Override public String toString() { return &quot;编号 &quot; + id; }
+        @Override public boolean equals(Object o) {
+            return o instanceof Item that &amp;&amp; id == that.id;
+        }
+        @Override public int hashCode() { return Integer.hashCode(id); }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java CopyObject.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">AB
+编号 7
+false
+true
+true
+</code></pre></figure>
+<p><strong>动手改一改</strong>　再执行 b[0] = new StringBuilder(&quot;C&quot;)，a[0] 呢？</p>
+<p><strong>参考答案</strong>　仍是 AB。前一次 append 改了共享对象，这一次只改 b 中保存的引用。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=147">对应课程第 147 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html">System</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html">Object</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch18"></a>
+<h2>18　包装类、拆箱与字符串解析</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/18-wrappers/raw.md">查看原始记录</a>　W02-C23　12.14.docx   P3068～P3138 　第 148 集 　<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html">JLS 第 5 章</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/59-Boxing/Boxing.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex59"></a>
+<p><strong>例 59</strong>　<strong>输入框给出的是字符串，怎样得到一个可以计算的整数？</strong></p>
+<p>八组对应关系为 byte 与 Byte、short 与 Short、int 与 Integer、long 与 Long、float 与 Float、double 与 Double、char 与 Character、boolean 与 Boolean。集合的类型参数需要引用类型，所以用 <code>ArrayList&lt;Integer&gt;</code>。</p>
+<p>把 int 赋给 Integer 会装箱，反过来会拆箱。Integer.parseInt(&quot;123&quot;) 返回 int，Integer.valueOf(&quot;123&quot;) 返回 Integer。Double.parseDouble 和 Long.parseLong 可解析其他数值。项目先 trim，空串走默认值，再转换并检查剩余点数。</p>
+<p>对两个 Integer 用 == 比较的是身份。在规定范围内对某些常量装箱有身份保证，超出范围不能依赖结果。比较可空包装对象可用 Objects.equals。和 int 混合比较时留意自动拆箱。</p>
+<p><strong>易错点</strong>　P3135 应写 a.equals(b) 或 Objects.equals(a,b)。强行拆箱 null 会抛 NullPointerException。超出 int 范围的十进制文本会抛 NumberFormatException，不能靠范围判断替代解析失败处理。</p>
+<p><strong>完整代码</strong>　<code>Boxing.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+
+public class Boxing {
+    public static void main(String[] args) {
+        Integer a = 128, b = 128;
+        System.out.println(Objects.equals(a, b));
+        System.out.println(Integer.parseInt(&quot;123&quot;) + 1);
+        List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+        list.add(20);
+        int n = list.get(0);
+        System.out.println(n);
+        try {
+            System.out.println(Integer.parseInt(&quot;2147483648&quot;));
+        } catch (NumberFormatException ex) {
+            System.out.println(&quot;超出 int 范围&quot;);
+        }
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java Boxing.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">true
+124
+20
+超出 int 范围
+</code></pre></figure>
+<p><strong>动手改一改</strong>　字符串 &quot;020&quot; 解析后是多少？能用它保存编号吗？</p>
+<p><strong>参考答案</strong>　parseInt 默认十进制，结果为 20。若前导零有含义，应把编号保留为字符串。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=148">对应课程第 148 集</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html">JLS 第 5 章</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="ch19"></a>
+<h2>19　大整数与十进制精确计算</h2>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/19-big-numbers/raw.md">查看原始记录</a>　W02-C24　12.14.docx   P3139～P3214 　第 149 集 　<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html">BigInteger</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html">BigDecimal</a></p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">原始练习</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/60-DecimalMath/DecimalMath.java">完整示例文件</a> · <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/README.md">全部例程</a></p>
+<a id="ex60"></a>
+<p><strong>例 60</strong>　<strong>为什么 0.1 加 0.2 打印出一长串数字？大整数超过 long 怎么办？</strong></p>
+<p>BigInteger 可表达超出 long 范围的整数。用十进制字符串构造，add、subtract、multiply、divide 分别做加减乘除。divideAndRemainder 一次给出商与余数。pow、max、min 可求整数次幂或比较。它不可变，要接收返回值。</p>
+<p>二进制浮点通常不能精确表示 0.1。BigDecimal 适合保留输入的十进制含义，优先直接读字符串。new BigDecimal(0.1) 会把已有 double 的实际值带进来。valueOf(0.1) 使用该 double 的标准字符串表示，无法挽回之前计算已丢失的精度。</p>
+<p>除法可能有无限循环小数。10 除以 3 时明确给出小数位数和舍入规则。HALF_UP 在恰好居中时向远离零的方向舍入。比较纯数值用 compareTo，equals 还会检查 scale，也就是小数位尺度。</p>
+<p><strong>易错点</strong>　原稿的 0.3 和 3.33 均正确。无舍入参数的精确除法遇到无法有限表示的结果会抛 ArithmeticException。游戏实际使用 int，这一节是独立数值练习。</p>
+<p><strong>完整代码</strong>　<code>DecimalMath.java</code></p>
+<figure class="java"><figcaption>JAVA 21<button type="button">复制</button></figcaption><pre><code class="language-java">import java.util.*;
+import java.math.*;
+
+public class DecimalMath {
+    public static void main(String[] args) {
+        BigInteger big = BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE);
+        System.out.println(big);
+        System.out.println(Arrays.toString(big.divideAndRemainder(BigInteger.TEN)));
+        System.out.println(0.1 + 0.2);
+        BigDecimal a = new BigDecimal(&quot;0.1&quot;);
+        BigDecimal b = new BigDecimal(&quot;0.2&quot;);
+        System.out.println(a.add(b));
+        System.out.println(BigDecimal.TEN.divide(BigDecimal.valueOf(3), 2, RoundingMode.HALF_UP));
+        BigDecimal x = new BigDecimal(&quot;2.0&quot;), y = new BigDecimal(&quot;2.00&quot;);
+        System.out.println(x.compareTo(y) + &quot; &quot; + x.equals(y));
+    }
+}
+</code></pre></figure>
+<p>在源码目录运行 <code>java DecimalMath.java</code>。</p>
+<p><strong>实际输出</strong></p>
+<figure class="text"><figcaption>控制台<button type="button">复制</button></figcaption><pre><code class="language-text">9223372036854775808
+[922337203685477580, 8]
+0.30000000000000004
+0.3
+3.33
+0 false
+</code></pre></figure>
+<p><strong>动手改一改</strong>　2.0 和 2.00 怎样比较？</p>
+<p><strong>参考答案</strong>　compareTo 返回 0，equals 返回 false。若业务只要求数值相等，应比较 compareTo 的结果。</p>
+<p><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=149">对应课程第 149 集</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html">BigInteger</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html">BigDecimal</a></p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="recap"></a>
+<h2>综合复习与自测</h2>
+<h3>把三个容易混淆的动作拆开</h3>
+<p>继承决定子类拥有哪些成员，访问控制决定某行代码能否使用它们，重写决定运行时执行哪个实例方法。对照第 6～7 章的 final 方法、受保护字段和 eat 方法，逐一说出三种判断的结果。</p>
+<h3>综合练习　跟踪一次学员登记</h3>
+<p>给 Student 增加唯一编号。创建两个不同的学生，再试登记空对象和重复编号。查找时按字符串内容比较，登记成功才加入集合。预期最后保留两人。原 StudentManager 只检查空对象，重复校验留作练习。</p>
+<h3>项目练习　把一轮操作画成表</h3>
+<p>先记录玩家 200、对手 80。使用强力一击后分别是 190、54。把玩家生命降到 10 再试，预期技能被拒绝，对手数值不变。记录每次方法调用前后的值，就能区分修改对象与重新赋值。</p>
+<h3>自测参考</h3>
+<p>改名后两个变量同时读到新名字，先检查是否共享同一对象。所有实例一起换老师，检查字段是否为 static。列表中删错整数，检查传入的是 int 下标还是 Integer 值。</p>
+<h3>复核范围</h3>
+<p>2026-12-16 用 JDK 21 核对本周 9 个练习入口、项目菜单与部分分支，运行 Check 断言和 23 个独立例程。项目未逐条遍历随机路径。第 145 集扩展及原计划中的 MES 业务尚待本人练习。详细结果见练习核对。</p>
+<h3>资料与下一步</h3>
+<p>依据 12.14.docx 正文、9 张表、1 张图、原始源码及 课程分集索引 分集说明。各章链接为 Java SE 21 规则或 API，核对日期为 2026-12-16。分集仅作主题索引，未逐集观看。复习时可先独立复写一节，再核对输出。</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="checks"></a>
+<h2>练习核对与勘误</h2>
+<p>2026-12-16 使用 JDK 21，编译参数为 <code>javac --release 21 -encoding UTF-8</code>。分开编译 learn、packages 和完整项目，产物在 build/week-02_2026.12.14-2026.12.20/review1216 下。以下为 AI 复测，待本人复核。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原稿或程序</th>
+<th>观察与修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>test1.Test</td>
+<td>张三从 18 岁、183 cm、60 kg 到 21 岁、185 cm、67 kg。没有输出校名，setAge 也没有判断负数。</td>
+</tr>
+<tr>
+<td>test2.Test</td>
+<td>空参加赋值和全参构造均运行。空参构造输出一次提示。P313 的两种构造是练习约定。</td>
+</tr>
+<tr>
+<td>test3.test、test4.test</td>
+<td>输出春天及四季描述，学生可吃饭、睡觉、学习。枚举项先于成员声明，父类构造器由 super 调用。</td>
+</tr>
+<tr>
+<td>com.b.AccessDemo</td>
+<td>同一实例可经 Dog 变量访问 c。P1116 的“只能通过 this/super”过窄。</td>
+</tr>
+<tr>
+<td>com.itheima.test1.Test</td>
+<td>依次执行三种 work 实现，学生可向下转型交作业。</td>
+</tr>
+<tr>
+<td>com.itheima.test2.Test</td>
+<td>a.name 是动物，d.name 是小黑。两次 eat 都执行 Dog 实现。</td>
+</tr>
+<tr>
+<td>AnonInnerClassTest</td>
+<td>11 组输出。长度排序为 pear、kiwi、apple、banana；最后的 CASE_INSENSITIVE_ORDER 是比较器常量，排序结果为 apple、banana、kiwi、pear。</td>
+</tr>
+<tr>
+<td>test1</td>
+<td>第三个数本次约 1.9793。P2039 应按实际参数解释为 [1.5, 2.7)。</td>
+</tr>
+<tr>
+<td>P1732、P1735</td>
+<td>同一接口中两行 swim 只能择一。P2700 的 append(null) 会产生重载歧义。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>独立验证</h3>
+<p>用 <code>javap -p -classpath build/week-02/review1216/learn 'AnonInnerClassTest$1'</code> 反汇编，看到带外部对象参数的构造器和 eat 方法，未见注释预测的 this$0 字段。不能靠字段名判断 Java 语义。</p>
+<p>在隔离文件中分别编译子类读取父类私有字段、重写 final 方法、缺少父类无参构造调用和 append(null)，四次都按预期编译失败。原源码未被修改。另有 23 个独立例程逐个编译运行，实际输出在对应 output.txt。</p>
+<h3>完整项目</h3>
+<p>空输入正常退出，输入 0 后输入 3 可恢复并退出。试注册时分别输入纯数字、重复用户名和有效用户名，最后注册成功。尝试查询不存在的用户，得到未注册提示。</p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/checks/Check.java">Check.java</a> 用 -ea 实测数值、继承、引用、集合、字符串以及项目对象。10、5、5 加点后首击返回 26，双方剩 190 和 54。恢复至上限后升级为 200/230，生命恰好 10 时技能被拒，分配 19 点抛异常。没有穷举随机对局和交互式验证码。第 145 集四项扩展未见实现。</p>
+<p>原稿的 9 张表、1 张图与正文见<a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/source-map.md">来源表</a>。本次按 课程分集索引 和实际源码核对，未逐集观看视频。</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="episodes"></a>
+<h2>分集、原稿与代码索引</h2>
+<p>以下对应 课程分集索引 的主题。题目经过改编，原项目分类不代表个人学习进度。第 94～95 集衔接上周值传递。第 130～132 集含补充题。第 145 集是待做扩展。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>集数</th>
+<th>主题</th>
+<th>原稿或关联知识</th>
+<th>完整源码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=88">88–89</a></td>
+<td>封装与数据校验</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/01-encapsulation/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/38-Encapsulation/Encapsulation.java">Encapsulation</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=90">90–96</a></td>
+<td>this、构造方法与对象引用</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/02-this-constructor/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/39-Constructor/Constructor.java">Constructor</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=97">97–100</a></td>
+<td>静态字段、工具类与状态共享</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/03-static-tools/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/40-Shared/Shared.java">Shared</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=101">101–103</a></td>
+<td>final 与枚举的使用边界</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/04-final-enum/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/41-Seasons/Seasons.java">Seasons</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=104">104–111</a></td>
+<td>继承、重写与构造顺序</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/05-inheritance/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/42-Parents/Parents.java">Parents</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=112">112–113</a></td>
+<td>哪些成员能继承，哪些能访问</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/06-access-control/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/43-Access/Access.java">Access</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=114">114–116</a></td>
+<td>多态、字段隐藏与安全转型</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/07-polymorphism/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/44-Dispatch/Dispatch.java">Dispatch</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=117">117–120</a></td>
+<td>抽象类与接口的分工</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/08-abstract-interface/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/45-Contract/Contract.java">Contract</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=121">121–124</a></td>
+<td>嵌套类、匿名内部类与 Lambda</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/09-nested-classes/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/46-Nested/Nested.java">Nested</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=125">125</a></td>
+<td>读 API、导包与随机数的范围</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/10-api-random/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/47-Range/Range.java">Range</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=126">126–127</a></td>
+<td>String 的创建、比较与遍历</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/11-string-equality/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/48-Strings/Strings.java">Strings</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=128">128</a></td>
+<td>查找、截取、替换与清理文本</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/12-string-operations/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/49-TextTools/TextTools.java">TextTools</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=129">129–132</a></td>
+<td>StringBuilder 与字符算法</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/13-string-builder/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/50-Builder/Builder.java">Builder</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=130">130</a></td>
+<td>反转、回文和随机打乱</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/13-string-builder/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/51-Palindrome/Palindrome.java">Palindrome</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=131">131</a></td>
+<td>长整数字符串逐位相加</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/13-string-builder/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/52-AddStrings/AddStrings.java">AddStrings</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=132">132</a></td>
+<td>扫描单词与转换字符</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/13-string-builder/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/53-LastWord/LastWord.java">LastWord</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=133">133–134</a></td>
+<td>ArrayList、泛型和删除重载</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/14-array-list/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/54-ListOps/ListOps.java">ListOps</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=134">134</a></td>
+<td>对象集合、按编号查找和批量删除</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/14-array-list/raw.md">补充题</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/55-StudentList/StudentList.java">StudentList</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=135">135–145</a></td>
+<td>综合项目：从主菜单到结算</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/15-project/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/56-RoundTrip/RoundTrip.java">RoundTrip</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146">146</a></td>
+<td>Math、质数与自幂数</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/16-math/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/57-Numbers/Numbers.java">Numbers</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=147">147</a></td>
+<td>数组复制、计时与对象相等</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/17-system-object/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/58-CopyObject/CopyObject.java">CopyObject</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=148">148</a></td>
+<td>包装类、拆箱与字符串解析</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/18-wrappers/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/59-Boxing/Boxing.java">Boxing</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=149">149</a></td>
+<td>大整数与十进制精确计算</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/1-personal-notes/19-big-numbers/raw.md">原稿</a></td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/60-DecimalMath/DecimalMath.java">DecimalMath</a></td>
+</tr>
+</tbody>
+</table></div>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="review"></a>
+<h2>两周学习回顾</h2>
+<p>12.7 的记录从变量、输入开始。Demo15 中的 1 和 10 恰好落在开区间之外，能用它检查需求中的“之间”到底含不含端点。接着用循环和数组管理多项数据，把打印、查找、去重抽成方法。去重后数组长度不变，改变的是有效前缀和元素内容。对象与方法重载也已经在本周出现。</p>
+<p>12.14 的记录把分散的数据放进 Student。同一个对象经历数次变化，从 18 岁、183 cm、60 kg 到 21 岁、185 cm、67 kg。继续看 Person 和三个子类，就能理解为什么同一句 person.work() 会执行不同的实现。跨包练习把继承、访问权限和重写三个问题分开。</p>
+<p>两周最适合连着复现的是 <a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/4-complete-code/examples/30-PassValue/PassValue.java">PassValue</a>、<a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/39-Constructor/Constructor.java">Constructor</a> 和 <a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/examples/56-RoundTrip/RoundTrip.java">RoundTrip</a>。先看数组槽位，再看年龄和角色生命，追踪引用复制后哪个对象被改动。</p>
+<p>项目中，字符串用于录入和比较，集合保存多个用户，枚举列出对手类型。技能消耗和恢复是两步，升级只增加上限。项目可与工具类一起看，但 BigDecimal 和 BigInteger 是单独的数值练习。</p>
+<p><a href="https://github.com/13536309143/java-mes-study/blob/main/week-01_2026.12.7-2026.12.13/2-study-notes/week-01-java-notes.md#checks">第一周勘误</a> · <a href="#checks">第二周勘误</a>。原始材料未提供完整学习时长或逐题验收记录。第 79～84、130～132 集补充了可复现的算法练习。第 145 集扩展仍保留为作业。</p>
+<p class="return"><a href="#toc">返回目录</a></p>
+<a id="course"></a>
+<h2>Java 课程 149 集与项目源码对照</h2>
+<p>想快速读懂游戏，先看第 135 集，再顺着下面的路线追踪一次登录和战斗。每行的集数可打开对应视频。点文件名查看当前项目源码，在 IDEA 里按 Ctrl+G 输入行号。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>学习路线</th>
+<th>读代码时要回答的问题</th>
+<th>相关集数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入口与主菜单</td>
+<td>先找 main，再看输入 1、2、3 后分别执行哪个方法。</td>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=7">7</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20">20</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=41">41</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=49">49</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=69">69</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=135">135</a></td>
+</tr>
+<tr>
+<td>注册与登录</td>
+<td>跟踪一次注册，解释为什么验证码错误不会扣密码机会。</td>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=88">88</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=91">91</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=127">127</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=129">129</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=133">133</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=134">134</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=136">136</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=137">137</a></td>
+</tr>
+<tr>
+<td>角色与血条</td>
+<td>手算 10 / 5 / 5 加点，比较玩家与对手的构造方法。</td>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=14">14</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=37">37</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=95">95</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=102">102</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=104">104</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=109">109</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=117">117</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=138">138</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=139">139</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=140">140</a></td>
+</tr>
+<tr>
+<td>一回合的伤害</td>
+<td>从玩家选择 2 跟到敌人扣血，再回到敌方行动条件。</td>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=23">23</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=33">33</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=46">46</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=50">50</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=108">108</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=114">114</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=115">115</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=141">141</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=142">142</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146">146</a></td>
+</tr>
+<tr>
+<td>胜负与下一场</td>
+<td>追踪 wins 和 round 的作用域，解释为什么第 3 胜会升级。</td>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=15">15</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=29">29</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=48">48</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=76">76</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=143">143</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=144">144</a></td>
+</tr>
+<tr>
+<td>课后与补充</td>
+<td>区分还没做的扩展，以及工具类在游戏里的具体用法。</td>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=145">145</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146">146</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=147">147</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=148">148</a>、<a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=149">149</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读这份表</strong>　直接（85 集）表示本集至少有一个主要知识点在代码中出现。迁移（39 集）表示同样的解题思路能用到游戏，原题和实现可能不同。未用（16 集）表示当前没有对应功能。环境（9 集）涵盖导学、配置和运行原理。每集只选一个主要分类。</p>
+<p>依据 B 站 149 集分集标题、部分视频的课件与代码画面，以及本地 7 个 Java 文件和启动脚本整理。没有逐集完整观看。源码位置按 2026-12-16 的本地版本标注，修改文件后行号可能变化。</p>
+<h3>课程索引 01</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=1">1 · 阿玮寄语</a></td>
+<td>课程导学与学习目标</td>
+<td>环境 · 启动</td>
+<td>先跑通一局，再按“输入、状态变化、输出”复述发生了什么。导学没有单独的业务代码。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>程序运行与源码定位（2–11）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=2">2 · 初始Java</a></td>
+<td>Java 程序和运行入口</td>
+<td>环境 · 启动</td>
+<td>先找到 App 类。运行 main 后，程序会创建输入对象，进入登录菜单。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 8–12</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=3">3 · JDK的下载和安装</a></td>
+<td>JDK、编译器和运行时</td>
+<td>环境 · 启动</td>
+<td>JDK 提供 javac 和 java。脚本先检查电脑上能否找到编译器。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/run.cmd">启动游戏.cmd</a> 5–9</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=4">4 · 环境变量</a></td>
+<td>命令搜索路径 PATH</td>
+<td>环境 · 启动</td>
+<td>理解为什么在项目目录里也能执行 javac。脚本临时把 JDK 的 bin 目录放到 PATH 前面。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/run.cmd">启动游戏.cmd</a> 5–8</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=5">5 · JDK配置到环境变量</a></td>
+<td>配置并验证 JAVA_HOME</td>
+<td>环境 · 启动</td>
+<td>先找这台电脑上 IDEA 安装的 JDK，再尝试 JAVA_HOME 和原有 PATH。换电脑时先检查这几行。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/run.cmd">启动游戏.cmd</a> 5–11</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=6">6 · IDEA的下载和安装</a></td>
+<td>IDEA、项目与 SDK</td>
+<td>环境 · 启动</td>
+<td>打开 test 项目，确认项目 SDK，运行 App.main 或选择“文字格斗游戏”配置。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 8–12</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=7">7 · HelloWorld</a></td>
+<td>main 入口与控制台输出</td>
+<td>直接 · 启动</td>
+<td>从打印一行扩展到打印主菜单。println 换行，print 让光标留在输入提示后面。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 8–15<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 19–27</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=8">8 · IDEA的基本设置和AI插件安装</a></td>
+<td>IDE 设置、编码与辅助工具</td>
+<td>环境 · 启动</td>
+<td>中文和血条依赖正确的字符编码。脚本指定 UTF-8，启动游戏不依赖 AI 插件。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/run.cmd">启动游戏.cmd</a> 4–11</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=9">9 · 注释</a></td>
+<td>注释解释规则和意图</td>
+<td>直接 · 回合</td>
+<td>读伤害公式前的注释，理解为何要保留 1 点伤害。再看防御状态何时清除。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 51–56<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 47–50</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=10">10 · 解释HelloWorld-关键字</a></td>
+<td>类声明、关键字、main 方法签名</td>
+<td>直接 · 启动</td>
+<td>在入口辨认 public、class、static、void。main 可以由 JVM 调用，无需先创建 App 对象。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 8–12</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=11">11 · AI时代下正确的学习方法</a></td>
+<td>借助 AI 学习和验证程序</td>
+<td>环境 · 启动</td>
+<td>练习时先预测“生命恰好为 10 能否用技能”，再读代码验证。这里是学习建议。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>变量与运算符（12–35）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=12">12 · 字面量</a></td>
+<td>整数字面量、字符串字面量</td>
+<td>直接 · 角色</td>
+<td>20 是可分配点数，10 是技能消耗。加点不合法时的提示文字也是字面量。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 4–10</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=13">13 · 变量</a></td>
+<td>变量声明、初始化与更新</td>
+<td>直接 · 结算</td>
+<td>wins 从 0 开始，每赢一场加 1。它定义在场次循环外，所以换对手时仍保留。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–21<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=14">14 · 变量练习-街头霸王</a></td>
+<td>用变量计算攻击、防御与剩余生命</td>
+<td>迁移 · 角色</td>
+<td>把两个角色各自的变量放进对象。先用攻击、倍率和对手防御算伤害，再从对手生命中扣除。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–9<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–37</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=15">15 · 变量的注意事项</a></td>
+<td>变量作用域和生命周期</td>
+<td>直接 · 回合</td>
+<td>比较 wins 和 round。胜场属于本局，回合数在每次进入 fight 时重新从 1 计起。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–21<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–78</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=16">16 · 计算机的存储规则</a></td>
+<td>数据表示、字符与编码</td>
+<td>迁移 · 启动</td>
+<td>可结合血条字符理解源码如何编码和显示。游戏没有手动实现二进制编码转换。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/run.cmd">启动游戏.cmd</a> 4–11<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 67–70</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=17">17 · 数据类型</a></td>
+<td>基本类型和引用类型</td>
+<td>直接 · 角色</td>
+<td>hp 用 int，defending 用 boolean，名字用 String。敌人类型 type 是指向枚举值的引用。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–9<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 25–26</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=18">18 · 数据类型练习-计算BMI</a></td>
+<td>根据公式选择数值类型</td>
+<td>迁移 · 角色</td>
+<td>BMI 练习要考虑小数，游戏的初始生命和攻击用整数公式计算。比较两者何时能接受取整。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 7–10</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=19">19 · 标识符</a></td>
+<td>标识符与命名习惯</td>
+<td>直接 · 角色</td>
+<td>对比类名 HeroCharacter、方法名 healthBar、常量名 SKILL_COST。名称能提示它们各自的用途。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 3–8<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 67–70</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20">20 · 键盘录入</a></td>
+<td>Scanner 与键盘录入</td>
+<td>直接 · 启动</td>
+<td>main 只创建一个 Scanner，传进登录模块。菜单通过 nextLine 读取整行。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 9–11<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 25–29</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=21">21 · 键盘录入练习-两数之和</a></td>
+<td>多次输入与计算</td>
+<td>迁移 · 角色</td>
+<td>把“读两个数再相加”迁移到加点。读取生命和攻击后，从总点数中依次扣掉它们。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 48–53</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=22">22 · 键盘录入练习-BMI</a></td>
+<td>输入、公式计算与结果验证</td>
+<td>迁移 · 角色</td>
+<td>对照 BMI 的处理过程。输入 10、5、5，按属性公式应得到 200 生命、20 攻击、5 防御。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 44–53<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 7–9</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=23">23 · 算数运算符</a></td>
+<td>加减乘除、取余与整数除法</td>
+<td>直接 · 回合</td>
+<td>伤害按攻击乘倍率再除以 100。wins % 3 等于 0 时触发成长，两个地方的除法用途不同。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=24">24 · 运算符练习-数值拆分</a></td>
+<td>整除和取余拆分数值</td>
+<td>迁移 · 结算</td>
+<td>数位拆分常用 % 10。游戏用 % 3 判断是否满三胜，没有拆出数字的各位。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=25">25 · 运算符练习-时间转换</a></td>
+<td>时间单位换算与余数</td>
+<td>未用 · 结算</td>
+<td>当前只统计胜场，没有计时。可加一项练习，把总秒数按除以 60 的商和余数显示成分、秒。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=26">26 · 类型转换</a></td>
+<td>自动类型提升和强制转换</td>
+<td>迁移 · 回合</td>
+<td>伤害公式中各项都是 int，结果会截去小数。parseInt 是解析文本，与数值类型的强制转换不同。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–54<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 59–64</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=27">27 · 字符运算</a></td>
+<td>char 与数值运算</td>
+<td>迁移 · 登录</td>
+<td>验证码从字符串按下标取字符，随后追加到构建器。没有使用字符编码加减来生成字母。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–105</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=28">28 · 字符串拼接操作</a></td>
+<td>加号拼接字符串与对象</td>
+<td>直接 · 角色</td>
+<td>打印“我方”加角色时会取得角色的字符串表示。观察数字如何和中文属性名拼成一行。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 73–76<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 22–24</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=29">29 · 自增自减运算符</a></td>
+<td>前后缀自增与自减</td>
+<td>直接 · 结算</td>
+<td>wins++ 记录胜利，attemptsLeft-- 记录输错密码。打印 round++ 时本次先显示旧值再递增。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–34<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–78<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 35–40</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=30">30 · 赋值运算符</a></td>
+<td>简单赋值和复合赋值</td>
+<td>直接 · 角色</td>
+<td>升级用 += 增加三项属性，加点用 -= 扣掉已分配的攻击点。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 45–49<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 48–52</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=31">31 · 关系运算符</a></td>
+<td>关系运算与布尔结果</td>
+<td>直接 · 回合</td>
+<td>存活只要求 hp 大于 0，技能要求生命大于 10。因此剩 10 点仍能普攻，但不能放技能。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 14–16<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 31–33</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=32">32 · 逻辑运算符</a></td>
+<td>与、或、非组合条件</td>
+<td>直接 · 回合</td>
+<td>选择 2 或 3，同时生命不足，才要求重选。选择 1 不受技能门槛影响。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 98–104</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=33">33 · 短路逻辑运算符</a></td>
+<td>短路求值与条件顺序</td>
+<td>直接 · 回合</td>
+<td>我方已倒下时，循环条件不再检查敌方。普攻时也不会求值右侧的技能资格判断。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 77–82<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 100–103</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=34">34 · 三元运算符</a></td>
+<td>三元表达式按条件取值</td>
+<td>直接 · 回合</td>
+<td>防御中返回减半后的伤害，否则返回原伤害。另一个例子是按 useSkill 选择行动名称。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–45<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 84–87</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=35">35 · 运算符的优先级</a></td>
+<td>运算顺序和括号</td>
+<td>直接 · 回合</td>
+<td>攻击 20、倍率 180、防御 8 时伤害为 28。把 180 / 100 提前算会因整数除法得到错误结果。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–54<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 100–103</td>
+</tr>
+</tbody>
+</table></div>
+<h3>判断、选择与循环（36–55）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=36">36 · if的第一种格式</a></td>
+<td>单分支 if</td>
+<td>直接 · 结算</td>
+<td>胜场能被 3 整除才调用 levelUp。赢第 2 场时，程序直接跳过升级代码。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–37</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=37">37 · 练习：游戏血条计算</a></td>
+<td>扣血、回血和生命上下限</td>
+<td>直接 · 角色</td>
+<td>课堂用 if 把生命限制在 0 到 200。本版用 Math.max 和 Math.min 把生命限制在 0 到 maxHp，再把比例换成 20 格血条。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–42<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 67–70</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=38">38 · if语句的细节</a></td>
+<td>if 控制的语句范围</td>
+<td>直接 · 回合</td>
+<td>敌人倒下就立即 break。后面的敌方行动只有在敌人存活时才会执行。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 81–85</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=39">39 · if的第二种格式和练习</a></td>
+<td>if / else 二选一</td>
+<td>直接 · 回合</td>
+<td>伤害为 0 时提示对手进入防御姿态，否则打印行动和伤害。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 84–91</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=40">40 · if的第三种格式和多个经典案例</a></td>
+<td>if / else if / else 与分支顺序</td>
+<td>直接 · 注册</td>
+<td>先验证用户名格式，再查重，两项通过才跳出输入循环。顺序决定先看到哪条提示。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 65–76</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=41">41 · switch语句</a></td>
+<td>switch 按选项分发</td>
+<td>直接 · 启动</td>
+<td>输入 1 登录、2 注册、3 返回并退出。其他输入走 default，重新显示菜单。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 25–41</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=42">42 · switch的其他知识点</a></td>
+<td>箭头分支和 switch 表达式</td>
+<td>直接 · 回合</td>
+<td>对比菜单执行动作和敌方返回伤害。刺客分支要执行多条语句，用 yield 交回结果。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 51–62<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 28–40</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=43">43 · for循环</a></td>
+<td>for 的初值、条件、更新</td>
+<td>直接 · 登录</td>
+<td>从 i = 0 开始，只要 i 小于 4 就追加一个字母。循环结束再插入数字。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–105</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=44">44 · for的4道基本练习</a></td>
+<td>确定循环边界、累加与计数</td>
+<td>迁移 · 登录</td>
+<td>把固定次数练习用到验证码。若想改为 5 个字母加 1 个数字，要同时把插入位置的上界从 5 改到 6。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 99–104</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=45">45 · for的3道算法题</a></td>
+<td>区间条件统计、数列递推</td>
+<td>迁移 · 结算</td>
+<td>对照循环里更新状态的思路。游戏只累计胜场并按余数触发升级，没有计算斐波那契数列。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–38</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=46">46 · while循环</a></td>
+<td>条件控制的 while 循环</td>
+<td>直接 · 回合</td>
+<td>回合次数事先未知。双方都活着才进入下一轮，玩家先行动。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–85</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=47">47 · while的3道算法题</a></td>
+<td>按条件反复更新数值、控制终止</td>
+<td>迁移 · 回合</td>
+<td>将练习中“每轮改变一个量”的思路迁移到剩余生命。确认每次受击后是否仍能继续。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–92<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–37</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=48">48 · dowhile循环</a></td>
+<td>do-while 先执行再判断</td>
+<td>直接 · 结算</td>
+<td>登录后至少打一次。赢了才询问是否继续，输了直接 break 进入总胜场结算。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–28<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–41</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=49">49 · 无限循环</a></td>
+<td>无限循环的出口</td>
+<td>直接 · 启动</td>
+<td>while (true) 反复显示菜单。选择 3 时 return 结束 start，主程序随之结束。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 25–42</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=50">50 · break关键字和综合练习</a></td>
+<td>break 退出最近一层循环</td>
+<td>直接 · 回合</td>
+<td>击败对手时退出回合循环，我方失败时退出场次循环。两个 break 退出的范围不同。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 77–85<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 26–29</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=51">51 · continue关键字和综合练习</a></td>
+<td>continue 跳过本轮余下步骤</td>
+<td>直接 · 回合</td>
+<td>生命不足或选项非法时回到输入提示，不让对手白白获得一次行动。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 98–115</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=52">52 · 练习：猜数字小游戏</a></td>
+<td>随机目标、输入反馈与重试</td>
+<td>迁移 · 登录</td>
+<td>猜数和验证码都要生成随机值再比较。验证码输错后会重新生成，用户不需要猜大小关系。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–105<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 123–130</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=53">53 · 循环嵌套</a></td>
+<td>双层循环与内外层退出条件</td>
+<td>直接 · 登录</td>
+<td>外层控制密码机会，内层重试验证码。内层 break 只代表验证码通过，还要校验密码。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 118–135</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=54">54 · 练习：打印多个复杂图形</a></td>
+<td>按位置重复输出字符</td>
+<td>迁移 · 角色</td>
+<td>图形题按行列组织输出。这里把血条看作一行图形，用 repeat 拼出填充区与空白区。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 67–71</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=55">55 · 练习：打印九九乘法表</a></td>
+<td>嵌套循环、三角形边界和格式化</td>
+<td>未用 · 回合</td>
+<td>游戏只按回合逐行输出，没有九九乘法表。可练习打印一张攻击与防御组合的伤害表。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>数组（56–68）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=56">56 · 什么是数组？</a></td>
+<td>数组存放同类元素</td>
+<td>直接 · 角色</td>
+<td>Type.values() 返回 Type 数组。它列出的是敌人种类，每场再按选中类型创建一个敌人对象。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=57">57 · 数组的学习内容</a></td>
+<td>数组类型、长度与下标</td>
+<td>直接 · 角色</td>
+<td>分清 types、types.length、types[i]，分别表示整组类型、种类数量和选中的一个类型。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=58">58 · 数组的静态初始化</a></td>
+<td>静态初始化和固定元素</td>
+<td>迁移 · 角色</td>
+<td>四种敌人写在枚举声明中。数组由 values() 返回，源码没有手写数组初始化列表。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 6–10<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=59">59 · 数组中元素的访问</a></td>
+<td>用下标访问数组元素</td>
+<td>直接 · 角色</td>
+<td>nextInt(types.length) 返回合法下标。四种类型对应下标 0 到 3。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=60">60 · 数组的遍历</a></td>
+<td>按顺序访问每个元素</td>
+<td>迁移 · 登录</td>
+<td>查用户时遍历的是 ArrayList。敌人类型数组只随机取一个元素，没有逐个遍历。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 45–51<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=61">61 · 数组的动态初始化</a></td>
+<td>按长度创建数组及元素默认值</td>
+<td>未用 · 结算</td>
+<td>游戏没有用 new int[n] 存每场成绩。可练习用固定长度数组记录最近五场的回合数。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=62">62 · 数组的常见问题</a></td>
+<td>数组下标越界与有效范围</td>
+<td>直接 · 角色</td>
+<td>数组长度本身不能作为下标。用长度作 nextInt 的排他上界，可以避免抽到下标 4。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=63">63 · 练习1：查找数据</a></td>
+<td>线性查找和未找到的返回值</td>
+<td>迁移 · 登录</td>
+<td>将数组查找迁移到用户列表。找到就返回 User，找完仍没有就返回 null。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 45–52</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=64">64 · 练习2：数组中的最大值</a></td>
+<td>维护当前最大值</td>
+<td>未用 · 结算</td>
+<td>没有一组历史胜场供遍历。maxHp 是生命上限，不是遍历数组找出的最高分。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=65">65 · 练习3：打乱数组中的数据</a></td>
+<td>随机下标与交换元素</td>
+<td>迁移 · 角色</td>
+<td>当前只抽一个敌人，不改动数组顺序。若希望四种敌人轮流出场且一轮内不重复，才需要洗牌。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=66">66 · 练习4：去除重复元素</a></td>
+<td>重复检测与去重</td>
+<td>迁移 · 注册</td>
+<td>注册前阻止同名账号，生成编号时避开已有 ID。这里是新增前检查，没有清洗已有数组。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 69–74<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 54–59</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=67">67 · 练习5：快慢指针</a></td>
+<td>快慢指针与原地压缩</td>
+<td>未用 · 注册</td>
+<td>当前用户列表不删除元素，也不用两个指针压缩数据。可以单独用一组重复编号练习去重。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=68">68 · 数组的作业（作业要交哦）</a></td>
+<td>两数之和、有序数组合并、查找插入位置</td>
+<td>未用 · 结算</td>
+<td>这三道作业没有对应功能。如果增加两个有序排行榜的合并，可以练习第二题。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>方法（69–73）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=69">69 · 什么是方法？</a></td>
+<td>方法封装一项行为</td>
+<td>直接 · 回合</td>
+<td>isAlive 返回能否行动，takeDamage 改变生命，heal 返回实际恢复值。对比每个方法的职责。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 31–42</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=70">70 · 三道方法练习</a></td>
+<td>用方法封装判断、遍历与输出</td>
+<td>迁移 · 回合</td>
+<td>对照练习中的方法设计。canUseSkill 返回布尔值，healthBar 返回字符串，界面决定如何显示。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 14–21<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 67–70</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=71">71 · 定义方法的小诀窍（重要）</a></td>
+<td>按输入和结果设计参数、返回值</td>
+<td>直接 · 角色</td>
+<td>readPoints 接收属性名、上下界、默认值，返回一个合法整数。三个属性共用一个方法。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 48–53<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 56–64</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=72">72 · 方法的重载和总结</a></td>
+<td>同名不同参数的重载</td>
+<td>直接 · 登录</td>
+<td>append 和 insert 在 JDK 中各有多种参数版本。观察这里如何根据 char 和 int 选中各自的重载。子类覆盖 reduceDamage 则属于重写。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 99–105<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–45</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=73">73 · 方法的作业（作业要交哦）</a></td>
+<td>评分、班级统计、运费计算中的方法拆分</td>
+<td>迁移 · 结算</td>
+<td>沿用把一项业务拆成小方法的思路，把回血、升级、询问是否继续分开。当前没有计算平均成绩或运费。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–42<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 30–36</td>
+</tr>
+</tbody>
+</table></div>
+<h3>运行机制与内存（74–78）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=74">74 · Java的运行机制</a></td>
+<td>源码编译、字节码与 JVM</td>
+<td>环境 · 启动</td>
+<td>脚本用 javac 编译到 out/text-game，再用 java 按类名运行 com.itheima.App。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/run.cmd">启动游戏.cmd</a> 8–12<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 8–12</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=75">75 · 内存和内存地址</a></td>
+<td>引用、对象身份与空引用</td>
+<td>迁移 · 登录</td>
+<td>findUser 返回找到的对象引用。返回 null 时要先处理，不能直接调用 isLocked。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 45–51<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 112–118</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=76">76 · 变量和方法的内存分配</a></td>
+<td>方法调用、局部变量与栈帧</td>
+<td>迁移 · 结算</td>
+<td>start 调用 fight，fight 又调用 playerTurn。每次 fight 返回后，本场的 round 不再保留。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–82</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=77">77 · 数组的内存分配</a></td>
+<td>数组引用与数组中的元素</td>
+<td>迁移 · 角色</td>
+<td>types 指向一个数组，数组元素指向枚举常量。new EnemyCharacter 创建的是本场对手。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=78">78 · 数组在方法中传递</a></td>
+<td>引用类型参数按值传递</td>
+<td>迁移 · 回合</td>
+<td>本版传递的是角色对象。方法接收引用的副本，修改目标对象的生命后，调用方能观察到变化。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–82<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56</td>
+</tr>
+</tbody>
+</table></div>
+<h3>算法训练（79–84）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=79">79 · 删除数据</a></td>
+<td>删除指定数据、保留有效元素</td>
+<td>未用 · 注册</td>
+<td>当前账号只能添加和查询。输错三次会锁定，用户对象仍在集合里，不会被删除。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=80">80 · 红包问题</a></td>
+<td>红包分配中的总额和剩余量</td>
+<td>迁移 · 角色</td>
+<td>分配 20 点属性也要维护剩余总量，最后一项用完余额。这里由玩家分配，并不随机发红包。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 48–53</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=81">81 · 二路归并找中位数</a></td>
+<td>两个有序数组归并、奇偶长度与中位数</td>
+<td>未用 · 结算</td>
+<td>游戏没有保存两组有序战绩。若将来比较两轮挑战的回合数，可练习合并后找中位数。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=82">82 · 多数据统计</a></td>
+<td>用下标分类计数、统计票数</td>
+<td>迁移 · 结算</td>
+<td>当前只用 wins 统计总胜场。可将投票统计思路迁移为按四种敌人分别统计获胜次数。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 19–21<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 31–34</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=83">83 · 接雨水</a></td>
+<td>用左右边界计算各位置的积水量</td>
+<td>未用 · 回合</td>
+<td>当前血量限制只需比较当前值和上下限，不需要找一组高度的左右边界。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=84">84 · 大乐透</a></td>
+<td>随机选数、不重复约束和结果核对</td>
+<td>迁移 · 角色</td>
+<td>游戏也随机抽取，但两场可以遇到相同对手。若要同一轮不重复，抽取后就需记录选过的类型。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36</td>
+</tr>
+</tbody>
+</table></div>
+<h3>面向对象基础（85–93）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=85">85 · 什么是面向对象？</a></td>
+<td>按对象划分状态与行为</td>
+<td>直接 · 角色</td>
+<td>User 管账号和登录机会，Character 管生命与伤害。登录名可作为角色名，密码无需传入战斗。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 3–12<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–16</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=86">86 · 类和对象</a></td>
+<td>类是模板，对象是一次创建的实例</td>
+<td>直接 · 角色</td>
+<td>每局创建一名玩家，每场创建一个对手。胜利后玩家保留当前生命，对手换成新对象。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 44–53</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=87">87 · 面向对象中的小细节</a></td>
+<td>成员变量与局部变量、对象方法</td>
+<td>直接 · 角色</td>
+<td>hp 属于角色，before 只在 heal 内使用。保存旧值才能算出实际恢复量。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 5–16<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 39–43</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=88">88 · 面向对象中数据安全的问题</a></td>
+<td>封装字段，通过行为维护状态</td>
+<td>直接 · 登录</td>
+<td>attemptsLeft 是私有字段。界面只调用 checkPassword，扣次数和成功重置由 User 完成。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 3–7<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 27–41</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=89">89 · 数据安全的练习：学生</a></td>
+<td>用私有属性和受控方法保护数据</td>
+<td>迁移 · 角色</td>
+<td>像保护学生属性一样限制生命的修改。外部可读取 hp，变更则通过扣血或治疗方法。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 19–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–43</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=90">90 · 就近原则和this关键字</a></td>
+<td>同名参数与 this</td>
+<td>直接 · 注册</td>
+<td>this.username 表示当前对象的字段，等号右边的 username 是调用构造方法时传入的值。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 9–13</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=91">91 · 构造方法</a></td>
+<td>构造方法初始化新对象</td>
+<td>直接 · 注册</td>
+<td>注册时把新编号、用户名和密码交给 User 构造方法，初始化完成后才加入列表。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 91–93<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 9–13</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=92">92 · 构造方法的注意事项</a></td>
+<td>有参构造、默认构造和参数要求</td>
+<td>直接 · 角色</td>
+<td>HeroCharacter 已声明有参构造。不能直接 new HeroCharacter()，需要提供名字和三项点数。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 7–12<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 48–53</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=93">93 · 面向对象小结</a></td>
+<td>从建模到创建对象、调用方法</td>
+<td>直接 · 角色</td>
+<td>跟踪一局中创建玩家、创建对手、进入 fight 的顺序。技能资格判断留在玩家类中。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 14–21</td>
+</tr>
+</tbody>
+</table></div>
+<h3>对象与内存（94–96）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=94">94 · Java中对象的内存分配</a></td>
+<td>对象分配与引用的生命周期</td>
+<td>迁移 · 角色</td>
+<td>hero 在场次循环外创建，enemy 在循环内重新创建。用这两行画图解释为什么换敌人不会重置玩家。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 28–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=95">95 · 对象在方法中进行传递</a></td>
+<td>对象引用按值传递，方法可修改对象</td>
+<td>直接 · 回合</td>
+<td>同一个敌人先后传给 fight、strongHit 和 strike。最后调用 takeDamage，外层读到的生命也随之变化。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–82<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 18–22<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=96">96 · this关键字的本质</a></td>
+<td>this 指向正在初始化或调用方法的对象</td>
+<td>直接 · 角色</td>
+<td>创建两个用户时，同一段 this.id 赋值会分别作用于两个对象。角色的生命也各自独立。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 11–16<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 9–13</td>
+</tr>
+</tbody>
+</table></div>
+<h3>static、final 与枚举（97–103）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=97">97 · static修饰成员变量</a></td>
+<td>static 类字段与实例字段</td>
+<td>直接 · 角色</td>
+<td>POINTS 和 SKILL_COST 由类提供，所有玩家共用规则。每个角色的 hp 则独立变化。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 3–8<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 48–49</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=98">98 · static静态变量的内存图</a></td>
+<td>静态数据与对象数据的归属</td>
+<td>迁移 · 角色</td>
+<td>画两名玩家时，各画一份生命值，点数规则只需标一份。静态常量不属于某一局的玩家。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 3–5<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 5–9</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=99">99 · static修饰成员方法（工具类）</a></td>
+<td>静态方法与类名调用</td>
+<td>直接 · 角色</td>
+<td>无需预先拥有敌人对象，就能调用 EnemyCharacter.randomOpponent 创建对手。这是静态工厂方法。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 19–22</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=100">100 · static关键字的注意事项</a></td>
+<td>静态上下文与实例上下文</td>
+<td>直接 · 角色</td>
+<td>生成对手要传入随机数生成器和胜场。getSkill 读取当前敌人的 type，必须有具体对象。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–39</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=101">101 · final关键字</a></td>
+<td>final 限制重新赋值</td>
+<td>直接 · 登录</td>
+<td>users 的引用不能改指向另一张表，仍然可以 add 新用户。技能消耗则是不可重新赋值的整数常量。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 9–16<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 91–93<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 4–5</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=102">102 · 枚举</a></td>
+<td>枚举描述有限的备选项</td>
+<td>直接 · 角色</td>
+<td>把战士、刺客、坦克、法师列成 Type，每一项附带初始生命、攻击、防御和技能名。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 5–14</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=103">103 · 枚举的注意事项</a></td>
+<td>枚举字段、构造、values 与分支</td>
+<td>直接 · 角色</td>
+<td>values 获取候选类型，switch 按枚举分派技能。要新增一种敌人，除了填属性还要补全行动分支。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 12–22<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 33–36<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 51–62</td>
+</tr>
+</tbody>
+</table></div>
+<h3>继承、多态与抽象（104–124）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=104">104 · 什么是继承？</a></td>
+<td>extends 继承与代码复用</td>
+<td>直接 · 角色</td>
+<td>玩家和敌人都属于 Character，因此不必分别实现生命、攻击、防御和血条。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–11<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 3–8<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 5–10</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=105">105 · 如何设计一个复杂的继承结构</a></td>
+<td>提取共同父类、分配子类职责</td>
+<td>直接 · 角色</td>
+<td>共同的扣血和回复放在父类。玩家技能消耗和敌人随机行动规则在各自子类中实现。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 31–43<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 14–21<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 47–53</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=106">106 · 继承的特点</a></td>
+<td>单继承与同级子类</td>
+<td>直接 · 角色</td>
+<td>两个子类都只直接继承 Character。敌人可以使用父类普攻，但不会因此获得玩家的强力一击。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 3–8<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 5–10<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–9</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=107">107 · 继承中成员变量的特点</a></td>
+<td>继承层次中的字段访问</td>
+<td>直接 · 角色</td>
+<td>hp 在父类中私有，子类用 getHp 取值。子类不再声明一份同名生命值。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–9<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 23–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 14–16</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=108">108 · 继承中成员方法的特点</a></td>
+<td>继承已有方法与重写特定行为</td>
+<td>直接 · 回合</td>
+<td>双方复用 normalAttack。只有敌人根据防御姿态重写 reduceDamage，父类默认返回原伤害。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–64<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–45</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=109">109 · 继承中构造方法的特点</a></td>
+<td>super 调用父类构造方法</td>
+<td>直接 · 角色</td>
+<td>玩家把加点换算为属性，敌人把胜场换算为难度。两者都让父类完成基础字段赋值。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 7–12<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 28–31<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 11–17</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=110">110 · 带有继承结构的标准javabean类</a></td>
+<td>继承结构中的构造器和访问方法</td>
+<td>迁移 · 角色</td>
+<td>可对照课程中的 JavaBean 写法。本版通过有参构造和行为方法维护规则，没有为每个字段开放 setter。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 11–29<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 7–12</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=111">111 · 继承的作业</a></td>
+<td>继承作业中的通用规则和差异化计算</td>
+<td>迁移 · 回合</td>
+<td>运费题让不同运输方式调整基础费用。在游戏中可对照坦克对基础伤害的特殊处理。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–45<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 59–61</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=112">112 · 子类到底能继承父类的哪些内容？</a></td>
+<td>构造器、私有字段和可访问的方法</td>
+<td>直接 · 角色</td>
+<td>子类通过 super 调用父类构造器，不能继承构造器。它可调用 takeDamage，但不能直接写父类私有 hp。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 7–21<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 11–16<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–37</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=113">113 · Java中的权限修饰符</a></td>
+<td>public、protected、包访问、private</td>
+<td>直接 · 角色</td>
+<td>界面可以调用公开的 levelUp。它内部调用受保护的 grow，ui 包里的界面不能直接改父类私有字段。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 5–11<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–45<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 30–35</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=114">114 · 什么是多态？</a></td>
+<td>父类形参接收子类对象、动态分派</td>
+<td>直接 · 回合</td>
+<td>target 声明为 Character。传入敌人时，target.reduceDamage 会执行 EnemyCharacter 的重写版本。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–45</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=115">115 · 多态调用成员的特点和弊端以及解决方案</a></td>
+<td>编译时能调用什么、运行时执行哪个实现</td>
+<td>直接 · 回合</td>
+<td>父类形参能调用 reduceDamage，不能直接调用玩家独有的 strongHit。本版通过具体类型参数调用专属技能，没有向下转型。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–60<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–45<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 18–22</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=116">116 · 多态的综合练习</a></td>
+<td>用父类形参统一处理不同子类</td>
+<td>迁移 · 回合</td>
+<td>课程用不同交通工具练习多态。游戏让普攻接收 Character，玩家和敌人都能作为目标。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 63–65<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 47–52</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=117">117 · 抽象类和抽象方法</a></td>
+<td>抽象类与抽象方法的区别</td>
+<td>直接 · 角色</td>
+<td>Character 声明为 abstract，不能直接实例化。它的现有方法都有实现，抽象类可以不声明抽象方法。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–11<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 59–65</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=118">118 · 接口和接口中的成员？</a></td>
+<td>接口定义一组行为约定</td>
+<td>未用 · 角色</td>
+<td>游戏没有自定义技能接口。可尝试把各技能的调用约定抽成接口，比较和当前 switch 的差别。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=119">119 · 接口和抽象类的综合案例</a></td>
+<td>运动员与教练案例中的共性和额外能力</td>
+<td>迁移 · 角色</td>
+<td>角色的共性已经抽到 Character。现有敌方技能用枚举分支管理，没有把跨类型能力组合成接口。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–11<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 47–62</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=120">120 · 接口在JDK8和9的新特性</a></td>
+<td>接口默认方法、静态方法和私有方法</td>
+<td>未用 · 角色</td>
+<td>项目没有自定义接口。randomOpponent 是类的静态方法，不能拿它当作接口静态方法的例子。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=121">121 · 内部类</a></td>
+<td>类的嵌套与作用范围</td>
+<td>迁移 · 角色</td>
+<td>Type 写在 EnemyCharacter 内，适合观察嵌套类型。成员枚举隐式为静态，不需要先创建一个敌人实例。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 5–14</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=122">122 · 成员内部类</a></td>
+<td>非静态成员内部类与外围实例</td>
+<td>未用 · 角色</td>
+<td>本版没有依附某个外部实例的成员内部类。嵌套的 Type 枚举与这种内部类不同。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=123">123 · 静态内部类和匿名内部类</a></td>
+<td>静态嵌套类型、匿名内部类</td>
+<td>迁移 · 角色</td>
+<td>Type 可通过外部类名访问，性质接近静态嵌套类。代码没有手写静态嵌套普通类或匿名内部类。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 5–22</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=124">124 · 匿名内部类</a></td>
+<td>匿名内部类的一次性实现</td>
+<td>未用 · 登录</td>
+<td>编号查重中的 user -&gt; ... 是 Lambda 表达式。当前没有使用 new 接口名(){...} 这种匿名内部类写法。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>字符串与集合（125–134）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=125">125 · API和API帮助文档</a></td>
+<td>查 API 的参数、返回值和边界</td>
+<td>迁移 · 登录</td>
+<td>以 nextInt(bound) 为例，查清上界不包含在结果内，就能解释为何四个字母需要五个数字插入位置。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–105</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=126">126 · 字符串的概述</a></td>
+<td>String 保存文本、不可变字符串</td>
+<td>直接 · 注册</td>
+<td>账号和密码用 String 表示。trim 返回处理后的字符串，读取密码时保留原始输入。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 64–72<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 4–7</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=127">127 · 字符串的比较、遍历和两个小练习</a></td>
+<td>字符串相等、按下标取字符、登录校验</td>
+<td>直接 · 登录</td>
+<td>用户名用 equals 精确比较，验证码用 equalsIgnoreCase 忽略大小写。charAt 取候选字母。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 45–49<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–105<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 123–131</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=128">128 · 字符串的截取、替换和其他常见方法</a></td>
+<td>字符串处理、判空与格式校验</td>
+<td>直接 · 注册</td>
+<td>本版直接用 trim、isEmpty 和 matches 检查输入。没有用 substring 或 replace 来截取、替换用户名。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 66–74<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 78–84</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=129">129 · StringBuilder</a></td>
+<td>StringBuilder 的追加、插入与转为字符串</td>
+<td>直接 · 登录</td>
+<td>先 append 四个随机字母，再把一个数字 insert 到五个位置之一，最后 toString 得到五位验证码。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–106</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=130">130 · 字符串的四个算法小练习</a></td>
+<td>反转、字符扫描、截取和随机打乱</td>
+<td>迁移 · 登录</td>
+<td>验证码也涉及字符下标和随机位置。这里插入数字，没有像打乱字符串练习那样交换已有字符。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–105</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=131">131 · 算法练习-字符串计算（难）</a></td>
+<td>长整数字符串逐位相加与进位</td>
+<td>未用 · 角色</td>
+<td>加点输入只需转成范围很小的 int。超长数字会被判为非法输入，不用模拟大整数加法。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=132">132 · 字符串的作业</a></td>
+<td>字符串作业中的单词长度、字符处理与转换</td>
+<td>迁移 · 注册</td>
+<td>可借逐个判断字符的思路重写用户名校验。当前通过正则约束字母、数字和长度，没有实现单词统计。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 69–72<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 81–87</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=133">133 · ArrayList集合</a></td>
+<td>ArrayList 的泛型、创建与添加</td>
+<td>直接 · 注册</td>
+<td>用 ArrayList<User> 保存对象。启动时加入演示用户，注册通过后再 add 一个用户，关闭程序后数据清空。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 9–16<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 91–94</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=134">134 · ArrayList练习</a></td>
+<td>遍历对象集合、按字段查找</td>
+<td>直接 · 登录</td>
+<td>课堂按编号找学生，本版按用户名找 User。找到后直接返回对象，未找到则返回 null。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 45–51<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 112–116</td>
+</tr>
+</tbody>
+</table></div>
+<h3>文字格斗项目（135–145）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=135">135 · 项目介绍和主页面搭建</a></td>
+<td>项目入口、循环菜单和功能分发</td>
+<td>直接 · 启动</td>
+<td>从 main 进入 Login.start。登录成功才启动战斗，选择注册完成后会回到菜单。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 8–12<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 19–42</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=136">136 · 用户类和注册的业务</a></td>
+<td>用户建模、校验、查重、保存</td>
+<td>直接 · 注册</td>
+<td>用户名 3～16 位且不能纯数字，密码 3～8 位且兼有字母和数字。两次输入一致才生成编号并保存。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 3–13<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 54–61<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 63–95</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=137">137 · 验证码和登录业务的完整实现</a></td>
+<td>随机验证码、身份校验、失败锁定</td>
+<td>直接 · 登录</td>
+<td>验证码错误只刷新验证码。通过验证后才检查密码，连续输错三次锁定该账号，成功后重置机会。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 98–106<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 118–138<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/User.java">User.java</a> 27–41</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=138">138 · 准备工作（编写游戏角色的继承结构）</a></td>
+<td>父类共性与两种子类的初始化</td>
+<td>直接 · 角色</td>
+<td>先看角色共有的名字、生命和攻防，再比较玩家按点数构造、敌人按类型与胜场构造。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 4–17<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 3–12<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 25–31</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=139">139 · 准备工作（创建敌我双方的角色）</a></td>
+<td>创建玩家和对手、管理对象生命周期</td>
+<td>直接 · 角色</td>
+<td>本局只调用一次 createHero。每场根据随机类型和已有胜场重新创建对手，避免沿用上一场的残血。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 17–25<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 44–54<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 28–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=140">140 · 战斗前（增强属性，选择敌人，打印血条）</a></td>
+<td>难度成长、随机选敌与血条展示</td>
+<td>直接 · 角色</td>
+<td>第 4 场已有 3 胜，敌人比基础值多 30 生命、9 攻击、6 防御。每回合按当前生命比例打印 20 格血条。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 28–36<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 67–71<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 75–81</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=141">141 · 战斗中（我方回合）</a></td>
+<td>玩家行动、技能消耗与伤害结算</td>
+<td>直接 · 回合</td>
+<td>先判断技能能否使用。强力一击扣 10 HP 后按 180% 攻击计算。生命吸取扣 10 HP 后随机恢复 0～20 HP。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 95–116<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 14–28<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=142">142 · 战斗中（敌方回合）</a></td>
+<td>敌方行动、枚举技能和临时状态</td>
+<td>直接 · 回合</td>
+<td>敌人存活才行动，随机选择普攻或技能。战士猛击，刺客连击，坦克防御，法师放火球。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 81–91<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/EnemyCharacter.java">EnemyCharacter.java</a> 42–62<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–56</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=143">143 · 战斗结算（恢复血量，增加属性，是否继续）</a></td>
+<td>胜场累计、回血、每三胜成长、继续挑战</td>
+<td>直接 · 结算</td>
+<td>胜利随机回复 20～40 点且不超过上限。每三胜增加生命上限 30、攻击 5、防御 3，提高上限不等于回满。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 26–39<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/HeroCharacter.java">HeroCharacter.java</a> 30–36<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 119–127</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=144">144 · 游戏最终结算</a></td>
+<td>战败与主动结束汇合、输出总胜场</td>
+<td>直接 · 结算</td>
+<td>战败用 break，主动结束让 continueGame 返回 false。两条路径共用胜场输出，本版结算后回到主菜单。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 25–29<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 38–42<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/Login.java">Login.java</a> 28–36</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=145">145 · 阶段项目的作业</a></td>
+<td>忘记密码、蓝条、战败嘲讽、道具系统</td>
+<td>未用 · 扩展</td>
+<td>四项都是课后扩展，本版未实现。可从 User 的账号信息、玩家技能消耗、战败分支和行动菜单四处分别入手。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>常用工具类（146–149）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分集与主题</th>
+<th>知识点</th>
+<th>对照</th>
+<th>游戏里的用法或区别</th>
+<th>源码与行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146">146 · Math类和两道算法题</a></td>
+<td>Math 取整、极值、开方、幂和算法题</td>
+<td>直接 · 回合</td>
+<td>游戏用 max 防止负血、保证最低伤害，用 min 限制回血。判断质数和自幂数两道题未用于战斗。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 35–42<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 52–54</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=147">147 · System类和Object类</a></td>
+<td>System、Object、toString 与 equals</td>
+<td>直接 · 角色</td>
+<td>System.in/out 负责交互，打印角色会调用重写的 toString。账号比较用 String.equals，角色类未重写 equals。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/App.java">App.java</a> 9–14<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/bean/Character.java">Character.java</a> 73–76<br><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 21–24</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=148">148 · 包装类</a></td>
+<td>包装类、装箱拆箱、缓存与字符串转整数</td>
+<td>直接 · 角色</td>
+<td>readPoints 用 Integer.parseInt 解析输入，非整数或超范围时捕获异常。这里返回 int，不依赖 Integer 缓存。</td>
+<td><a href="https://github.com/13536309143/java-mes-study/blob/main/week-02_2026.12.14-2026.12.20/4-complete-code/src/com/itheima/ui/FightingGame.java">FightingGame.java</a> 56–66</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=149">149 · BigInteger和BigDecimal</a></td>
+<td>BigInteger 大整数、BigDecimal 精确十进制与舍入</td>
+<td>未用 · 扩展</td>
+<td>目前生命、攻击和胜场都是 int。若增加按元标价的道具商店，可练习 BigDecimal。超大累计数值可考虑 BigInteger。</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p class="return"><a href="#toc">返回目录</a></p>
+</main></div><script>
+const menu=[...document.querySelectorAll('aside li a')], targets=menu.map(a=>document.getElementById(a.hash.slice(1)));
+document.querySelector('#filter').oninput=e=>{const s=e.target.value.trim().toLowerCase();menu.forEach(a=>a.parentNode.hidden=!a.textContent.toLowerCase().includes(s))};
+let active=-1;
+function mark(){let n=targets.reduce((v,t,i)=>t.getBoundingClientRect().top<120?i:v,-1);if(n!==active){menu[active]?.classList.remove('sel');menu[n]?.classList.add('sel');active=n}document.querySelector('#bar').style.width=(scrollY*100/(document.documentElement.scrollHeight-innerHeight))+'%'}
+addEventListener('scroll',mark,{passive:true});mark();
+document.querySelectorAll('figure button').forEach(btn=>btn.onclick=async()=>{let c=btn.closest('figure').querySelector('code');try{await navigator.clipboard.writeText(c.textContent);btn.textContent='已复制'}catch(e){let r=document.createRange();r.selectNodeContents(c);let s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已选中，请复制'}setTimeout(()=>btn.textContent='复制',2200)});
+</script></body></html>
