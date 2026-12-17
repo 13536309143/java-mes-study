@@ -43,7 +43,7 @@
 
 ## 01　封装与数据校验
 
-[查看原始记录](../1-personal-notes/01-encapsulation/raw.md)　W02-C06　12.14.docx   P0001～P0143 　第 88–89 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C06　12.14.docx   P0001～P0143 　第 88–89 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 
 [原始练习](../3-practice-code/learn/src/test1/Test.java) · [完整示例文件](../4-complete-code/examples/38-Encapsulation/Encapsulation.java) · [全部例程](../4-complete-code/README.md)
 
@@ -103,7 +103,7 @@ false
 
 ## 02　this、构造方法与对象引用
 
-[查看原始记录](../1-personal-notes/02-this-constructor/raw.md)　W02-C07　12.14.docx   P0144～P0314 　第 90–96 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C07　12.14.docx   P0144～P0314 　第 90–96 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 
 [原始练习](../3-practice-code/learn/src/test2/Test.java) · [完整示例文件](../4-complete-code/examples/39-Constructor/Constructor.java) · [全部例程](../4-complete-code/README.md)
 
@@ -164,7 +164,7 @@ public class Constructor {
 
 ## 03　静态字段、工具类与状态共享
 
-[查看原始记录](../1-personal-notes/03-static-tools/raw.md)　W02-C08　12.14.docx   P0315～P0509 　第 97–100 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C08　12.14.docx   P0315～P0509 　第 97–100 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 
 [原始练习](../4-complete-code/src/com/itheima/bean/EnemyCharacter.java) · [完整示例文件](../4-complete-code/examples/40-Shared/Shared.java) · [全部例程](../4-complete-code/README.md)
 
@@ -230,7 +230,7 @@ public class Shared {
 
 ## 04　final 与枚举的使用边界
 
-[查看原始记录](../1-personal-notes/04-final-enum/raw.md)　W02-C09　12.14.docx   P0510～P0706 　第 101–103 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C09　12.14.docx   P0510～P0706 　第 101–103 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 
 [原始练习](../3-practice-code/learn/src/test3/Season.java) · [完整示例文件](../4-complete-code/examples/41-Seasons/Seasons.java) · [全部例程](../4-complete-code/README.md)
 
@@ -292,7 +292,7 @@ true
 
 ## 05　继承、重写与构造顺序
 
-[查看原始记录](../1-personal-notes/05-inheritance/raw.md)　W02-C10　12.14.docx   P0707～P0869 　第 104–111 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C10　12.14.docx   P0707～P0869 　第 104–111 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 
 [原始练习](../3-practice-code/learn/src/test4/Student.java) · [完整示例文件](../4-complete-code/examples/42-Parents/Parents.java) · [全部例程](../4-complete-code/README.md)
 
@@ -358,7 +358,7 @@ public class Parents {
 
 ## 06　哪些成员能继承，哪些能访问
 
-[查看原始记录](../1-personal-notes/06-access-control/raw.md)　W02-C11　12.14.docx   P0870～P1130 　第 112–113 集 　[JLS 第 6 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html) · [JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C11　12.14.docx   P0870～P1130 　第 112–113 集 　[JLS 第 6 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html) · [JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html)
 
 [原始练习](../3-practice-code/packages/src/com/b/Dog.java) · [完整示例文件](../4-complete-code/examples/43-Access/Access.java) · [全部例程](../4-complete-code/README.md)
 
@@ -589,7 +589,7 @@ animal.d = 40
 
 ## 07　多态、字段隐藏与安全转型
 
-[查看原始记录](../1-personal-notes/07-polymorphism/raw.md)　W02-C12　12.14.docx   P1131～P1570 　第 114–116 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [JLS 第 5 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C12　12.14.docx   P1131～P1570 　第 114–116 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [JLS 第 5 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html)
 
 [原始练习](../3-practice-code/packages/src/com/itheima/test2/Test.java) · [完整示例文件](../4-complete-code/examples/44-Dispatch/Dispatch.java) · [全部例程](../4-complete-code/README.md)
 
@@ -654,7 +654,7 @@ public class Dispatch {
 
 ## 08　抽象类与接口的分工
 
-[查看原始记录](../1-personal-notes/08-abstract-interface/raw.md)　W02-C13　12.14.docx   P1571～P1763 　第 117–120 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [JLS 第 9 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C13　12.14.docx   P1571～P1763 　第 117–120 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [JLS 第 9 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html)
 
 [原始练习](../3-practice-code/packages/src/com/itheima/test1/Person.java) · [完整示例文件](../4-complete-code/examples/45-Contract/Contract.java) · [全部例程](../4-complete-code/README.md)
 
@@ -722,7 +722,7 @@ public class Contract {
 
 ## 09　嵌套类、匿名内部类与 Lambda
 
-[查看原始记录](../1-personal-notes/09-nested-classes/raw.md)　W02-C14　12.14.docx   P1764～P1994 　第 121–124 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [JLS 第 9 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html) · [JLS 第 15 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C14　12.14.docx   P1764～P1994 　第 121–124 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [JLS 第 9 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html) · [JLS 第 15 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html)
 
 [原始练习](../3-practice-code/learn/src/AnonInnerClassTest.java) · [完整示例文件](../4-complete-code/examples/46-Nested/Nested.java) · [全部例程](../4-complete-code/README.md)
 
@@ -798,7 +798,7 @@ public class Nested {
 
 ## 10　读 API、导包与随机数的范围
 
-[查看原始记录](../1-personal-notes/10-api-random/raw.md)　W02-C15　12.14.docx   P1995～P2045 　第 125 集 　[RandomGenerator](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/random/RandomGenerator.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C15　12.14.docx   P1995～P2045 　第 125 集 　[RandomGenerator](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/random/RandomGenerator.html)
 
 [原始练习](../3-practice-code/learn/src/test1.java) · [完整示例文件](../4-complete-code/examples/47-Range/Range.java) · [全部例程](../4-complete-code/README.md)
 
@@ -852,7 +852,7 @@ true
 
 ## 11　String 的创建、比较与遍历
 
-[查看原始记录](../1-personal-notes/11-string-equality/raw.md)　W02-C16　12.14.docx   P2046～P2187 　第 126–127 集 　[String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C16　12.14.docx   P2046～P2187 　第 126–127 集 　[String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)
 
 [原始练习](../4-complete-code/src/com/itheima/ui/Login.java) · [完整示例文件](../4-complete-code/examples/48-Strings/Strings.java) · [全部例程](../4-complete-code/README.md)
 
@@ -916,7 +916,7 @@ abc
 
 ## 12　查找、截取、替换与清理文本
 
-[查看原始记录](../1-personal-notes/12-string-operations/raw.md)　W02-C17　12.14.docx   P2188～P2558 　第 128 集 　[String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C17　12.14.docx   P2188～P2558 　第 128 集 　[String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)
 
 [原始练习](../4-complete-code/src/com/itheima/ui/Login.java) · [完整示例文件](../4-complete-code/examples/49-TextTools/TextTools.java) · [全部例程](../4-complete-code/README.md)
 
@@ -980,7 +980,7 @@ A***
 
 ## 13　StringBuilder 与字符算法
 
-[查看原始记录](../1-personal-notes/13-string-builder/raw.md)　W02-C18　12.14.docx   P2559～P2789 　第 129–132 集 　[StringBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C18　12.14.docx   P2559～P2789 　第 129–132 集 　[StringBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html)
 
 [原始练习](../4-complete-code/src/com/itheima/ui/Login.java) · [完整示例文件](../4-complete-code/examples/50-Builder/Builder.java) · [全部例程](../4-complete-code/README.md)
 
@@ -1195,7 +1195,7 @@ ABC
 
 ## 14　ArrayList、泛型和删除重载
 
-[查看原始记录](../1-personal-notes/14-array-list/raw.md)　W02-C19　12.14.docx   P2790～P2928 　第 133–134 集 　[ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) · [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C19　12.14.docx   P2790～P2928 　第 133–134 集 　[ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) · [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html)
 
 [原始练习](../3-practice-code/packages/src/com/itheima/test1/StudentManager.java) · [完整示例文件](../4-complete-code/examples/54-ListOps/ListOps.java) · [全部例程](../4-complete-code/README.md)
 
@@ -1323,7 +1323,7 @@ A02
 
 ## 15　综合项目：从主菜单到结算
 
-[查看原始记录](../1-personal-notes/15-project/raw.md)　W02-C20　12.14.docx   P2929～P2930 　第 135–145 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C20　12.14.docx   P2929～P2930 　第 135–145 集 　[JLS 第 8 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) · [ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html)
 
 [原始练习](../4-complete-code/src/com/itheima/App.java) · [完整示例文件](../4-complete-code/examples/56-RoundTrip/RoundTrip.java) · [全部例程](../4-complete-code/README.md)
 
@@ -1966,7 +1966,7 @@ public class Login {
 
 ## 16　Math、质数与自幂数
 
-[查看原始记录](../1-personal-notes/16-math/raw.md)　W02-C21　12.14.docx   P2931～P2997 　第 146 集 　[Math](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C21　12.14.docx   P2931～P2997 　第 146 集 　[Math](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html)
 
 [原始练习](../4-complete-code/src/com/itheima/bean/Character.java) · [完整示例文件](../4-complete-code/examples/57-Numbers/Numbers.java) · [全部例程](../4-complete-code/README.md)
 
@@ -2041,7 +2041,7 @@ true true
 
 ## 17　数组复制、计时与对象相等
 
-[查看原始记录](../1-personal-notes/17-system-object/raw.md)　W02-C22　12.14.docx   P2998～P3067 　第 147 集 　[System](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html) · [Object](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C22　12.14.docx   P2998～P3067 　第 147 集 　[System](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html) · [Object](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html)
 
 [原始练习](../4-complete-code/src/com/itheima/bean/Character.java) · [完整示例文件](../4-complete-code/examples/58-CopyObject/CopyObject.java) · [全部例程](../4-complete-code/README.md)
 
@@ -2112,7 +2112,7 @@ true
 
 ## 18　包装类、拆箱与字符串解析
 
-[查看原始记录](../1-personal-notes/18-wrappers/raw.md)　W02-C23　12.14.docx   P3068～P3138 　第 148 集 　[JLS 第 5 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C23　12.14.docx   P3068～P3138 　第 148 集 　[JLS 第 5 章](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html)
 
 [原始练习](../4-complete-code/src/com/itheima/ui/FightingGame.java) · [完整示例文件](../4-complete-code/examples/59-Boxing/Boxing.java) · [全部例程](../4-complete-code/README.md)
 
@@ -2174,7 +2174,7 @@ true
 
 ## 19　大整数与十进制精确计算
 
-[查看原始记录](../1-personal-notes/19-big-numbers/raw.md)　W02-C24　12.14.docx   P3139～P3214 　第 149 集 　[BigInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html) · [BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)
+[查看原始记录](../1-personal-notes/12.14.docx)　W02-C24　12.14.docx   P3139～P3214 　第 149 集 　[BigInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html) · [BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)
 
 [原始练习](../4-complete-code/src/com/itheima/ui/FightingGame.java) · [完整示例文件](../4-complete-code/examples/60-DecimalMath/DecimalMath.java) · [全部例程](../4-complete-code/README.md)
 
@@ -2293,7 +2293,7 @@ public class DecimalMath {
 
 [Check.java](../4-complete-code/checks/Check.java) 用 -ea 实测数值、继承、引用、集合、字符串以及项目对象。10、5、5 加点后首击返回 26，双方剩 190 和 54。恢复至上限后升级为 200/230，生命恰好 10 时技能被拒，分配 19 点抛异常。没有穷举随机对局和交互式验证码。第 145 集四项扩展未见实现。
 
-原稿的 9 张表、1 张图与正文见[来源表](../1-personal-notes/source-map.md)。本次按 课程分集索引 和实际源码核对，未逐集观看视频。
+原稿的 9 张表、1 张图与正文见[原文档](../1-personal-notes/12.14.docx)。本次按 课程分集索引 和实际源码核对，未逐集观看视频。
 
 [返回目录](#toc)
 
@@ -2305,29 +2305,29 @@ public class DecimalMath {
 
 | 集数 | 主题 | 原稿或关联知识 | 完整源码 |
 |---|---|---|---|
-| [88–89](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=88) | 封装与数据校验 | [原稿](../1-personal-notes/01-encapsulation/raw.md) | [Encapsulation](../4-complete-code/examples/38-Encapsulation/Encapsulation.java) |
-| [90–96](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=90) | this、构造方法与对象引用 | [原稿](../1-personal-notes/02-this-constructor/raw.md) | [Constructor](../4-complete-code/examples/39-Constructor/Constructor.java) |
-| [97–100](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=97) | 静态字段、工具类与状态共享 | [原稿](../1-personal-notes/03-static-tools/raw.md) | [Shared](../4-complete-code/examples/40-Shared/Shared.java) |
-| [101–103](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=101) | final 与枚举的使用边界 | [原稿](../1-personal-notes/04-final-enum/raw.md) | [Seasons](../4-complete-code/examples/41-Seasons/Seasons.java) |
-| [104–111](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=104) | 继承、重写与构造顺序 | [原稿](../1-personal-notes/05-inheritance/raw.md) | [Parents](../4-complete-code/examples/42-Parents/Parents.java) |
-| [112–113](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=112) | 哪些成员能继承，哪些能访问 | [原稿](../1-personal-notes/06-access-control/raw.md) | [Access](../4-complete-code/examples/43-Access/Access.java) |
-| [114–116](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=114) | 多态、字段隐藏与安全转型 | [原稿](../1-personal-notes/07-polymorphism/raw.md) | [Dispatch](../4-complete-code/examples/44-Dispatch/Dispatch.java) |
-| [117–120](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=117) | 抽象类与接口的分工 | [原稿](../1-personal-notes/08-abstract-interface/raw.md) | [Contract](../4-complete-code/examples/45-Contract/Contract.java) |
-| [121–124](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=121) | 嵌套类、匿名内部类与 Lambda | [原稿](../1-personal-notes/09-nested-classes/raw.md) | [Nested](../4-complete-code/examples/46-Nested/Nested.java) |
-| [125](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=125) | 读 API、导包与随机数的范围 | [原稿](../1-personal-notes/10-api-random/raw.md) | [Range](../4-complete-code/examples/47-Range/Range.java) |
-| [126–127](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=126) | String 的创建、比较与遍历 | [原稿](../1-personal-notes/11-string-equality/raw.md) | [Strings](../4-complete-code/examples/48-Strings/Strings.java) |
-| [128](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=128) | 查找、截取、替换与清理文本 | [原稿](../1-personal-notes/12-string-operations/raw.md) | [TextTools](../4-complete-code/examples/49-TextTools/TextTools.java) |
-| [129–132](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=129) | StringBuilder 与字符算法 | [原稿](../1-personal-notes/13-string-builder/raw.md) | [Builder](../4-complete-code/examples/50-Builder/Builder.java) |
-| [130](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=130) | 反转、回文和随机打乱 | [补充题](../1-personal-notes/13-string-builder/raw.md) | [Palindrome](../4-complete-code/examples/51-Palindrome/Palindrome.java) |
-| [131](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=131) | 长整数字符串逐位相加 | [补充题](../1-personal-notes/13-string-builder/raw.md) | [AddStrings](../4-complete-code/examples/52-AddStrings/AddStrings.java) |
-| [132](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=132) | 扫描单词与转换字符 | [补充题](../1-personal-notes/13-string-builder/raw.md) | [LastWord](../4-complete-code/examples/53-LastWord/LastWord.java) |
-| [133–134](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=133) | ArrayList、泛型和删除重载 | [原稿](../1-personal-notes/14-array-list/raw.md) | [ListOps](../4-complete-code/examples/54-ListOps/ListOps.java) |
-| [134](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=134) | 对象集合、按编号查找和批量删除 | [补充题](../1-personal-notes/14-array-list/raw.md) | [StudentList](../4-complete-code/examples/55-StudentList/StudentList.java) |
-| [135–145](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=135) | 综合项目：从主菜单到结算 | [原稿](../1-personal-notes/15-project/raw.md) | [RoundTrip](../4-complete-code/examples/56-RoundTrip/RoundTrip.java) |
-| [146](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146) | Math、质数与自幂数 | [原稿](../1-personal-notes/16-math/raw.md) | [Numbers](../4-complete-code/examples/57-Numbers/Numbers.java) |
-| [147](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=147) | 数组复制、计时与对象相等 | [原稿](../1-personal-notes/17-system-object/raw.md) | [CopyObject](../4-complete-code/examples/58-CopyObject/CopyObject.java) |
-| [148](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=148) | 包装类、拆箱与字符串解析 | [原稿](../1-personal-notes/18-wrappers/raw.md) | [Boxing](../4-complete-code/examples/59-Boxing/Boxing.java) |
-| [149](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=149) | 大整数与十进制精确计算 | [原稿](../1-personal-notes/19-big-numbers/raw.md) | [DecimalMath](../4-complete-code/examples/60-DecimalMath/DecimalMath.java) |
+| [88–89](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=88) | 封装与数据校验 | [原稿](../1-personal-notes/12.14.docx) | [Encapsulation](../4-complete-code/examples/38-Encapsulation/Encapsulation.java) |
+| [90–96](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=90) | this、构造方法与对象引用 | [原稿](../1-personal-notes/12.14.docx) | [Constructor](../4-complete-code/examples/39-Constructor/Constructor.java) |
+| [97–100](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=97) | 静态字段、工具类与状态共享 | [原稿](../1-personal-notes/12.14.docx) | [Shared](../4-complete-code/examples/40-Shared/Shared.java) |
+| [101–103](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=101) | final 与枚举的使用边界 | [原稿](../1-personal-notes/12.14.docx) | [Seasons](../4-complete-code/examples/41-Seasons/Seasons.java) |
+| [104–111](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=104) | 继承、重写与构造顺序 | [原稿](../1-personal-notes/12.14.docx) | [Parents](../4-complete-code/examples/42-Parents/Parents.java) |
+| [112–113](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=112) | 哪些成员能继承，哪些能访问 | [原稿](../1-personal-notes/12.14.docx) | [Access](../4-complete-code/examples/43-Access/Access.java) |
+| [114–116](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=114) | 多态、字段隐藏与安全转型 | [原稿](../1-personal-notes/12.14.docx) | [Dispatch](../4-complete-code/examples/44-Dispatch/Dispatch.java) |
+| [117–120](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=117) | 抽象类与接口的分工 | [原稿](../1-personal-notes/12.14.docx) | [Contract](../4-complete-code/examples/45-Contract/Contract.java) |
+| [121–124](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=121) | 嵌套类、匿名内部类与 Lambda | [原稿](../1-personal-notes/12.14.docx) | [Nested](../4-complete-code/examples/46-Nested/Nested.java) |
+| [125](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=125) | 读 API、导包与随机数的范围 | [原稿](../1-personal-notes/12.14.docx) | [Range](../4-complete-code/examples/47-Range/Range.java) |
+| [126–127](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=126) | String 的创建、比较与遍历 | [原稿](../1-personal-notes/12.14.docx) | [Strings](../4-complete-code/examples/48-Strings/Strings.java) |
+| [128](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=128) | 查找、截取、替换与清理文本 | [原稿](../1-personal-notes/12.14.docx) | [TextTools](../4-complete-code/examples/49-TextTools/TextTools.java) |
+| [129–132](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=129) | StringBuilder 与字符算法 | [原稿](../1-personal-notes/12.14.docx) | [Builder](../4-complete-code/examples/50-Builder/Builder.java) |
+| [130](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=130) | 反转、回文和随机打乱 | [补充题](../1-personal-notes/12.14.docx) | [Palindrome](../4-complete-code/examples/51-Palindrome/Palindrome.java) |
+| [131](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=131) | 长整数字符串逐位相加 | [补充题](../1-personal-notes/12.14.docx) | [AddStrings](../4-complete-code/examples/52-AddStrings/AddStrings.java) |
+| [132](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=132) | 扫描单词与转换字符 | [补充题](../1-personal-notes/12.14.docx) | [LastWord](../4-complete-code/examples/53-LastWord/LastWord.java) |
+| [133–134](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=133) | ArrayList、泛型和删除重载 | [原稿](../1-personal-notes/12.14.docx) | [ListOps](../4-complete-code/examples/54-ListOps/ListOps.java) |
+| [134](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=134) | 对象集合、按编号查找和批量删除 | [补充题](../1-personal-notes/12.14.docx) | [StudentList](../4-complete-code/examples/55-StudentList/StudentList.java) |
+| [135–145](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=135) | 综合项目：从主菜单到结算 | [原稿](../1-personal-notes/12.14.docx) | [RoundTrip](../4-complete-code/examples/56-RoundTrip/RoundTrip.java) |
+| [146](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=146) | Math、质数与自幂数 | [原稿](../1-personal-notes/12.14.docx) | [Numbers](../4-complete-code/examples/57-Numbers/Numbers.java) |
+| [147](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=147) | 数组复制、计时与对象相等 | [原稿](../1-personal-notes/12.14.docx) | [CopyObject](../4-complete-code/examples/58-CopyObject/CopyObject.java) |
+| [148](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=148) | 包装类、拆箱与字符串解析 | [原稿](../1-personal-notes/12.14.docx) | [Boxing](../4-complete-code/examples/59-Boxing/Boxing.java) |
+| [149](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=149) | 大整数与十进制精确计算 | [原稿](../1-personal-notes/12.14.docx) | [DecimalMath](../4-complete-code/examples/60-DecimalMath/DecimalMath.java) |
 
 [返回目录](#toc)
 

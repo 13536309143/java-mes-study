@@ -7,12 +7,12 @@ python week-01_2026.12.7-2026.12.13/3-practice-code/tools/check-repo.py
 powershell -NoProfile -ExecutionPolicy Bypass -File .\week-01_2026.12.7-2026.12.13\3-practice-code\tools\run-week01.ps1
 ```
 
-检查脚本核对日期、四类目录、占位文件、三种笔记格式、章节锚点与本地链接。
+检查脚本核对周次、目录、Word 原稿、占位文件和整理笔记链接。第 1 周和第 2 周的个人笔记只保留各自的原始 Word。后续周未放入原稿时，只保留零字节 `.gitkeep`，添加原稿时移除它。
 
-明确需要新增原始记录时使用以下示例，按实际主题替换参数。该命令只在个人笔记中创建指定的原稿，保留已有资料。整理时把本周内容合并到一份周笔记。
+需要新建周目录时，将以下命令中的 17 换成对应周次。脚本只创建缺少的目录、占位文件和首页入口，保留已有笔记。
 
 ```powershell
-python week-01_2026.12.7-2026.12.13/3-practice-code/tools/new-chapter.py --week 3 --slug java-review --title "Java 基础复习"
+python week-01_2026.12.7-2026.12.13/3-practice-code/tools/prepare-week.py --week 17
 ```
 
-[返回首页](../../../README.md) · [原有模板存档](https://github.com/13536309143/java-mes-study/tree/d096a93a573c1298251d19db9389107bf483ca55/week-01_2026.12.7-2026.12.13/2%E3%80%81%E6%95%B4%E7%90%86%E7%AC%94%E8%AE%B0/%E5%AD%A6%E4%B9%A0%E5%B7%A5%E5%85%B7/templates)
+[返回首页](../../../README.md)

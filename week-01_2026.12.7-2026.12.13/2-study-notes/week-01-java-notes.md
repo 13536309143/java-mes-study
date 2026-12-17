@@ -52,7 +52,7 @@
 
 ## 01　第一个 Java 程序、注释与关键字
 
-[查看原始记录](../1-personal-notes/01-first-program/raw.md)　W01-C01　12.7.docx P0001～P0048
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C01　12.7.docx P0001～P0048
 
 看懂最小 Java 程序的结构，分清源文件、编译结果、程序入口和控制台输出。
 
@@ -174,7 +174,7 @@ A	B
 
 ## 02　字面量与字符、字符串的区别
 
-[查看原始记录](../1-personal-notes/02-literals/raw.md)　W01-C06　12.7.docx P0049～P0080
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C06　12.7.docx P0049～P0080
 
 根据代码写法判断数据是什么，分清字面量、变量名、字符与字符串。
 
@@ -287,7 +287,7 @@ true
 
 ## 03　变量、作用域与八种基本数据类型
 
-[查看原始记录](../1-personal-notes/03-variables-types/raw.md)　W01-C02　12.7.docx P0081～P0362
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C02　12.7.docx P0081～P0362
 
 用名字保存会变化的数据，理解声明、初始化、赋值、作用域与类型范围。
 
@@ -447,7 +447,7 @@ public class Types {
 
 ## 04　Scanner 键盘录入与输入校验
 
-[查看原始记录](../1-personal-notes/04-scanner-input/raw.md)　W01-C07　12.7.docx P0363～P0496
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C07　12.7.docx P0363～P0496
 
 把控制台文本变成程序数据，并在错误输入后继续接收下一次输入。
 
@@ -646,7 +646,7 @@ q
 
 ## 05　算术运算、数位拆分与时间换算
 
-[查看原始记录](../1-personal-notes/05-arithmetic-digits/raw.md)　W01-C08　12.7.docx P0497～P0610
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C08　12.7.docx P0497～P0610
 
 根据操作数类型推断计算结果，用整除和余数拆出分组与剩余部分。
 
@@ -851,7 +851,7 @@ public class TimeParts {
 
 ## 06　自动类型提升与强制类型转换
 
-[查看原始记录](../1-personal-notes/06-type-conversions/raw.md)　W01-C09　12.7.docx P0611～P0701
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C09　12.7.docx P0611～P0701
 
 解释为什么看起来放得下的结果仍报类型错误，以及强转会失去什么。
 
@@ -962,7 +962,7 @@ B
 
 ## 07　字符串拼接、赋值、比较与逻辑运算
 
-[查看原始记录](../1-personal-notes/07-operators-expressions/raw.md)　W01-C10　12.7.docx P0702～P0959
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C10　12.7.docx P0702～P0959
 
 读出一个表达式的值与副作用，正确表达范围、组合条件与二选一结果。
 
@@ -1164,7 +1164,7 @@ false
 
 ## 08　if 分支、嵌套判断与业务边界
 
-[查看原始记录](../1-personal-notes/08-if-branches/raw.md)　W01-C11　12.7.docx P0960～P1242
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C11　12.7.docx P0960～P1242
 
 根据条件选择执行路径，并把输入合法性与正常业务分支分开。
 
@@ -1334,7 +1334,7 @@ public class Bounds {
 
 ## 09　switch 语句、表达式与 yield
 
-[查看原始记录](../1-personal-notes/09-switch/raw.md)　W01-C12　12.7.docx P1243～P1455
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C12　12.7.docx P1243～P1455
 
 按离散取值选择分支，区分执行动作的 switch 与产生值的 switch。
 
@@ -1467,7 +1467,7 @@ public class SwitchForm {
 
 ## 10　for、while、do-while 与循环控制
 
-[查看原始记录](../1-personal-notes/10-loops-control/raw.md)　W01-C04　12.7.docx P1456～P1644
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C04　12.7.docx P1456～P1644
 
 确定重复工作的起点、条件、更新和退出方式，避免死循环与边界遗漏。
 
@@ -1771,7 +1771,7 @@ public class Guess {
 
 ## 11　嵌套循环、九九乘法表与制表符
 
-[查看原始记录](../1-personal-notes/11-nested-loops-formatting/raw.md)　W01-C13　12.7.docx P1645～P1723
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C13　12.7.docx P1645～P1723
 
 把二维输出拆成行与列，准确计算内层循环次数和格式化效果。
 
@@ -1901,7 +1901,7 @@ public class NestedLoop {
 
 ## 12　数组初始化、索引、遍历与默认值
 
-[查看原始记录](../1-personal-notes/12-arrays-basics/raw.md)　W01-C14　12.7.docx P1724～P1875
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C14　12.7.docx P1724～P1875
 
 用一个数组组织同类型数据，区分数组变量、数组对象、长度与有效索引。
 
@@ -2024,7 +2024,7 @@ true
 
 ## 13　数组查找、极值、随机打乱与双指针去重
 
-[查看原始记录](../1-personal-notes/13-array-algorithms/raw.md)　W01-C15　12.7.docx P1876～P2028
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C15　12.7.docx P1876～P2028
 
 把遍历、条件与状态变量组合成算法，明确输入前提、结果范围和空数组行为。
 
@@ -2335,7 +2335,7 @@ public class Dedup {
 
 ## 14　方法定义、调用与返回结果
 
-[查看原始记录](../1-personal-notes/14-methods-intro/raw.md)　W01-C16　12.7.docx P2029～P2076
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C16　12.7.docx P2029～P2076
 
 把一个独立计算封装起来，能看懂调用处、参数、返回类型与实际结果的关系。
 
@@ -2448,7 +2448,7 @@ public class Methods {
 
 ## 15　JVM 运行时内存区域与值传递
 
-[查看原始记录](../1-personal-notes/15-memory-references/raw.md)　W01-C17　12.7.docx P2077～P2115
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C17　12.7.docx P2077～P2115
 
 解释为什么修改共享对象能被另一个变量看到，而重设方法形参不替换调用者变量。
 
@@ -2602,7 +2602,7 @@ true
 
 ## 16　类、对象、字段与 JavaBean 入门
 
-[查看原始记录](../1-personal-notes/16-classes-objects/raw.md)　W01-C18　12.7.docx P2116～P2181
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C18　12.7.docx P2116～P2181
 
 把一组有关的数据放进对象，理解每个实例的字段、对象引用、构造与封装。
 
@@ -2834,7 +2834,7 @@ q
 
 ## 17　形参、实参、return 与数组打印方法
 
-[查看原始记录](../1-personal-notes/17-parameters-return/raw.md)　W01-C19　12.7.docx P2182～P2220
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C19　12.7.docx P2182～P2220
 
 正确使用方法的输入和输出，编写能处理空数组的打印方法，并理解外部注解的边界。
 
@@ -2961,7 +2961,7 @@ public class PrintArray {
 
 ## 18　方法重载与对象行为调用
 
-[查看原始记录](../1-personal-notes/18-overloading-behavior/raw.md)　W01-C20　12.7.docx P2221～P2324
+[查看原始记录](../1-personal-notes/12.7.docx)　W01-C20　12.7.docx P2221～P2324
 
 识别真正不同的参数列表，并区分类方法调用、实例方法调用和课堂演示的重载条件。
 
@@ -3684,43 +3684,43 @@ sum = 30
 
 | 集数 | 主题 | 原稿或关联知识 | 完整源码 |
 |---|---|---|---|
-| [7,9–10](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=7) | 程序结构、注释与输出 | [原稿](../1-personal-notes/01-first-program/raw.md) | [Program](../4-complete-code/examples/01-Program/Program.java) |
-| [12](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=12) | 字面量、字符与字符串 | [原稿](../1-personal-notes/02-literals/raw.md) | [Literal](../4-complete-code/examples/02-Literal/Literal.java) |
-| [13–15,19](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=13) | 声明、赋值、标识符和作用域 | [原稿](../1-personal-notes/03-variables-types/raw.md) | [Variable](../4-complete-code/examples/03-Variable/Variable.java) |
-| [16–17](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=16) | 八种基本类型、范围与溢出 | [原稿](../1-personal-notes/03-variables-types/raw.md) | [Types](../4-complete-code/examples/04-Types/Types.java) |
-| [20–21](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20) | 键盘录入、分隔符与换行 | [原稿](../1-personal-notes/04-scanner-input/raw.md) | [ScannerInput](../4-complete-code/examples/05-ScannerInput/ScannerInput.java) |
-| [20–22](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20) | 整行解析、非法输入与结束条件 | [原稿](../1-personal-notes/04-scanner-input/raw.md) | [Retry](../4-complete-code/examples/06-Retry/Retry.java) |
-| [18,22](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=18) | 浮点公式与输入前提 | [原稿](../1-personal-notes/04-scanner-input/raw.md) | [Formula](../4-complete-code/examples/07-Formula/Formula.java) |
-| [23–24](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=23) | 整数除法、取余与数位拆分 | [原稿](../1-personal-notes/05-arithmetic-digits/raw.md) | [Digits](../4-complete-code/examples/08-Digits/Digits.java) |
-| [25](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=25) | 整除和余数的组合应用 | [原稿](../1-personal-notes/05-arithmetic-digits/raw.md) | [TimeParts](../4-complete-code/examples/09-TimeParts/TimeParts.java) |
-| [26,27](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=26) | 自动提升、强制转换与字符运算 | [原稿](../1-personal-notes/06-type-conversions/raw.md) | [Conversion](../4-complete-code/examples/10-Conversion/Conversion.java) |
-| [28](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=28) | 加法与字符串拼接 | [原稿](../1-personal-notes/07-operators-expressions/raw.md) | [Concat](../4-complete-code/examples/11-Concat/Concat.java) |
-| [29–30](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=29) | 自增、自减与复合赋值 | [原稿](../1-personal-notes/07-operators-expressions/raw.md) | [Update](../4-complete-code/examples/12-Update/Update.java) |
-| [31–35](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=31) | 关系、逻辑、短路与三元表达式 | [原稿](../1-personal-notes/07-operators-expressions/raw.md) | [Logic](../4-complete-code/examples/13-Logic/Logic.java) |
-| [36–40](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=36) | 单分支、二选一和多档判断 | [原稿](../1-personal-notes/08-if-branches/raw.md) | [Branch](../4-complete-code/examples/14-Branch/Branch.java) |
-| [14,37–40](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=14) | 按顺序更新数值与比较优惠 | [原稿](../1-personal-notes/08-if-branches/raw.md) | [Bounds](../4-complete-code/examples/15-Bounds/Bounds.java) |
-| [41–42](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=41) | 传统 switch、箭头分支与 yield | [原稿](../1-personal-notes/09-switch/raw.md) | [SwitchForm](../4-complete-code/examples/16-SwitchForm/SwitchForm.java) |
-| [43–45](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=43) | for、求和、计数与数列递推 | [原稿](../1-personal-notes/10-loops-control/raw.md) | [ForLoop](../4-complete-code/examples/17-ForLoop/ForLoop.java) |
-| [46–47](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=46) | while 与有上限的奇偶递推 | [原稿](../1-personal-notes/10-loops-control/raw.md) | [WhileLoop](../4-complete-code/examples/18-WhileLoop/WhileLoop.java) |
-| [48–51](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=48) | do-while、break 和 continue | [原稿](../1-personal-notes/10-loops-control/raw.md) | [Control](../4-complete-code/examples/19-Control/Control.java) |
-| [52](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=52) | 猜数、反馈与次数限制 | [原稿](../1-personal-notes/10-loops-control/raw.md) | [Guess](../4-complete-code/examples/20-Guess/Guess.java) |
-| [53–55](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=53) | 嵌套循环、图形与乘法表 | [原稿](../1-personal-notes/11-nested-loops-formatting/raw.md) | [NestedLoop](../4-complete-code/examples/21-NestedLoop/NestedLoop.java) |
-| [56–62](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=56) | 创建数组、访问下标与遍历 | [原稿](../1-personal-notes/12-arrays-basics/raw.md) | [ArraysIntro](../4-complete-code/examples/22-ArraysIntro/ArraysIntro.java) |
-| [63](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=63) | 顺序查找与统计次数 | [原稿](../1-personal-notes/13-array-algorithms/raw.md) | [Search](../4-complete-code/examples/23-Search/Search.java) |
-| [64](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=64) | 最大值、最小值与位置 | [原稿](../1-personal-notes/13-array-algorithms/raw.md) | [Maximum](../4-complete-code/examples/24-Maximum/Maximum.java) |
-| [65](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=65) | 随机交换与 Fisher–Yates 洗牌 | [原稿](../1-personal-notes/13-array-algorithms/raw.md) | [Shuffle](../4-complete-code/examples/25-Shuffle/Shuffle.java) |
-| [66–68](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=66) | 快慢指针与有序数组去重 | [原稿](../1-personal-notes/13-array-algorithms/raw.md) | [Dedup](../4-complete-code/examples/26-Dedup/Dedup.java) |
-| [69–71](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=69) | 定义方法、形参与返回值 | [原稿](../1-personal-notes/14-methods-intro/raw.md) | [Methods](../4-complete-code/examples/27-Methods/Methods.java) |
-| [70–73](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=70) | 数组参数、提前返回与格式化 | [原稿](../1-personal-notes/17-parameters-return/raw.md) | [PrintArray](../4-complete-code/examples/28-PrintArray/PrintArray.java) |
-| [72–73](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=72) | 重载与编译期选择 | [原稿](../1-personal-notes/18-overloading-behavior/raw.md) | [Overload](../4-complete-code/examples/29-Overload/Overload.java) |
-| [74–78](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=74) | 方法栈帧、引用与值传递 | [原稿](../1-personal-notes/15-memory-references/raw.md) | [PassValue](../4-complete-code/examples/30-PassValue/PassValue.java) |
-| [85–87](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=85) | 类、对象、字段与实例方法 | [原稿](../1-personal-notes/16-classes-objects/raw.md) | [Objects](../4-complete-code/examples/31-Objects/Objects.java) |
-| [79](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=79) | 删除指定值与稳定压缩 | [补充题](../1-personal-notes/13-array-algorithms/raw.md) | [DeleteValue](../4-complete-code/examples/32-DeleteValue/DeleteValue.java) |
-| [80](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=80) | 随机分配与总量守恒 | [补充题](../1-personal-notes/13-array-algorithms/raw.md) | [Share](../4-complete-code/examples/33-Share/Share.java) |
-| [81](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=81) | 双指针归并与中位数 | [补充题](../1-personal-notes/13-array-algorithms/raw.md) | [Median](../4-complete-code/examples/34-Median/Median.java) |
-| [82](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=82) | 用下标分类计数 | [补充题](../1-personal-notes/13-array-algorithms/raw.md) | [Votes](../4-complete-code/examples/35-Votes/Votes.java) |
-| [83](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=83) | 接雨水与左右最大值 | [补充题](../1-personal-notes/13-array-algorithms/raw.md) | [Water](../4-complete-code/examples/36-Water/Water.java) |
-| [84](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=84) | 不放回抽样与结果核对 | [补充题](../1-personal-notes/13-array-algorithms/raw.md) | [UniqueDraw](../4-complete-code/examples/37-UniqueDraw/UniqueDraw.java) |
+| [7,9–10](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=7) | 程序结构、注释与输出 | [原稿](../1-personal-notes/12.7.docx) | [Program](../4-complete-code/examples/01-Program/Program.java) |
+| [12](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=12) | 字面量、字符与字符串 | [原稿](../1-personal-notes/12.7.docx) | [Literal](../4-complete-code/examples/02-Literal/Literal.java) |
+| [13–15,19](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=13) | 声明、赋值、标识符和作用域 | [原稿](../1-personal-notes/12.7.docx) | [Variable](../4-complete-code/examples/03-Variable/Variable.java) |
+| [16–17](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=16) | 八种基本类型、范围与溢出 | [原稿](../1-personal-notes/12.7.docx) | [Types](../4-complete-code/examples/04-Types/Types.java) |
+| [20–21](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20) | 键盘录入、分隔符与换行 | [原稿](../1-personal-notes/12.7.docx) | [ScannerInput](../4-complete-code/examples/05-ScannerInput/ScannerInput.java) |
+| [20–22](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=20) | 整行解析、非法输入与结束条件 | [原稿](../1-personal-notes/12.7.docx) | [Retry](../4-complete-code/examples/06-Retry/Retry.java) |
+| [18,22](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=18) | 浮点公式与输入前提 | [原稿](../1-personal-notes/12.7.docx) | [Formula](../4-complete-code/examples/07-Formula/Formula.java) |
+| [23–24](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=23) | 整数除法、取余与数位拆分 | [原稿](../1-personal-notes/12.7.docx) | [Digits](../4-complete-code/examples/08-Digits/Digits.java) |
+| [25](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=25) | 整除和余数的组合应用 | [原稿](../1-personal-notes/12.7.docx) | [TimeParts](../4-complete-code/examples/09-TimeParts/TimeParts.java) |
+| [26,27](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=26) | 自动提升、强制转换与字符运算 | [原稿](../1-personal-notes/12.7.docx) | [Conversion](../4-complete-code/examples/10-Conversion/Conversion.java) |
+| [28](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=28) | 加法与字符串拼接 | [原稿](../1-personal-notes/12.7.docx) | [Concat](../4-complete-code/examples/11-Concat/Concat.java) |
+| [29–30](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=29) | 自增、自减与复合赋值 | [原稿](../1-personal-notes/12.7.docx) | [Update](../4-complete-code/examples/12-Update/Update.java) |
+| [31–35](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=31) | 关系、逻辑、短路与三元表达式 | [原稿](../1-personal-notes/12.7.docx) | [Logic](../4-complete-code/examples/13-Logic/Logic.java) |
+| [36–40](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=36) | 单分支、二选一和多档判断 | [原稿](../1-personal-notes/12.7.docx) | [Branch](../4-complete-code/examples/14-Branch/Branch.java) |
+| [14,37–40](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=14) | 按顺序更新数值与比较优惠 | [原稿](../1-personal-notes/12.7.docx) | [Bounds](../4-complete-code/examples/15-Bounds/Bounds.java) |
+| [41–42](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=41) | 传统 switch、箭头分支与 yield | [原稿](../1-personal-notes/12.7.docx) | [SwitchForm](../4-complete-code/examples/16-SwitchForm/SwitchForm.java) |
+| [43–45](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=43) | for、求和、计数与数列递推 | [原稿](../1-personal-notes/12.7.docx) | [ForLoop](../4-complete-code/examples/17-ForLoop/ForLoop.java) |
+| [46–47](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=46) | while 与有上限的奇偶递推 | [原稿](../1-personal-notes/12.7.docx) | [WhileLoop](../4-complete-code/examples/18-WhileLoop/WhileLoop.java) |
+| [48–51](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=48) | do-while、break 和 continue | [原稿](../1-personal-notes/12.7.docx) | [Control](../4-complete-code/examples/19-Control/Control.java) |
+| [52](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=52) | 猜数、反馈与次数限制 | [原稿](../1-personal-notes/12.7.docx) | [Guess](../4-complete-code/examples/20-Guess/Guess.java) |
+| [53–55](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=53) | 嵌套循环、图形与乘法表 | [原稿](../1-personal-notes/12.7.docx) | [NestedLoop](../4-complete-code/examples/21-NestedLoop/NestedLoop.java) |
+| [56–62](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=56) | 创建数组、访问下标与遍历 | [原稿](../1-personal-notes/12.7.docx) | [ArraysIntro](../4-complete-code/examples/22-ArraysIntro/ArraysIntro.java) |
+| [63](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=63) | 顺序查找与统计次数 | [原稿](../1-personal-notes/12.7.docx) | [Search](../4-complete-code/examples/23-Search/Search.java) |
+| [64](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=64) | 最大值、最小值与位置 | [原稿](../1-personal-notes/12.7.docx) | [Maximum](../4-complete-code/examples/24-Maximum/Maximum.java) |
+| [65](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=65) | 随机交换与 Fisher–Yates 洗牌 | [原稿](../1-personal-notes/12.7.docx) | [Shuffle](../4-complete-code/examples/25-Shuffle/Shuffle.java) |
+| [66–68](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=66) | 快慢指针与有序数组去重 | [原稿](../1-personal-notes/12.7.docx) | [Dedup](../4-complete-code/examples/26-Dedup/Dedup.java) |
+| [69–71](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=69) | 定义方法、形参与返回值 | [原稿](../1-personal-notes/12.7.docx) | [Methods](../4-complete-code/examples/27-Methods/Methods.java) |
+| [70–73](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=70) | 数组参数、提前返回与格式化 | [原稿](../1-personal-notes/12.7.docx) | [PrintArray](../4-complete-code/examples/28-PrintArray/PrintArray.java) |
+| [72–73](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=72) | 重载与编译期选择 | [原稿](../1-personal-notes/12.7.docx) | [Overload](../4-complete-code/examples/29-Overload/Overload.java) |
+| [74–78](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=74) | 方法栈帧、引用与值传递 | [原稿](../1-personal-notes/12.7.docx) | [PassValue](../4-complete-code/examples/30-PassValue/PassValue.java) |
+| [85–87](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=85) | 类、对象、字段与实例方法 | [原稿](../1-personal-notes/12.7.docx) | [Objects](../4-complete-code/examples/31-Objects/Objects.java) |
+| [79](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=79) | 删除指定值与稳定压缩 | [补充题](../1-personal-notes/12.7.docx) | [DeleteValue](../4-complete-code/examples/32-DeleteValue/DeleteValue.java) |
+| [80](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=80) | 随机分配与总量守恒 | [补充题](../1-personal-notes/12.7.docx) | [Share](../4-complete-code/examples/33-Share/Share.java) |
+| [81](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=81) | 双指针归并与中位数 | [补充题](../1-personal-notes/12.7.docx) | [Median](../4-complete-code/examples/34-Median/Median.java) |
+| [82](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=82) | 用下标分类计数 | [补充题](../1-personal-notes/12.7.docx) | [Votes](../4-complete-code/examples/35-Votes/Votes.java) |
+| [83](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=83) | 接雨水与左右最大值 | [补充题](../1-personal-notes/12.7.docx) | [Water](../4-complete-code/examples/36-Water/Water.java) |
+| [84](https://www.bilibili.com/video/BV1TJxCzSEEZ/?p=84) | 不放回抽样与结果核对 | [补充题](../1-personal-notes/12.7.docx) | [UniqueDraw](../4-complete-code/examples/37-UniqueDraw/UniqueDraw.java) |
 
 [返回目录](#toc)
 

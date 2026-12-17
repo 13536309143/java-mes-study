@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import datetime as dt
-import json
 import os
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -17,25 +17,30 @@ def period(number: int) -> str:
     return '-'.join(f'{d.year}.{d.month}.{d.day}' for d in (monday, monday + dt.timedelta(days=6)))
 
 SKIP = {'.git', '.local', 'build', 'target', 'out', '__pycache__', '.venv', '.idea', '.vscode'}
-NOTE_STATUS = {'待整理', '整理中', '待本人复核', '已复核'}
-MASTERY = {'待验证', '学习中', '已验证'}
+ORIGINALS = {1: '12.7.docx', 2: '12.14.docx'}
 
 
-def metadata(path: Path) -> dict[str, str]:
-    content = path.read_text(encoding='utf-8-sig')
-    if not content.startswith('---\n'):
-        raise ValueError('missing YAML front matter')
-    body, separator, _ = content[4:].partition('\n---\n')
-    if not separator:
-        raise ValueError('unclosed YAML front matter')
-    values = {}
-    for line in body.splitlines():
-        key, colon, value = line.partition(':')
-        if not colon or not key.strip() or key.strip() in values:
-            raise ValueError('invalid or duplicate metadata field')
-        value = value.strip()
-        values[key.strip()] = json.loads(value) if value.startswith('"') else value
-    return values
+def check_original(week: Path, number: int, errors: list[str]) -> int:
+    folder = week / '1-personal-notes'
+    if not folder.is_dir():
+        return 0
+    items = [p for p in folder.iterdir() if not p.name.startswith('~$')]
+    expected = ORIGINALS.get(number)
+    if expected is None and len(items) == 1 and items[0].name == '.gitkeep':
+        return 0
+    if len(items) != 1 or not items[0].is_file() or items[0].suffix.lower() != '.docx':
+        errors.append(f'{folder.relative_to(ROOT)}: keep only the original Word file or an empty-week .gitkeep')
+        return 0
+    path = items[0]
+    if expected and path.name != expected:
+        errors.append(f'{folder.relative_to(ROOT)}: expected {expected}')
+    try:
+        with ZipFile(path) as doc:
+            if 'word/document.xml' not in doc.namelist() or doc.testzip() is not None:
+                errors.append(f'{path.relative_to(ROOT)}: invalid Word document')
+    except (OSError, BadZipFile):
+        errors.append(f'{path.relative_to(ROOT)}: unreadable Word document')
+    return 1
 
 
 def main() -> int:
@@ -71,10 +76,13 @@ def main() -> int:
                 if f'id="{anchor}"' not in destination.read_text(encoding='utf-8-sig'):
                     errors.append(f'{path.relative_to(ROOT)}: missing anchor {anchor}')
 
-    ids = set()
+    originals = 0
     layout = {'1-personal-notes', '2-study-notes', '3-practice-code', '4-complete-code'}
     weeks = sorted(ROOT.glob('week-*'))
     root_index = (ROOT / 'README.md').read_text(encoding='utf-8')
+    for n in ORIGINALS:
+        if not (ROOT / f'week-{n:02d}_{period(n)}').is_dir():
+            errors.append(f'Missing original week {n}')
     for week in weeks:
         match = re.fullmatch(r'week-(\d{2,4})_[\d.-]+', week.name)
         if not match or not week.is_dir():
@@ -94,17 +102,7 @@ def main() -> int:
             keep = directory / '.gitkeep'
             if keep.exists() and (not keep.is_file() or keep.stat().st_size):
                 errors.append(f'{keep.relative_to(ROOT)}: expected empty .gitkeep')
-        for path in (week / '1-personal-notes').glob('*/raw.md'):
-            try:
-                raw = metadata(path)
-                key = raw.get('id', '')
-                if not re.fullmatch(f'W{n:02d}-C[0-9]{{2,}}-RAW', key) or key in ids:
-                    raise ValueError('duplicate or invalid raw ID')
-                ids.add(key)
-                if raw.get('status') not in {'待记录', '已有记录'}:
-                    raise ValueError('invalid status')
-            except (ValueError, TypeError) as exc:
-                errors.append(f'{path.relative_to(ROOT)}: {exc}')
+        originals += check_original(week, n, errors)
         folder = week / '2-study-notes'
         if not folder.is_dir():
             continue
@@ -132,7 +130,7 @@ def main() -> int:
         for error in errors:
             print(f'ERROR: {error}')
         return 1
-    print(f'OK: {len(weeks)} weeks, {len(markdown)} Markdown files, {len(ids)} originals. Links and layout valid.')
+    print(f'OK: {len(weeks)} weeks, {len(markdown)} Markdown files, {originals} originals. Links and layout valid.')
     return 0
 
 

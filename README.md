@@ -6,6 +6,8 @@
 
 ## 每周完整笔记
 
+原始笔记可查看[第一周 12.7.docx](week-01_2026.12.7-2026.12.13/1-personal-notes/12.7.docx)和[第二周 12.14.docx](week-02_2026.12.14-2026.12.20/1-personal-notes/12.14.docx)。
+
 | 周次 | 学习主题 | 在线阅读 | 离线阅读 | 打印与批注 |
 |---|---|---|---|---|
 | 第 1 周 | Java 基础、数组与方法 | [Markdown](week-01_2026.12.7-2026.12.13/2-study-notes/week-01-java-notes.md) | [下载 HTML](https://raw.githubusercontent.com/13536309143/java-mes-study/main/week-01_2026.12.7-2026.12.13/2-study-notes/week-01-java-notes.html) | [下载 Word](https://raw.githubusercontent.com/13536309143/java-mes-study/main/week-01_2026.12.7-2026.12.13/2-study-notes/week-01-java-notes.docx) |
@@ -53,12 +55,12 @@ HTML 下载到本地后可离线阅读、筛选目录和复制代码。Word 目�
 
 ```text
 week-01_2026.12.7-2026.12.13/
-├── 1-personal-notes    课堂原稿、截图、自己的疑问和思考
+├── 1-personal-notes    仅保留当周的 Word 原稿
 ├── 2-study-notes       一份完整周笔记，提供 Markdown、HTML、Word 三种格式
 ├── 3-practice-code     自己写过的程序，包括还没完成的尝试
 └── 4-complete-code     可复现的参考程序、示例输入和运行结果
 ```
 
-按实际学习日期找到对应周，先记原文、独立练习，再对照完整程序。跨周复习时，在新一周记录新发现，并链接原章节。
+个人笔记直接写在当周 Word 原稿里，截图随正文保存。整理笔记和练习代码分开归档。跨周复习时，在新一周记录新发现，并链接原章节。
 
 [AI 提示词](AGENTS.md) · [仓库工具](week-01_2026.12.7-2026.12.13/3-practice-code/tools/README.md) · [早期学习资料存档](https://github.com/13536309143/java-mes-study/tree/d096a93a573c1298251d19db9389107bf483ca55/week-01_2026.12.7-2026.12.13/2%E3%80%81%E6%95%B4%E7%90%86%E7%AC%94%E8%AE%B0/%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99)
